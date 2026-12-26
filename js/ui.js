@@ -100,7 +100,7 @@ export function tekrarYap() {
 }
 
 // hangi oyunla tekrar edilsin?
-const TOYUN = [['plaza', 'hedef', 'Canavar avı', 'Kelimeyi taşıyan canavarı vur'], ['taksi', 'araba', 'Taksi yarışı', 'Doğru kapıdan geç'], ['balik', 'balik', 'Balık tutma', 'Doğru balığı yakala'], ['balon', 'zipla', 'Balon patlatma', 'Doğru balonu patlat'], ['yaz', 'liste', 'Harf dizme', 'Kelimeyi harf harf yaz'], ['beach', 'silah', 'Sahil baskını', 'Canavarlar bu kez sahilde']];
+const TOYUN = [['plaza', 'hedef', 'Canavar avı', 'Kelimeyi taşıyan canavarı vur'], ['taksi', 'araba', 'Taksi yarışı', 'Doğru kapıdan geç'], ['balik', 'balik', 'Balık tutma', 'Doğru balığı yakala'], ['balon', 'zipla', 'Balon patlatma', 'Doğru balonu patlat'], ['beach', 'silah', 'Sahil baskını', 'Canavarlar bu kez sahilde']];
 export function tekrarSec() {
   const e = sayfa('Tekrar yap'), K = U.kayit, bugun = tekrarBugun(K), L = bugun.length ? bugun : Object.keys(K.tekrar), gn = gunNo() % TOYUN.length, S5 = [...TOYUN.slice(gn), ...TOYUN.slice(0, gn)];
   $('.ic', e).innerHTML = `<p style="font-size:17px;line-height:1.4;padding:0 2px 11px;font-weight:500">${bugun.length ? `Bugün ${bugun.length} kelimen var. Bir oyun seç.` : `Bugünün tekrarı bitti. İstersen ${L.length} kelimeyle bir daha oyna.`}${L.length > 12 ? ' Her oyunda 12 kelime gelir.' : ''}</p><div class="toy">${S5.map(([k, i, a, y], n) => `<button data-o="${k}" class="${n ? '' : 'on'}"><i>${ik(i)}</i><b>${a}</b><span>${n ? y : 'Günün oyunu'}</span></button>`).join('')}<button data-o="kart"><i>${ik('defter')}</i><b>Kartlar</b><span>Sakin sakin bak</span></button></div>`;
@@ -120,17 +120,4 @@ export function tekrarSecim(L, yanlis, para, o) {
 function yedekKart(al) {
   const p = el(`<div class="perde" style="z-index:60"><div class="kart tek"><h2 style="font-size:24px;font-weight:600">${al ? 'Yedeğini al' : 'Yedekten yükle'}</h2><p style="font-size:16px;line-height:1.4;margin:6px 0 10px;color:var(--ink2)">${al ? 'Bu metni kopyala, Notlar uygulamasına yapıştırıp sakla.' : 'Sakladığın metni buraya yapıştır. Şimdiki kaydın yerine o gelir.'}</p><textarea class="ydk" spellcheck="false" autocapitalize="off" ${al ? 'readonly' : 'placeholder="KK1..."'}></textarea><div class="alt"><button class="btn gri" data-k>Kapat</button><button class="btn gen yes" data-t>${al ? 'Kopyala' : 'Yükle'}</button></div></div></div>`), t = $('textarea', p), b = $('[data-t]', p); if (al) t.value = U.oyun.yedek(); kat().append(p); $('[data-k]', p).onclick = () => { S.tap(); p.remove(); };
   b.onclick = async () => { S.tap(); if (al) { let ok = false; try { await navigator.clipboard.writeText(t.value); ok = true; } catch (e) { t.focus(); t.select(); t.setSelectionRange(0, t.value.length); try { ok = document.execCommand('copy'); } catch (e2) {} } b.textContent = ok ? 'Kopyalandı' : 'Metni seçip kopyala'; } else if (!U.oyun.geriYukle(t.value)) { S.no(); b.textContent = 'Metin eksik, yeniden yapıştır'; setTimeout(() => { b.textContent = 'Yükle'; }, 2200); } };
-}
-// ---------------------------------------------------------------- harf dizme: anlamı ve resmi gör, kelimeyi harf harf yaz
-export async function yazmaOyunu(L, o, bildi) {
-  const kr = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }, R = [];
-  for (let i = 0; i < L.length; i++) { const x = wordOf(L[i]), H = [...x.w], harf = h => /[a-z]/i.test(h); sayac(L.length, i, R);
-    const ok = await bekle(o, done => {
-      const ek = kr('aeioustrnlmdkp'.split('').filter(h => !x.w.toLowerCase().includes(h))).slice(0, H.length > 8 ? 1 : 2), T = kr([...H.filter(harf).map(h => h.toLowerCase()), ...ek]); let n = 0, hata = 0, art = 0;
-      const p = el(`<div class="perde"><div class="kart tek yz"><div class="yzu"><img alt="" src="${pic(x.w)}"><div><span class="kucuk">${i + 1} / ${L.length}, İngilizcesini yaz</span><b>${esc(x.tr)}</b><button class="tkr" data-ip>İpucu: dinle</button> <button class="tkr" data-br>Bırak</button></div></div><div class="hr">${H.map(h => `<i class="${harf(h) ? '' : 'bos'}">${harf(h) ? '' : esc(h)}</i>`).join('')}</div><div class="ht">${T.map(h => `<button>${h}</button>`).join('')}</div></div></div>`), Y = p.querySelectorAll('.hr i'); kat().append(p);
-      const atla = () => { while (n < H.length && !harf(H[n])) n++; Y.forEach((e, k) => e.classList.toggle('sira', k === n)); }; atla(); $('[data-ip]', p).onclick = () => { say(x.w); }; $('[data-br]', p).onclick = () => { S.tap(); U.oyun.birak(); };
-      const koy = b => { Y[n].textContent = H[n]; Y[n].classList.add('ok'); b.disabled = true; n++; art = 0; atla(); if (n >= H.length) { S.ok(); say(x.w); setTimeout(() => { p.remove(); done(hata < 2); }, 1150); } else S.tap(); };
-      p.querySelectorAll('.ht button').forEach(b => { b.onclick = () => { if (n >= H.length) return; if (b.textContent === H[n].toLowerCase()) return koy(b); hata++; art++; S.no(); b.classList.remove('yn'); void b.offsetWidth; b.classList.add('yn'); if (art >= 2) { const d = [...p.querySelectorAll('.ht button')].find(q => !q.disabled && q.textContent === H[n].toLowerCase()); d?.classList.add('gs'); setTimeout(() => d?.classList.remove('gs'), 900); } }; });
-    }).catch(e => { kat().innerHTML = ''; throw e; });
-    R.push(ok); bildi(L[i], ok); sayac(L.length, i + 1, R); }
 }

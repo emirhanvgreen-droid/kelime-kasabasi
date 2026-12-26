@@ -172,7 +172,6 @@ class Oyun {
     try {
       if (this.p.mode === 'araba') this.in_(); this.kaldir(() => true); const kisa = w => A.wordOf(w).tr.split(/[;(,]/)[0].trim();
       if (tur === 'balon') await GOREV.balon(this, g, o);
-      else if (tur === 'yaz') { this.kilit = true; await A.yazmaOyunu(L, o, (w, ok) => this.bildi(w, ok)); }
       else if (tur === 'balik') await this.ekstra.balikSahne(o, L.slice().sort(() => Math.random() - .5));
       else if (tur === 'taksi') { const kar = a => a.sort(() => Math.random() - .5); await ray(this, o, { Q: kar(L.slice()).map((w, i) => { const D = this.celdirici(w, 6).filter((v, j, q) => kisa(v) !== kisa(w) && q.findIndex(x => kisa(x) === kisa(v)) === j).slice(0, 2), t = i % 2; return { w, opt: kar([w, ...D]).map(v => t ? v : kisa(v)), ok: t ? w : kisa(w), tr: t }; }), ust: 'Doğru cevabın altından geç', arac: 'taxi', hiz: 18, engel: 1 }); }
       else { const y = SAVAS[tur] || SAVAS.plaza; await savas(this, o, y, L.slice().sort(() => Math.random() - .5), {}); }
