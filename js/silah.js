@@ -9,7 +9,7 @@ const $ = (...a) => A.$(...a); const kar = L => { L = [...L]; for (let i = L.len
 const TR = w => A.wordOf(w).tr.split(/[;(]/)[0].trim(), bek = (o, ms) => new Promise((ok, no) => { o.iptal?.(no); setTimeout(ok, ms); });
 // ad, model, saniyede atış, kaç mermi, özellik
 export const TUFEK = { 'blaster-b': { ad: 'Işın tabancası', hiz: 3.2, n: 1, f: 0, yazi: 'Başlangıç tüfeği' }, 'blaster-m': { ad: 'Hızlı ışın', hiz: 6.5, n: 1, f: 180, yazi: 'Çok hızlı atar' }, 'blaster-l': { ad: 'Üçlü ışın', hiz: 2.4, n: 3, f: 300, yazi: 'Üç ışın atar, vurması kolay' }, 'blaster-p': { ad: 'Dondurucu', hiz: 3.4, n: 1, f: 450, buz: 1, yazi: 'Vurunca bütün canavarlar yavaşlar' }, 'blaster-e': { ad: 'Altın ışın', hiz: 5, n: 3, f: 0, buz: 1, kilit: '14 sandığı bulunca açılır', yazi: 'Üç ışın atar ve yavaşlatır' } };
-const TUR = ['Alien', 'Cactus', 'Crab', 'Cyclops', 'Ghost', 'GreenDemon', 'Mushroom'], RENK = { Alien: '#a04fd0', Cactus: '#5dbb3f', Crab: '#e0483f', Cyclops: '#e8a94a', Ghost: '#ffffff', GreenDemon: '#2fc07a', Mushroom: '#e0634a', Yeti: '#6cc6ee' };
+const TUR = ['Alien', 'Cactus', 'Crab', 'Cyclops', 'GreenDemon', 'Mushroom'], RENK = { Alien: '#a04fd0', Cactus: '#5dbb3f', Crab: '#e0483f', Cyclops: '#e8a94a', Ghost: '#ffffff', GreenDemon: '#2fc07a', Mushroom: '#e0634a', Yeti: '#6cc6ee' };
 
 // ışın tüfeği: koyu metal gövde, lastik kabza, içinde fosforlu enerji tüpü
 const TM = new T.MeshPhongMaterial({ vertexColors: true, shininess: 70, specular: '#9fb0c4' }), TI = new T.MeshBasicMaterial({ color: '#5bff6e' });

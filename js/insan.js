@@ -80,6 +80,6 @@ export class Kisi {
     }
   }
 }
-export const CANAVAR = ['Alien', 'Cactus', 'Crab', 'Cyclops', 'Ghost', 'GreenDemon', 'Mushroom', 'Yeti'];
+export const CANAVAR = ['Alien', 'Cactus', 'Crab', 'Cyclops', 'GreenDemon', 'Mushroom', 'Yeti'];
 export const ANIMALS = ['Cow', 'Horse', 'ShibaInu'];
 export const MODELS = ['adventurer-woman', 'beach-man', 'business-man', 'casual-man', 'farmer-man', 'hooded-woman', 'hoodie-man', 'punk-man', 'punk-woman', 'suit-woman', 'woman-a', 'woman-b', 'worker-man', 'worker-woman'];
