@@ -9,7 +9,7 @@ import { KADRO } from './kadro.js';
 import { say, S, setSound, wake, engine, jet, hush, uyu, muzikKur } from './ses.js';
 import { setR, face } from './resim.js';
 import { Ekstra, gunluk } from './ekstra.js';
-import { eskiSec, eskiGorev } from './eski.js';
+import { eskiSecili, eskiKaydet, eskiGorev } from './eski.js';
 import * as A from './ui.js';
 import { EK, ekranKur, nokta, degisti, tamEkran } from './ekran.js';
 import { GOREV, SAVAS, ray } from './gorev.js';
@@ -35,9 +35,10 @@ class Oyun {
   bakEkran() { const yaz = /INPUT/.test(document.activeElement?.tagName || ''); if (!yaz && (scrollX || scrollY)) scrollTo(0, 0); if (degisti()) this.boyut(); }
   // açık bölüm, ondan önceki bölümlerin kelimeleri ve bu bölümde geri gelecek eski kelimeler
   async bolumYukle() {
-    const J = u => fetch('veri/' + u).then(r => r.json()), K = this.K, B = await J('bolumler.json'), n = B.some(b => b.n === K.bolum) ? K.bolum : 1, D = await J(B.find(b => b.n === n).dosya), O = await Promise.all(B.filter(b => b.n < n).map(b => J(b.dosya).then(d => [b.n, d.kelime]))); U.D = this.D = D; U.ES = O.flatMap(q => q[1]); const L = {}; O.forEach(([i, k]) => { L[i] = k.map(x => x.w); });
-    this.eski = eskiSec(K, B, L, n); eskiGorev(D, this.eski, n); this.tum = D.kelime.concat(U.ES.filter(x => this.eski.includes(x.w))); if (n > 1) this.kaydet();
+    const J = u => fetch('veri/' + u).then(r => r.json()), K = this.K, B = await J('bolumler.json'), n = B.some(b => b.n === K.bolum) ? K.bolum : 1, D = await J(B.find(b => b.n === n).dosya), O = await Promise.all(B.filter(b => b.n < n).map(b => J(b.dosya).then(d => [b.n, d.kelime]))); U.D = this.D = D; U.ES = O.flatMap(q => q[1]); this.bolum = n; this.bolumler = B; this.bolumK = {}; O.forEach(([i, k]) => { this.bolumK[i] = k.map(x => x.w); }); this.eskiKur();
   }
+  // seçilen eski kelimeleri görevlere ve serbest oyunlara katar; L verilirse yeni seçimi saklar
+  eskiKur(L) { const K = this.K, n = this.bolum; if (L) { eskiKaydet(K, n, L); this.kaydet(); } this.eski = eskiSecili(K, n) || []; this.eskiSor = n > 1 && !eskiSecili(K, n); eskiGorev(K, this.D, n); this.tum = this.D.kelime.concat(U.ES.filter(x => this.eski.includes(x.w))); }
   boyut() { ekranKur(this.K.yatay && !this.adYaz); const w = EK.w, h = EK.h; this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 66 : 54; this.cam.updateProjectionMatrix(); }
   // ------------------------------------------------ oyuncu
   oyuncuKur() { const p = this.W.places.home; this.p = { x: p.x + 6, z: p.z - 6, y: 0, vy: 0, a: 0, v: 0, mode: 'yaya', yer: true, adim: 0 }; this.yaw = Math.PI; this.pitch = .3; this.dist = 6; this.kamT = 0; this.giyin(); this.arabaKur(); }
@@ -144,7 +145,7 @@ class Oyun {
   // ------------------------------------------------ hikâye
   siradaki() { return this.D.gorev.find(g => !this.K.gorev[g.id]); }
   // görevler arası: sıradaki kişinin yanına git
-  akis() { if (this.gorevde) return; const g = this.secili || this.siradaki(); this.secili = null; this.sahneKur(g); if (!g) { A.hedef('1. bölüm bitti! Serbestçe gez.'); this.hedefKoy(null); this.konusulan = null; return; } const y = this.kisiYeri(g), k = this.koy(g.kim, y.x, y.z, y.a); this.hedefKoy(y.x, y.z); A.hedef(`<b>${KADRO[g.kim].ad}</b> seni bekliyor. Yanına git ve konuş.`); this.konusulan = { id: g.kim, f: () => this.oyna(g) }; this.sky.set(g.sky); if (Object.keys(this.K.gorev).length && !this.K.tanit) { this.K.tanit = 1; this.kaydet(); setTimeout(() => { if (!this.gorevde) { A.ipucu('Yeni: Gözlük tuşuna bas, etrafındaki eşyaların İngilizcesini gör'); setTimeout(() => A.ipucu(''), 8000); } }, 2600); } if (!Object.keys(this.K.gorev).length && !this._ogr) { this._ogr = 1; A.ipucu('Sol alttan yürü. Ekranı kaydırıp etrafa bak.'); setTimeout(() => A.ipucu(''), 9000); } }
+  akis() { if (this.gorevde) return; if (this.eskiSor && !this.eskiGor) { this.eskiGor = 1; setTimeout(() => { if (!this.gorevde) A.eskiSayfa(); }, 400); } const g = this.secili || this.siradaki(); this.secili = null; this.sahneKur(g); if (!g) { A.hedef('1. bölüm bitti! Serbestçe gez.'); this.hedefKoy(null); this.konusulan = null; return; } const y = this.kisiYeri(g), k = this.koy(g.kim, y.x, y.z, y.a); this.hedefKoy(y.x, y.z); A.hedef(`<b>${KADRO[g.kim].ad}</b> seni bekliyor. Yanına git ve konuş.`); this.konusulan = { id: g.kim, f: () => this.oyna(g) }; this.sky.set(g.sky); if (Object.keys(this.K.gorev).length && !this.K.tanit) { this.K.tanit = 1; this.kaydet(); setTimeout(() => { if (!this.gorevde) { A.ipucu('Yeni: Gözlük tuşuna bas, etrafındaki eşyaların İngilizcesini gör'); setTimeout(() => A.ipucu(''), 8000); } }, 2600); } if (!Object.keys(this.K.gorev).length && !this._ogr) { this._ogr = 1; A.ipucu('Sol alttan yürü. Ekranı kaydırıp etrafa bak.'); setTimeout(() => A.ipucu(''), 9000); } }
   kisiYeri(g) { const p = this.W.places[g.yer], f = this.W.free(p.x, p.z, .7, false); return { x: f.x, z: f.z, a: p.a }; }
   // kasabadaki kişiler görev dışında kendi yerlerinde durur
   sahneKur(g) { this.kaldir(() => true); const W = this.W.places, y = (id, k, dx, dz, o) => { if (g?.kim === id) return; const f = this.W.free(W[k].x + dx, W[k].z + dz, .6, false); this.koy(id, f.x, f.z, W[k].a, { gez: { x: f.x, z: f.z, r: 3 }, ...o }); }; y('waiter', 'cafe', 2, 1); y('gma', 'park', 4, 2); y('mrkaya', 'plaza', -9, 4); y('gpa', 'farm', 4, 2); y('aunt', 'hospital', 1, 4); y('uncle', 'station', 5, 1); y('kaya', 'kaya', 2, -1); if (!g || !['ali', 'mom', 'dad'].includes(g.kim)) { y('elif', 'garden', 4, 4); } }
