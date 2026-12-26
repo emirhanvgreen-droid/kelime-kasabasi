@@ -13,4 +13,5 @@ Hazır parçaların listesi: LICENSES.md
 - Kelime gözlüğü: etraftaki eşyaların İngilizce adını gösterir
 - İskelede balık tutma, 14 gizli sandık, araba radyosu
 - Günün hedefleri, seri, seviye ve rozetler
+- Harf dizme ile yazma çalışması, kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir

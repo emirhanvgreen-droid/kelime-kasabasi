@@ -21,7 +21,10 @@ function yukle() { try { const k = JSON.parse(localStorage.getItem(KEY)); if (k 
 class Oyun {
   constructor() { this.K = U.kayit = yukle(); U.oyun = this; U.ad = this.K.ad || 'Arkadaş'; U.kim = this.K.kim; U.altyazi = this.K.altyazi; setSound(this.K.ses); this.kisiler = {}; this.durdu = false; this.isler = []; this.time = 0; }
   kaydet() { try { localStorage.setItem(KEY, JSON.stringify(this.K)); } catch (e) {} $('#para').textContent = this.K.para; }
-  sil() { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
+  // kaydı metne çevirir / metinden geri yükler
+  yedek() { return 'KK1.' + btoa(unescape(encodeURIComponent(JSON.stringify(this.K)))); }
+  geriYukle(t) { try { t = t.replace(/\s/g, ''); if (!t.startsWith('KK1.')) return false; const k = JSON.parse(decodeURIComponent(escape(atob(t.slice(4))))); if (!k || typeof k.gorev !== 'object' || typeof k.kelime !== 'object' || typeof k.tekrar !== 'object' || typeof k.para !== 'number') return false; localStorage.setItem(KEY, JSON.stringify(k)); this.kaydet = () => {}; location.reload(); return true; } catch (e) { return false; } }
+  sil() { this.kaydet = () => {}; try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); }
   async basla() {
     const q = this.K.kalite, bar = $('#yuk .c i'), P = (a, b) => k => { bar.style.width = (a + (b - a) * k) * 100 + '%'; };
     const R = this.R = new T.WebGLRenderer({ canvas: $('#c'), antialias: q > 0, powerPreference: 'high-performance' }); R.shadowMap.enabled = q > 0; R.shadowMap.type = T.PCFSoftShadowMap; this.dpr = Math.min(devicePixelRatio || 1, [1, 1.5, 2][q]); R.setPixelRatio(this.dpr); setR(R);
@@ -169,6 +172,7 @@ class Oyun {
     try {
       if (this.p.mode === 'araba') this.in_(); this.kaldir(() => true); const kisa = w => A.wordOf(w).tr.split(/[;(,]/)[0].trim();
       if (tur === 'balon') await GOREV.balon(this, g, o);
+      else if (tur === 'yaz') { this.kilit = true; await A.yazmaOyunu(L, o, (w, ok) => this.bildi(w, ok)); }
       else if (tur === 'balik') await this.ekstra.balikSahne(o, L.slice().sort(() => Math.random() - .5));
       else if (tur === 'taksi') { const kar = a => a.sort(() => Math.random() - .5); await ray(this, o, { Q: kar(L.slice()).map((w, i) => { const D = this.celdirici(w, 6).filter((v, j, q) => kisa(v) !== kisa(w) && q.findIndex(x => kisa(x) === kisa(v)) === j).slice(0, 2), t = i % 2; return { w, opt: kar([w, ...D]).map(v => t ? v : kisa(v)), ok: t ? w : kisa(w), tr: t }; }), ust: 'Doğru cevabın altından geç', arac: 'taxi', hiz: 18, engel: 1 }); }
       else { const y = SAVAS[tur] || SAVAS.plaza; await savas(this, o, y, L.slice().sort(() => Math.random() - .5), {}); }
