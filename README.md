@@ -17,5 +17,7 @@ Hazır parçaların listesi: LICENSES.md
 - Gölge Ormanı: batıdaki köprüden geçilir. El feneri, gölgeler, Leo'nun kayıp defterinin altı sayfası ve taş kapı
 - Gün kendi akar: sabah, öğle, akşam, gece. Sokak lambaları ve araba farı gece yanar
 - Araba tuşları: solda sol ve sağ, sağda ileri ve geri
+- Yere göre müzik: gündüz piyano ve gitar, gece sakin piyano, ormanda gizemli parça
+- Cümle kurarken ipucu tuşu
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir

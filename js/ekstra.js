@@ -2,7 +2,7 @@
 import * as T from './three.module.min.js';
 import { clamp, lerp, TAU, angDiff } from './temel.js';
 import { model } from './paket.js';
-import { S, say, muzikKur, muzikDuzey } from './ses.js';
+import { S, say, muzikKur, muzikDuzey, muzikTur } from './ses.js';
 import { sahneFoto, resimKoy, has as resimVar, NUM } from './resim.js';
 import * as A from './ui.js';
 import { EK } from './ekran.js';
@@ -71,7 +71,7 @@ export class Ekstra {
   }
   rozetBak(ms = 2600) { const K = this.O.K; clearTimeout(this.rz); this.rz = setTimeout(() => { for (const [k, ad, , f] of ROZET) if (!K.rozet[k] && f(K)) { K.rozet[k] = 1; this.O.paraVer(30); S.win(); A.ucan('Yeni rozet!', '', `${ad}  +30`); this.O.kaydet(); return this.rozetBak(2000); } }, ms); }
   eylem() { const O = this.O, p = O.p; const gz = O.gizem?.eylem(); if (gz) return gz; const s = this.yakinSandik(); if (s) return { id: 'sandik', ik: 'sandik', yazi: 'Sandığı aç', f: () => this.sandikAc(s) }; if (p.x > 158 && Math.abs(p.z - 8) < 3) return { id: 'balik', ik: 'balik', yazi: 'Balık tut', f: () => this.balik() }; return null; }
-  update(dt) { const O = this.O, t = O.time; if (this.goz) this.gozUp(dt); this.radyo(dt); for (const s of this.sandik) { if (s.acik) { if (s.a < 1) s.a = Math.min(1, s.a + dt * 2.2); } else { const d = Math.hypot(s.x - O.p.x, s.z - O.p.z); s.l.material.opacity = .45 + Math.sin(t * 3 + s.i) * .2; s.l.visible = d < 60; } if (s.kapak) s.kapak.rotation.x = -1.75 * s.a; } muzikDuzey(O.gizem?.ic ? 0 : O.gorevde && O.silah.elde ? 1.25 : O.K.radyo && O.p.mode === 'araba' ? .35 : 1); }
+  update(dt) { const O = this.O, t = O.time; if (this.goz) this.gozUp(dt); this.radyo(dt); for (const s of this.sandik) { if (s.acik) { if (s.a < 1) s.a = Math.min(1, s.a + dt * 2.2); } else { const d = Math.hypot(s.x - O.p.x, s.z - O.p.z); s.l.material.opacity = .45 + Math.sin(t * 3 + s.i) * .2; s.l.visible = d < 60; } if (s.kapak) s.kapak.rotation.x = -1.75 * s.a; } muzikTur(O.gizem?.ic ? 'orman' : O.sky.cur.night > .5 ? 'gece' : 'gun'); muzikDuzey(O.gorevde && O.silah.elde ? 1.25 : O.K.radyo && O.p.mode === 'araba' ? .35 : 1); }
 }
 export const kesifListe = () => [...new Set([...Object.keys(OLCU), ...Object.values(KISI)])].filter(w => A.wordOf(w)?.w === w);
 const _v = new T.Vector3(), ust = () => 1 - 2 * (EK.h > EK.w ? 150 : 58) / EK.h;

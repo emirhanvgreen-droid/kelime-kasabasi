@@ -54,6 +54,8 @@ export class Kisi {
     if (look.head && look.head !== 1 && this.b.Head) this.headS = look.head; if (look.w) for (const w of look.w) this.wear(w, look.hair);
   }
   wear(k, col) { const bone = this.b.Head, key = k + (col || ''); let g = wearC.get(key); if (!g) { const b = new Batch(); WEAR[k](b, col || '#5a3a24'); g = b.geo(); wearC.set(key, g); } const m = new T.Mesh(g, wm); m.castShadow = true; const bd = BASE[this.look.m].userData.bind.Head, p = new T.Vector3().setFromMatrixPosition(bd); _m.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y + .1, p.z + .012)); m.matrixAutoUpdate = false; m.matrix.copy(_m); m.userData.w = k; bone.add(m); (this.worn ||= {})[k] = m; return m; }
+  // göğüs kemiğine takılır, gövdeyle birlikte eğilir; verilen konumlar göğsün ortasına göredir
+  sirt(g) { const bd = BASE[this.look.m].userData.bind.Chest, p = new T.Vector3().setFromMatrixPosition(bd); g.matrixAutoUpdate = false; g.matrix.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y, p.z)); this.b.Chest.add(g); }
   unwear(k) { const m = this.worn?.[k]; if (m) { m.removeFromParent(); delete this.worn[k]; } }
   play(n, f = .22, o = {}) { const a = this.act[n]; if (!a || this.cur === n && !o.force) return; const p = this.act[this.cur]; a.reset(); a.enabled = true; a.setEffectiveWeight(1); a.timeScale = o.speed || 1; a.setLoop(o.once ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = !!o.once; a.play(); if (p && f) p.crossFadeTo(a, f, false); else if (p) p.stop(); this.cur = n; if (o.once) this.back = (a.getClip().duration / (o.speed || 1)) - .15; else this.back = 0; }
   once(n, speed = 1) { if (this.act[n]) this.play(n, .15, { once: 1, speed, force: 1 }); }

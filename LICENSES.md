@@ -13,3 +13,5 @@ Modeller telefonda hızlı çalışsın diye küçültüldü, renkleri değişti
 ## Müzik
 
 "Baguira" ve "Boy", Kounine. CC0 1.0. Kaynak: https://github.com/brunosimon/folio-2025 (static/sounds/musics). Metin: muzik/CC0.txt
+
+"sabah", "kafe", "sahil", "aksam" ve "golge" bu oyun için bestelendi. Piyano sesleri: Salamander Grand Piano V3, Alexander Holm, CC BY 3.0. Diğer çalgılar: FluidR3 GM, CC BY 3.0 (github.com/gleitz/midi-js-soundfonts).
