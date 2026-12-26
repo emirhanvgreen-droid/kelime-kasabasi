@@ -10,7 +10,7 @@ import { say, S, setSound, wake, engine, jet, hush, uyu, muzikKur } from './ses.
 import { setR, face } from './resim.js';
 import { Ekstra, gunluk } from './ekstra.js';
 import * as A from './ui.js';
-import { EK, ekranKur, nokta } from './ekran.js';
+import { EK, ekranKur, nokta, degisti, tamEkran } from './ekran.js';
 import { GOREV, SAVAS } from './gorev.js';
 const { $, U } = A; const BEKLE = ms => new Promise(r => setTimeout(r, ms));
 const KEY = 'oyun-kayit'; const TEST = new URLSearchParams(location.search).get('test');
@@ -27,9 +27,11 @@ class Oyun {
     this.sc = new T.Scene(); this.cam = new T.PerspectiveCamera(56, 1, .15, 1100); this.sky = new Sky(this.sc); this.sky.sun.shadow.mapSize.setScalar(q > 1 ? 2048 : 1024); this.sky.setShadow(q > 1 ? 46 : 36);
     await Promise.all([fetch('veri/bolum1.json').then(r => r.json()).then(d => { U.D = this.D = d; }), fetch('veri/gozluk.json').then(r => r.json()).then(d => { U.EK = d; }), document.fonts?.load('600 40px Fredoka').catch(() => {}), loadPack('model/', P(.04, .4)).then(() => loadPeople('model/', [...MODELS.filter(m => !/punk|adventurer|hooded/.test(m)), ...ANIMALS, ...CANAVAR], P(.4, .62)))]);
     this.W = new Dunya(this.sc, { low: q === 0, mid: q === 1 }); await this.W.kur(P(.62, .96));
-    this.EK = EK; this.nokta = nokta; this.oyuncuKur(); this.canlilar(); this.trafik(); this.isaretler(); this.simitler(); this.girdi(); this.silah = new Silah(this); this.portalKur(); this.ekstra = new Ekstra(this); this.boyut(); addEventListener('resize', () => this.boyut()); addEventListener('orientationchange', () => setTimeout(() => this.boyut(), 250)); document.addEventListener('visibilitychange', () => { if (document.hidden) { engine(null); hush(); this.kaydet(); uyu(1); } else uyu(0); });
+    this.EK = EK; this.nokta = nokta; this.oyuncuKur(); this.canlilar(); this.trafik(); this.isaretler(); this.simitler(); this.girdi(); this.silah = new Silah(this); this.portalKur(); this.ekstra = new Ekstra(this); this.boyut(); addEventListener('resize', () => this.boyut()); window.visualViewport?.addEventListener('resize', () => this.bakEkran()); document.addEventListener('fullscreenchange', () => this.bakEkran()); addEventListener('focusout', () => [60, 350, 900].forEach(t => setTimeout(() => this.bakEkran(), t))); document.addEventListener('gesturestart', e => e.preventDefault()); setInterval(() => this.bakEkran(), 500); addEventListener('orientationchange', () => setTimeout(() => this.boyut(), 250)); document.addEventListener('visibilitychange', () => { if (document.hidden) { engine(null); hush(); this.kaydet(); uyu(1); } else uyu(0); });
     this.sky.set('day', true); bar.style.width = '100%'; this.giris(); this.son = performance.now(); this.don = this.don.bind(this); if (!TEST) requestAnimationFrame(this.don); const y = $('#yuk'); y.style.opacity = 0; y.style.pointerEvents = 'none'; setTimeout(() => y.remove(), 520); window.__oyun = this; window.__hazir = 1;
   }
+  // ölçü habersiz değiştiyse ya da sayfa kaydıysa düzeltir
+  bakEkran() { const yaz = /INPUT/.test(document.activeElement?.tagName || ''); if (!yaz && (scrollX || scrollY)) scrollTo(0, 0); if (degisti()) this.boyut(); }
   boyut() { ekranKur(this.K.yatay && !this.adYaz); const w = EK.w, h = EK.h; this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 66 : 54; this.cam.updateProjectionMatrix(); }
   // ------------------------------------------------ oyuncu
   oyuncuKur() { const p = this.W.places.home; this.p = { x: p.x + 6, z: p.z - 6, y: 0, vy: 0, a: 0, v: 0, mode: 'yaya', yer: true, adim: 0 }; this.yaw = Math.PI; this.pitch = .3; this.dist = 6; this.kamT = 0; this.giyin(); this.arabaKur(); }
@@ -131,7 +133,7 @@ class Oyun {
   giris() {
     this.girista = true; this.kilit = true; const g = document.createElement('div'); g.id = 'giris'; const K = this.K, dev = !!K.ad; let kim = K.kim; this.adYaz = !dev; this.boyut(); this.kamN = 1; let t = 2.2; this.kam = dt => { t += dt * .035; return [Math.sin(t) * 74 - 6, 27 + Math.sin(t * 1.7) * 7, Math.cos(t) * 66 + 6, Math.sin(t + 2.4) * 10, 5, Math.cos(t + 2.4) * 8]; }; this.kamK = 1; const fiz = this.p; this.ben.g.visible = false;
     g.innerHTML = `<div class="logo">Kelime<br>Kasabası<small>1. bölüm: ${this.D.ad}</small></div><div class="kk">${dev ? '' : `<div class="sc">${['ben', 'ben2', 'ben3'].map(k => `<button data-k="${k}" class="${k === kim ? 'on' : ''}" aria-label="Karakter"><img src="${face(k)}" alt=""></button>`).join('')}</div><input maxlength="14" placeholder="Adını yaz" autocomplete="off" aria-label="Adın">`}<button class="btn gen" data-b style="height:60px;font-size:21px">${dev ? `Devam et, ${K.ad.replace(/</g, '')}` : 'Oyuna başla'}</button></div>`; $('#kat').append(g); g.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { kim = b.dataset.k; wake(); S.tap(); g.querySelectorAll('[data-k]').forEach(q => q.classList.toggle('on', q === b)); });
-    $('[data-b]', g).onclick = () => { wake(); const i = $('input', g); if (i) { K.ad = i.value.trim().replace(/[<>&{}\[\]]/g, '') || 'Alex'; i.blur(); } K.kim = kim; U.ad = K.ad; this.adYaz = false; this.boyut(); this.kaydet(); this.giyin(); S.ok(); g.remove(); this.girista = false; this.kilit = false; $('#hud').classList.remove('gizli'); this.ben.g.visible = true; const p = this.p; if (!dev) { const h = this.W.places.home; p.x = h.x + 4.6; p.z = h.z - 4.4; p.a = -.75; } this.serbest(); this.akis(); if (dev) { const n = gunluk(K), k = n.L.filter(t => !n.ok[t]).length; if (k) setTimeout(() => A.ucan(`Bugün ${k} hedefin var`, '', 'Menü, Günün hedefleri'), 900); } };
+    $('[data-b]', g).onclick = () => { wake(); tamEkran(); const i = $('input', g); if (i) { K.ad = i.value.trim().replace(/[<>&{}\[\]]/g, '') || 'Alex'; i.blur(); } K.kim = kim; U.ad = K.ad; this.adYaz = false; this.boyut(); this.kaydet(); this.giyin(); S.ok(); g.remove(); this.girista = false; this.kilit = false; $('#hud').classList.remove('gizli'); this.ben.g.visible = true; const p = this.p; if (!dev) { const h = this.W.places.home; p.x = h.x + 4.6; p.z = h.z - 4.4; p.a = -.75; } this.serbest(); this.akis(); if (dev) { const n = gunluk(K), k = n.L.filter(t => !n.ok[t]).length; if (k) setTimeout(() => A.ucan(`Bugün ${k} hedefin var`, '', 'Menü, Günün hedefleri'), 900); } };
   }
   // ------------------------------------------------ hikâye
   siradaki() { return this.D.gorev.find(g => !this.K.gorev[g.id]); }
@@ -178,4 +180,4 @@ class Oyun {
 }
 const _a = new T.Vector3(), _b = new T.Vector3();
 const O = new Oyun(); O.basla().catch(e => { console.error(e); window.__hata = String(e.stack || e); const y = $('#yukt'); if (y) y.textContent = 'Oyun açılamadı. Sayfayı yenile.'; });
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && window.top === window) { const eski = !!navigator.serviceWorker.controller; navigator.serviceWorker.addEventListener('controllerchange', () => { if (eski && O.girista) location.reload(); }); navigator.serviceWorker.register('sw.js').catch(() => {}); }
