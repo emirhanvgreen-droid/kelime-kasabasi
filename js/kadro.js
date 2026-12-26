@@ -18,6 +18,7 @@ export const KADRO = {
   wk: { m: 'worker-man', skin: '#d09a70', hair: '#3b2a1e', c: { Worker_Vest: '#ff7a1f', Worker_Yellow: '#ffd02e', 'Head/Worker_Yellow': '#ffd02e', LightBrown: '#5f7fae' }, ad: 'Worker' },
   wk2: { m: 'worker-woman', skin: '#e9b78f', c: { Worker_Vest: '#ff7a1f', Worker_Yellow: '#ffd02e', 'Head/Worker_Yellow': '#ffd02e', White: '#e8edf4' }, ad: 'Worker' },
   waiter: { m: 'business-man', skin: '#e2b089', hair: '#1c1410', c: { Suit: '#1b1d24', Black: '#101116', Tie: '#c22f3a', White: '#ffffff' }, ad: 'Waiter' },
+  leo: { m: 'hoodie-man', s: .66, head: 1.28, skin: '#f3d9c4', hair: '#c9c4b8', c: { Purple: '#46568f', LightBlue: '#3a3f55', 'Feet/Purple': '#6b4a35', White: '#e8e2d0' }, ad: 'Leo' },
   efe: { m: 'hoodie-man', s: .64, head: 1.3, skin: '#f0c39d', hair: '#5a3220', c: { Purple: '#3aa655', LightBlue: '#2c3a5c', 'Feet/Purple': '#e4572e', White: '#ffffff' }, w: ['kasket'], ad: 'Efe' },
   zey: { m: 'woman-b', s: .7, head: 1.22, skin: '#f0c8a4', hair: '#e8bd4e', c: { White: '#ffb03a', Grey: '#ff6b6b', Hair_Blond: '#e8bd4e', Hair_Brown: '#d3a53a', Orange: '#3a7bd5' }, ad: 'Zeynep' },
   deniz: { m: 'hoodie-man', skin: '#c98f62', hair: '#17110d', c: { Purple: '#2e86ab', LightBlue: '#4a4e69', 'Feet/Purple': '#f4f4f4', White: '#ffffff' }, ad: 'Deniz' },

@@ -92,7 +92,8 @@ const TIME = {
   day: { top: '#2f8fe6', bot: '#cdeeff', fog: '#cfeaf7', sun: '#fff6e2', si: 2.7, amb: '#d9ecff', gr: '#90a05e', ai: 1.55, el: 1.0, az: .7, night: 0 },
   afternoon: { top: '#3d8fdc', bot: '#dcedf8', fog: '#e6ebe8', sun: '#ffdf9e', si: 2.6, amb: '#dfe6f5', gr: '#a08a55', ai: 1.4, el: .7, az: -.7, night: 0 },
   evening: { top: '#4f55a8', bot: '#ffb07a', fog: '#e9a98c', sun: '#ffb27a', si: 2.0, amb: '#d3c2ea', gr: '#a07c66', ai: 1.75, el: .3, az: -1.1, night: .5 },
-  night: { top: '#0f1a4a', bot: '#3a55a0', fog: '#2b3d7c', sun: '#b9caff', si: .95, amb: '#8ea3ea', gr: '#3a4470', ai: 1.5, el: .8, az: .5, night: 1 },
+  night: { top: '#0f1a4a', bot: '#3a55a0', fog: '#2b3d7c', sun: '#b9caff', si: .72, amb: '#7f95e0', gr: '#36406a', ai: 1.05, el: .8, az: .5, night: 1 },
+  shadow: { top: '#0b1430', bot: '#24394a', fog: '#1a2933', sun: '#9fb6e8', si: .5, amb: '#7d97c4', gr: '#2b3b36', ai: 1.05, el: .9, az: 2.4, night: 1, fn: 7, ff: 66 },
 };
 export const SKYKEY = { morning: 'morning', day: 'day', afternoon: 'afternoon', evening: 'evening', night: 'night', party: 'evening', farm: 'day', hospital: 'day', restaurant: 'afternoon' };
 
@@ -107,7 +108,9 @@ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec3 n=normalize(d);float t=pow(clamp(n.y*1.25+.02,0.,1.),.55);vec3 c=mix(bot,top,t);float s=max(dot(n,sunDir),0.);
 c+=sunCol*(pow(s,420.)*2.2*(1.-gloom)+pow(s,14.)*.22*(1.-gloom));
 if(night>.6&&n.y>.03){vec2 g=vec2(atan(n.z,n.x)*46.,n.y*64.);vec2 i=floor(g);float r=h(i);vec2 f=fract(g)-.5;float st=step(.93,r)*smoothstep(.16,.02,length(f));c+=st*night*(1.-gloom)*.9;}
+if(night>.3){c+=vec3(.93,.96,1.)*smoothstep(.99855,.99885,s)*(1.-.22*smoothstep(.3,.7,h(floor(n.xy*90.))))*night*(1.-gloom);}
 gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});
     this.dome = new T.Mesh(new T.SphereGeometry(500, 24, 16), m); this.dome.frustumCulled = false; this.dome.renderOrder = -10; scene.add(this.dome);
@@ -124,12 +127,13 @@ gl_FragColor=vec4(c,1.);
   }
   setShadow(r) { const c = this.sun.shadow.camera; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.updateProjectionMatrix(); }
   weather(w) { this.w = w || 'clear'; this.wantGloom = w === 'rain' ? .75 : w === 'snow' ? .5 : 0; this.rain.visible = w === 'rain'; this.snow.visible = w === 'snow'; }
-  set(k, now) { const t = TIME[k] || TIME.day; this.key = k; const o = {}; for (const q in t) o[q] = typeof t[q] === 'string' ? new T.Color(t[q]) : t[q]; this.to = o; if (now || !this.cur) { this.cur = {}; for (const q in o) this.cur[q] = o[q].isColor ? o[q].clone() : o[q]; } }
+  zorla(k) { this.zor = k; this.set(this.ist || 'day'); }
+  set(k, now) { this.ist = k; if (this.zor) k = this.zor; const t = { fn: 80, ff: 380, ...(TIME[k] || TIME.day) }; this.key = k; const o = {}; for (const q in t) o[q] = typeof t[q] === 'string' ? new T.Color(t[q]) : t[q]; this.to = o; if (now || !this.cur) { this.cur = {}; for (const q in o) this.cur[q] = o[q].isColor ? o[q].clone() : o[q]; } }
   update(dt, cam, focus, time) {
     const k = 1 - Math.exp(-dt * .9), c = this.cur; for (const q in c) if (c[q].isColor) c[q].lerp(this.to[q], k); else c[q] = lerp(c[q], this.to[q], k);
     this.gloom = lerp(this.gloom, this.wantGloom, k); const g = this.gloom, grey = _c.set(c.night > .5 ? '#1c2444' : '#93a1b2');
     this.u.top.value.copy(c.top).lerp(grey, g); this.u.bot.value.copy(c.bot).lerp(grey, g * .8); this.u.night.value = c.night; this.u.gloom.value = g; this.u.sunCol.value.copy(c.sun); this.night = Math.max(c.night, g * .35);
-    this.scene.fog.color.copy(c.fog).lerp(grey, g * .8); this.scene.fog.near = lerp(80, 40, g); this.scene.fog.far = lerp(380, 230, g);
+    this.scene.fog.color.copy(c.fog).lerp(grey, g * .8); this.scene.fog.near = lerp(c.fn, Math.min(c.fn, 40), g); this.scene.fog.far = lerp(c.ff, Math.min(c.ff, 230), g);
     const ce = Math.cos(c.el), d = this.u.sunDir.value.set(Math.sin(c.az) * ce, Math.sin(c.el), Math.cos(c.az) * ce).normalize();
     this.sun.color.copy(c.sun); this.sun.intensity = c.si * (1 - g * .72); this.hemi.color.copy(c.amb); this.hemi.groundColor.copy(c.gr); this.hemi.intensity = c.ai * (1 + g * .12);
     const sx = Math.round(focus.x / 2) * 2, sz = Math.round(focus.z / 2) * 2; this.sun.target.position.set(sx, 0, sz); this.sun.position.set(sx + d.x * 95, Math.max(d.y, .3) * 95, sz + d.z * 95);

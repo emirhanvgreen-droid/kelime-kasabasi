@@ -2,7 +2,7 @@
 import * as T from './three.module.min.js';
 
 export const M = {};            // malzemeler
-export const U = { t: { value: 0 }, night: { value: 0 }, wind: { value: 1 } };
+export const U = { yak: { value: .01 }, t: { value: 0 }, night: { value: 0 }, wind: { value: 1 } };
 let DATA = null, BUF = null;
 
 const TEXN = { boya: 1, icgece: 1, tugla: 1, tas: 1, metal: 1, beton: 1, asfalt: 1, arduvaz: 1, sus: 1, toprak: 1, kabuk: 1, hus: 1, kaya: 1, patika: 1, mantar: 1, bitki: 2, cimen: 1, cicek: 2, yaprak: 3, kiraz: 3, husyaprak: 3, yaprak3: 3, yaprak2: 3, cam: 3, ic: 1 };
@@ -44,6 +44,8 @@ export async function loadPack(base = 'model/', step = () => {}) {
   }
   return DATA;
 }
+// orman ağaçları için: kameranın önüne gelen dallar noktalı biçimde açılır, oyuncu hep görünür
+export function dalKes(k) { const a = M[k], f = a.onBeforeCompile, m = a.clone(); m.onBeforeCompile = (s, r) => { f?.call(a, s, r); s.uniforms.uYak = U.yak; s.vertexShader = 'varying vec3 vYk;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vYk=vec3((modelMatrix*vec4(transformed,1.)).y,-mvPosition.z,1.);'); s.fragmentShader = 'varying vec3 vYk;uniform float uYak;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n { float yk=smoothstep(uYak*.72,uYak,vYk.y)+step(vYk.x,1.9); if(yk<.99){ float dz=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(yk<=dz) discard; } }'); }; m.customProgramCacheKey = () => 'dal_' + k; return m; }
 export const has = n => !!DATA[n];
 const cache = new Map();
 // sıkıştırılmış parçayı açar

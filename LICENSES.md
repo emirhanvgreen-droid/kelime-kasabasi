@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Şehir binaları (Downtown City MegaKit), ağaçlar ve çiçekler (Stylized Nature MegaKit), insanlar (Ultimate Modular Men / Women), hayvanlar (Ultimate Animated Animals), canavarlar (Cute Animated Monsters) | Quaternius, quaternius.com | CC0 1.0 |
 | Takım elbiseli kadın ve işçi kadın modelleri (poly.pizza kaydı) | Quaternius, poly.pizza/m/sOUciDsoVV ve poly.pizza/m/E8079Ahx7k | CC BY 3.0 |
-| Oyuncak tüfekler (Blaster Kit), arabalar, tren, tekneler, mobilya, yiyecek, hediye, çit, tarla | Kenney, kenney.nl | CC0 1.0 |
+| Oyuncak tüfekler (Blaster Kit), arabalar, tren, tekneler, mobilya, yiyecek, hediye, çit, tarla, mezarlık parçaları (Graveyard Kit) | Kenney, kenney.nl | CC0 1.0 |
 | Fredoka yazı tipi | The Fredoka Project Authors | SIL OFL 1.1 (font/OFL.txt) |
 | three.js r160 ve GLTFLoader | three.js authors | MIT (js/three-LICENSE.txt) |
 

@@ -13,5 +13,9 @@ Hazır parçaların listesi: LICENSES.md
 - Kelime gözlüğü: etraftaki eşyaların İngilizce adını gösterir
 - İskelede balık tutma, 14 gizli sandık, araba radyosu
 - Günün hedefleri, seri, seviye ve rozetler
+- Sırt roketi: istediğin yerden havalan, çatılara kon, ormana uç
+- Gölge Ormanı: batıdaki köprüden geçilir. El feneri, gölgeler, Leo'nun kayıp defterinin altı sayfası ve taş kapı
+- Gün kendi akar: sabah, öğle, akşam, gece. Sokak lambaları ve araba farı gece yanar
+- Araba tuşları: solda sol ve sağ, sağda ileri ve geri
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir
