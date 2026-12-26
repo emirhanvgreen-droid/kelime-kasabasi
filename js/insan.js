@@ -1,0 +1,83 @@
+// İnsanlar ve hayvanlar: iskeletli modeller, hareketler, kıyafet renkleri, aksesuarlar.
+import * as T from './three.module.min.js';
+import { GLTFLoader } from './GLTFLoader.js';
+import { clone } from './SkeletonUtils.js';
+import { G, Batch, clamp, lerp, angDiff } from './temel.js';
+
+let RENK = {}, BASE = {}, CLIP = {}; const san = n => n.replace(/[\s.:\[\]\/]/g, m => m === ' ' ? '_' : '');
+const loader = new GLTFLoader();
+export async function loadPeople(base, names, step = () => {}) {
+  const [rk, hj, hb] = await Promise.all([fetch(base + 'insan/renk.json').then(r => r.json()), fetch(base + 'hareket.json').then(r => r.json()), fetch(base + 'hareket.bin').then(r => r.arrayBuffer())]); RENK = rk;
+  for (const k in hj) { CLIP[k] = {}; for (const n in hj[k]) { const c = hj[k][n], tr = c.t.map(([bone, p, len, off, sc]) => { const w = p === 'r' ? 4 : 3, q = new Int16Array(hb, off, len * w), v = new Float32Array(len * w), t = new Float32Array(len); for (let i = 0; i < v.length; i++) v[i] = q[i] / 32767 * sc; for (let i = 0; i < len; i++) t[i] = len > 1 ? c.d * i / (len - 1) : 0; return p === 'r' ? new T.QuaternionKeyframeTrack(san(bone) + '.quaternion', t, v) : new T.VectorKeyframeTrack(san(bone) + '.position', t, v); }); CLIP[k][n] = new T.AnimationClip(n, c.d, tr); } }
+  let i = 0; await Promise.all(names.map(async n => { const animal = CLIP[n], g = await loader.loadAsync(base + (animal ? '' : 'insan/') + n + '.glb'); BASE[n] = g.scene; prep(n, g.scene, animal); step(++i / names.length); }));
+}
+function smooth(g) { // aynı noktadaki köşelerin yönünü birleştirir: yumuşak yüzey
+  const p = g.attributes.position, ix = g.index, m = new Map(), id = new Int32Array(p.count); let n = 0; for (let i = 0; i < p.count; i++) { const k = Math.round(p.getX(i) * 2e4) + ',' + Math.round(p.getY(i) * 2e4) + ',' + Math.round(p.getZ(i) * 2e4); let v = m.get(k); if (v === undefined) m.set(k, v = n++); id[i] = v; }
+  const N = new Float32Array(n * 3), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(); for (let i = 0; i < ix.count; i += 3) { const A = ix.getX(i), B = ix.getX(i + 1), C = ix.getX(i + 2); a.fromBufferAttribute(p, A); b.fromBufferAttribute(p, B).sub(a); c.fromBufferAttribute(p, C).sub(a); b.cross(c); for (const k of [A, B, C]) { const o = id[k] * 3; N[o] += b.x; N[o + 1] += b.y; N[o + 2] += b.z; } }
+  const O = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const o = id[i] * 3, L = Math.hypot(N[o], N[o + 1], N[o + 2]) || 1; O[i * 3] = N[o] / L; O[i * 3 + 1] = N[o + 1] / L; O[i * 3 + 2] = N[o + 2] / L; } g.setAttribute('normal', new T.BufferAttribute(O, 3));
+}
+function prep(n, scene, animal) {
+  scene.updateMatrixWorld(true); scene.traverse(o => { if (o.isSkinnedMesh) { o.frustumCulled = false; if (!o.geometry.attributes.normal) smooth(o.geometry); scene.userData.mesh ||= []; } });
+  const b = {}; scene.traverse(o => { if (o.isBone) b[o.name] = o.matrixWorld.clone(); }); scene.userData.bind = b;
+}
+const matBody = new T.MeshLambertMaterial({ vertexColors: true });
+const _c = new T.Color(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _pq = new T.Quaternion(), _v = new T.Vector3(), _m = new T.Matrix4(), _m2 = new T.Matrix4(), _v2 = new T.Vector3(), X = new T.Vector3(1, 0, 0), Y = new T.Vector3(0, 1, 0), Z = new T.Vector3(0, 0, 1);
+const geoC = new Map();
+function dressed(model, look) {
+  const key = model + JSON.stringify(look.c || {}) + (look.skin || '') + (look.hair || ''); if (geoC.has(key)) return geoC.get(key); let src; BASE[model].traverse(o => { if (o.isSkinnedMesh) src = o.geometry; }); const R = RENK[model], pal = R.m.map((n, i) => { const s = n.split('/').pop(); let c = R.c[i]; if (/Skin/.test(s)) { c = look.skin || '#e2b48c'; if (/Darker/.test(s)) c = '#' + _c.set(c).multiplyScalar(.86).getHexString(); } else if (/^(Hair|Moustache)/.test(s) || (model === 'woman-a' && n === 'Head/Red') || (/punk/.test(model) && n === 'Head/Pink')) c = look.hair || c; else if (s === 'White') c = '#f2f2f0'; if (s === 'Eyebrows') c = look.brow || look.hair || c; if (s === 'Eye' || (s === 'Brown' && /woman/.test(model) && !/adventurer/.test(model))) c = '#2a1c14'; return look.c?.[n] || look.c?.[s] || c; }).map(c => { _c.set(c); return [_c.r, _c.g, _c.b]; });
+  const at = src.attributes._palette || src.attributes._PALETTE, n = src.attributes.position.count, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const p = pal[at.getX(i)] || [1, 0, 1]; C.set(p, i * 3); } const g = new T.BufferGeometry(); for (const k in src.attributes) if (!/palette/i.test(k)) g.setAttribute(k, src.attributes[k]); g.setIndex(src.index); g.setAttribute('color', new T.BufferAttribute(C, 3)); g.boundingSphere = new T.Sphere(new T.Vector3(0, 1, 0), 3); geoC.set(key, g); return g;
+}
+// aksesuarlar: kafa kemiğine takılır. b: Batch, ölçüler baş merkezine göre (y=0 başın ortası)
+const WEAR = {
+  polis: b => { b.cyl(0, .055, 0, .137, .055, '#1d2b55', 16).add(G.cyl(16, 1.22), 0, .125, .008, .13, .05, .142, '#24366b', 0, .08); b.add(G.cyl(14), 0, .055, .1, .1, .014, .09, '#10172e', 0, .2); b.box(0, .072, .14, .045, .045, .02, '#ffd34d'); },
+  biyik: (b, c) => { b.sph(-.016, -.05, .112, .021, .0075, .012, c, 8, 6).sph(.016, -.05, .112, .021, .0075, .012, c, 8, 6); },
+  sofor: b => { b.sph(0, .06, -.005, .13, .1, .14, '#3d4654', 14, 8); b.add(G.cyl(14), 0, .07, .11, .105, .016, .09, '#2f3743', 0, .12); },
+  hemsire: b => { b.box(0, .125, .02, .17, .07, .12, '#ffffff').box(0, .145, .083, .055, .018, .012, '#e04848').box(0, .127, .083, .018, .055, .012, '#e04848'); },
+  gozluk: b => { for (const s of [-1, 1]) { b.add(G.tor(.16), s * .046, .012, .128, .034, .03, .03, '#26282e'); } b.box(0, .01, .13, .03, .008, .008, '#26282e'); for (const s of [-1, 1]) b.box(s * .083, .01, .07, .006, .01, .12, '#26282e'); },
+  asci: b => { b.cyl(0, .09, 0, .11, .1, '#ffffff', 14).sph(0, .23, 0, .15, .085, .15, '#ffffff', 12, 8); },
+  parti: b => { b.cone(0, .09, 0, .085, .24, '#ff5d8f', 12).sph(0, .33, 0, .03, .03, .03, '#ffe36b', 8, 6); b.cyl(0, .12, 0, .076, .025, '#ffe36b', 12); },
+  topuz: (b, c) => { b.sph(0, .12, -.1, .07, .065, .07, c, 10, 8); },
+  kurdele: b => { b.sph(-.05, .14, .02, .045, .03, .02, '#ff5d8f', 8, 6).sph(.05, .14, .02, .045, .03, .02, '#ff5d8f', 8, 6).sph(0, .14, .025, .018, .018, .02, '#ffd1e0', 8, 6); },
+  sac: (b, c) => { b.sph(0, .055, -.02, .118, .105, .125, c, 14, 10); b.sph(-.03, .13, .06, .05, .035, .05, c, 8, 6); },
+  bebek: (b, c) => { b.sph(0, .07, -.03, .112, .09, .115, c, 14, 10).sph(.0, .16, .02, .02, .03, .02, c, 6, 5); },
+  kasket: (b, c) => { b.sph(0, .055, -.005, .128, .105, .135, c || '#d9483b', 14, 9); b.add(G.cyl(14), 0, .07, .125, .09, .016, .1, c || '#d9483b', 0, .1); },
+};
+const wm = new T.MeshLambertMaterial({ vertexColors: true }), wearC = new Map();
+export class Kisi {
+  // look: {m: model, c: renkler, skin, hair, w: [aksesuar], s: boy, head: kafa oranı}
+  constructor(look) {
+    this.look = look; const rigged = clone(BASE[look.m]); this.g = new T.Group(); this.in = new T.Group(); this.g.add(this.in); this.in.add(rigged); this.rig = rigged; this.b = {}; rigged.traverse(o => { if (o.isBone) this.b[o.name] = o; if (o.isSkinnedMesh) { this.mesh = o; } });
+    const animal = CLIP[look.m]; if (!animal) { this.mesh.geometry = dressed(look.m, look); this.mesh.material = matBody; } else if (this.mesh.geometry.attributes.color) this.mesh.material = matBody; this.mesh.castShadow = true; this.mesh.frustumCulled = false; const s = look.s || 1; this.in.scale.setScalar(s); this.h = (animal ? 1.4 : 1.85) * s;
+    this.mod = new Map(); this.mix = new T.AnimationMixer(rigged); this.act = {}; const set = animal || CLIP[RENK[look.m].r === 'w' ? 'women' : 'men']; for (const n in set) this.act[n] = this.mix.clipAction(set[n]); this.cur = null; this.t = Math.random() * 9; this.pose = null; this.poseK = 0; this.talk = 0; this.play('Idle', 0);
+    if (!animal) { this.mix.update(.01); this.kol = {}; for (const n of ['ShoulderL', 'UpperArmL', 'LowerArmL', 'WristL', 'ShoulderR', 'UpperArmR', 'LowerArmR', 'WristR']) if (this.b[n]) this.kol[n] = this.b[n].quaternion.clone(); }
+    this.mix.update(Math.random() * 2);
+    if (look.head && look.head !== 1 && this.b.Head) this.headS = look.head; if (look.w) for (const w of look.w) this.wear(w, look.hair);
+  }
+  wear(k, col) { const bone = this.b.Head, key = k + (col || ''); let g = wearC.get(key); if (!g) { const b = new Batch(); WEAR[k](b, col || '#5a3a24'); g = b.geo(); wearC.set(key, g); } const m = new T.Mesh(g, wm); m.castShadow = true; const bd = BASE[this.look.m].userData.bind.Head, p = new T.Vector3().setFromMatrixPosition(bd); _m.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y + .1, p.z + .012)); m.matrixAutoUpdate = false; m.matrix.copy(_m); m.userData.w = k; bone.add(m); (this.worn ||= {})[k] = m; return m; }
+  unwear(k) { const m = this.worn?.[k]; if (m) { m.removeFromParent(); delete this.worn[k]; } }
+  play(n, f = .22, o = {}) { const a = this.act[n]; if (!a || this.cur === n && !o.force) return; const p = this.act[this.cur]; a.reset(); a.enabled = true; a.setEffectiveWeight(1); a.timeScale = o.speed || 1; a.setLoop(o.once ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = !!o.once; a.play(); if (p && f) p.crossFadeTo(a, f, false); else if (p) p.stop(); this.cur = n; if (o.once) this.back = (a.getClip().duration / (o.speed || 1)) - .15; else this.back = 0; }
+  once(n, speed = 1) { if (this.act[n]) this.play(n, .15, { once: 1, speed, force: 1 }); }
+  // dünya eksenine göre kemik döndürür
+  rot(bone, axis, a) { const b = this.b[bone]; if (!b || !a) return; if (!this.mod.has(b)) this.mod.set(b, [b.quaternion.clone(), b.position.clone()]); b.parent.getWorldQuaternion(_pq); this.in.getWorldQuaternion(_q2); _v.copy(axis).applyQuaternion(_q2); _v.applyQuaternion(_pq.invert()); _q.setFromAxisAngle(_v, a); b.quaternion.premultiply(_q); b.updateMatrixWorld(true); }
+  // ayaklar bacağın ucuna yapışır (iskelette ayrı duruyorlar)
+  feet(k) { const bd = BASE[this.look.m].userData.bind; for (const s of ['L', 'R']) { const l = this.b['LowerLeg' + s], f = this.b['Foot' + s]; if (!f || !bd['Foot' + s]) continue; if (!this.mod.has(f)) this.mod.set(f, [f.quaternion.clone(), f.position.clone()]); _m.copy(bd['LowerLeg' + s]).invert().multiply(bd['Foot' + s]).premultiply(l.matrixWorld).premultiply(_m2.copy(f.parent.matrixWorld).invert()); _m.decompose(_v, _q, _v2); f.position.lerp(_v, k); f.quaternion.slerp(_q, k); f.updateMatrixWorld(true); } }
+  update(dt, near = 1) {
+    this.t += dt; if (this.back > 0) { this.back -= dt; if (this.back <= 0) this.play('Idle', .25); } for (const [b, [q, v]] of this.mod) { b.quaternion.copy(q); b.position.copy(v); } this.mod.clear(); this.mix.update(dt); const p = this.pose; this.poseK = lerp(this.poseK, p ? 1 : 0, 1 - Math.exp(-dt * 9)); if (p) this.last = p; const k = this.poseK, L = this.last, t = this.t; if (this.headS) this.b.Head.scale.setScalar(this.headS);
+    if ((k > .02 && L) || this.talk) {
+      this.g.updateMatrixWorld(true);
+      if (L && k > .02) {
+        if (L === 'sit' || L === 'drive' || L === 'ground') { const up = L === 'ground' ? -1.5 : -1.42, lo = L === 'ground' ? .25 : 1.4; for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1; this.rot('UpperLeg' + s, X, up * k); this.rot('UpperLeg' + s, Y, sg * .13 * k); this.rot('LowerLeg' + s, X, lo * k); } this.feet(k); if (L === 'drive') for (const s of ['L', 'R']) { this.rot('UpperArm' + s, X, -.85 * k); this.rot('LowerArm' + s, X, -.45 * k); } }
+        if (L === 'cheer') for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1; this.rot('UpperArm' + s, Z, sg * (2.35 + Math.sin(t * 9 + (s === 'L' ? 0 : 1)) * .22) * k); this.rot('LowerArm' + s, Z, sg * (.25 + Math.sin(t * 9) * .15) * k); }
+        if (L === 'carry') for (const s of ['L', 'R']) { this.rot('UpperArm' + s, X, -.75 * k); this.rot('LowerArm' + s, X, -.75 * k); }
+        if (L === 'phone') { this.rot('UpperArmR', X, -.9 * k); this.rot('LowerArmR', X, -1.9 * k); }
+        if (L === 'aim') { const e = this.egim || 0; for (const n in this.kol) { const b = this.b[n]; if (!this.mod.has(b)) this.mod.set(b, [b.quaternion.clone(), b.position.clone()]); b.quaternion.slerp(this.kol[n], k); b.updateMatrixWorld(true); } this.rot('UpperArmR', X, (-1.28 + e) * k); this.rot('UpperArmR', Y, .3 * k); this.rot('LowerArmR', X, -.3 * k); this.rot('UpperArmL', X, (-1.2 + e) * k); this.rot('UpperArmL', Y, -.62 * k); this.rot('LowerArmL', X, -.28 * k); }
+        if (L === 'point') { this.rot('UpperArmR', X, -1.45 * k); this.rot('LowerArmR', X, -.1 * k); }
+        if (L === 'fly') { for (const s of ['L', 'R']) { const sg = s === 'L' ? 1 : -1; this.rot('UpperArm' + s, Z, sg * .5 * k); this.rot('UpperLeg' + s, X, (.25 + Math.sin(t * 3 + sg) * .1) * k); this.rot('LowerLeg' + s, X, .35 * k); } this.feet(k); }
+      }
+      if (this.talk) { const w = this.talk; this.rot('Head', X, Math.sin(t * 5.2) * .06 * w); this.rot('Head', Y, Math.sin(t * 1.7) * .1 * w); if (!L || k < .3) { this.rot('UpperArmR', X, (-.45 + Math.sin(t * 2.6) * .16) * w); this.rot('LowerArmR', X, (-.95 + Math.sin(t * 3.4) * .3) * w); this.rot('UpperArmL', X, (-.2 + Math.sin(t * 2.1 + 1) * .13) * w); this.rot('LowerArmL', X, (-.6 + Math.sin(t * 2.9 + 2) * .25) * w); } }
+    }
+  }
+}
+export const CANAVAR = ['Alien', 'Cactus', 'Crab', 'Cyclops', 'Ghost', 'GreenDemon', 'Mushroom', 'Yeti'];
+export const ANIMALS = ['Cow', 'Horse', 'ShibaInu'];
+export const MODELS = ['adventurer-woman', 'beach-man', 'business-man', 'casual-man', 'farmer-man', 'hooded-woman', 'hoodie-man', 'punk-man', 'punk-woman', 'suit-woman', 'woman-a', 'woman-b', 'worker-man', 'worker-woman'];
