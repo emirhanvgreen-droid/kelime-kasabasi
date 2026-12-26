@@ -9,7 +9,7 @@ import { KADRO } from './kadro.js';
 import { say, S, setSound, wake, engine, jet, hush, uyu, muzikKur } from './ses.js';
 import { setR, face } from './resim.js';
 import { Ekstra, gunluk } from './ekstra.js';
-import { eskiSecili, eskiKaydet, eskiGorev } from './eski.js';
+import { eskiSecili, eskiOneri, eskiKaydet, eskiGorev } from './eski.js';
 import * as A from './ui.js';
 import { EK, ekranKur, nokta, degisti, tamEkran } from './ekran.js';
 import { GOREV, SAVAS, ray } from './gorev.js';
@@ -37,8 +37,8 @@ class Oyun {
   async bolumYukle() {
     const J = u => fetch('veri/' + u).then(r => r.json()), K = this.K, B = await J('bolumler.json'), n = B.some(b => b.n === K.bolum) ? K.bolum : 1, D = await J(B.find(b => b.n === n).dosya), O = await Promise.all(B.filter(b => b.n < n).map(b => J(b.dosya).then(d => [b.n, d.kelime]))); U.D = this.D = D; U.ES = O.flatMap(q => q[1]); this.bolum = n; this.bolumler = B; this.bolumK = {}; O.forEach(([i, k]) => { this.bolumK[i] = k.map(x => x.w); }); this.eskiKur();
   }
-  // seçilen eski kelimeleri görevlere ve serbest oyunlara katar; L verilirse yeni seçimi saklar
-  eskiKur(L) { const K = this.K, n = this.bolum; if (L) { eskiKaydet(K, n, L); this.kaydet(); } this.eski = eskiSecili(K, n) || []; this.eskiSor = n > 1 && !eskiSecili(K, n); eskiGorev(K, this.D, n); this.tum = this.D.kelime.concat(U.ES.filter(x => this.eski.includes(x.w))); }
+  // bölüm ilk açıldığında eski kelimeleri seçer; 40 tanesi göreve, sıradaki 40 tanesi balık, arena, radyo gibi serbest oyunlara girer
+  eskiKur() { const K = this.K, n = this.bolum, B = this.bolumler, L = this.bolumK; if (n > 1 && !eskiSecili(K, n)) { eskiKaydet(K, n, eskiOneri(K, B, L, n, [])); this.kaydet(); } this.eski = eskiSecili(K, n) || []; eskiGorev(K, this.D, n); const ek = n > 1 ? eskiOneri(K, B, L, n, this.eski) : []; this.tum = this.D.kelime.concat(U.ES.filter(x => this.eski.includes(x.w) || ek.includes(x.w))); }
   boyut() { ekranKur(this.K.yatay && !this.adYaz); const w = EK.w, h = EK.h; this.R.setSize(w, h, false); this.cam.aspect = w / h; this.cam.fov = w < h ? 66 : 54; this.cam.updateProjectionMatrix(); }
   // ------------------------------------------------ oyuncu
   oyuncuKur() { const p = this.W.places.home; this.p = { x: p.x + 6, z: p.z - 6, y: 0, vy: 0, a: 0, v: 0, mode: 'yaya', yer: true, adim: 0 }; this.yaw = Math.PI; this.pitch = .3; this.dist = 6; this.kamT = 0; this.giyin(); this.arabaKur(); }
@@ -145,7 +145,7 @@ class Oyun {
   // ------------------------------------------------ hikâye
   siradaki() { return this.D.gorev.find(g => !this.K.gorev[g.id]); }
   // görevler arası: sıradaki kişinin yanına git
-  akis() { if (this.gorevde) return; if (this.eskiSor && !this.eskiGor) { this.eskiGor = 1; setTimeout(() => { if (!this.gorevde) A.eskiSayfa(); }, 400); } const g = this.secili || this.siradaki(); this.secili = null; this.sahneKur(g); if (!g) { A.hedef('1. bölüm bitti! Serbestçe gez.'); this.hedefKoy(null); this.konusulan = null; return; } const y = this.kisiYeri(g), k = this.koy(g.kim, y.x, y.z, y.a); this.hedefKoy(y.x, y.z); A.hedef(`<b>${KADRO[g.kim].ad}</b> seni bekliyor. Yanına git ve konuş.`); this.konusulan = { id: g.kim, f: () => this.oyna(g) }; this.sky.set(g.sky); if (Object.keys(this.K.gorev).length && !this.K.tanit) { this.K.tanit = 1; this.kaydet(); setTimeout(() => { if (!this.gorevde) { A.ipucu('Yeni: Gözlük tuşuna bas, etrafındaki eşyaların İngilizcesini gör'); setTimeout(() => A.ipucu(''), 8000); } }, 2600); } if (!Object.keys(this.K.gorev).length && !this._ogr) { this._ogr = 1; A.ipucu('Sol alttan yürü. Ekranı kaydırıp etrafa bak.'); setTimeout(() => A.ipucu(''), 9000); } }
+  akis() { if (this.gorevde) return; const g = this.secili || this.siradaki(); this.secili = null; this.sahneKur(g); if (!g) { A.hedef('1. bölüm bitti! Serbestçe gez.'); this.hedefKoy(null); this.konusulan = null; return; } const y = this.kisiYeri(g), k = this.koy(g.kim, y.x, y.z, y.a); this.hedefKoy(y.x, y.z); A.hedef(`<b>${KADRO[g.kim].ad}</b> seni bekliyor. Yanına git ve konuş.`); this.konusulan = { id: g.kim, f: () => this.oyna(g) }; this.sky.set(g.sky); if (Object.keys(this.K.gorev).length && !this.K.tanit) { this.K.tanit = 1; this.kaydet(); setTimeout(() => { if (!this.gorevde) { A.ipucu('Yeni: Gözlük tuşuna bas, etrafındaki eşyaların İngilizcesini gör'); setTimeout(() => A.ipucu(''), 8000); } }, 2600); } if (!Object.keys(this.K.gorev).length && !this._ogr) { this._ogr = 1; A.ipucu('Sol alttan yürü. Ekranı kaydırıp etrafa bak.'); setTimeout(() => A.ipucu(''), 9000); } }
   kisiYeri(g) { const p = this.W.places[g.yer], f = this.W.free(p.x, p.z, .7, false); return { x: f.x, z: f.z, a: p.a }; }
   // kasabadaki kişiler görev dışında kendi yerlerinde durur
   sahneKur(g) { this.kaldir(() => true); const W = this.W.places, y = (id, k, dx, dz, o) => { if (g?.kim === id) return; const f = this.W.free(W[k].x + dx, W[k].z + dz, .6, false); this.koy(id, f.x, f.z, W[k].a, { gez: { x: f.x, z: f.z, r: 3 }, ...o }); }; y('waiter', 'cafe', 2, 1); y('gma', 'park', 4, 2); y('mrkaya', 'plaza', -9, 4); y('gpa', 'farm', 4, 2); y('aunt', 'hospital', 1, 4); y('uncle', 'station', 5, 1); y('kaya', 'kaya', 2, -1); if (!g || !['ali', 'mom', 'dad'].includes(g.kim)) { y('elif', 'garden', 4, 4); } }
@@ -193,7 +193,7 @@ class Oyun {
   }
   // kelime sonucu: ilk cevap sayılır
   olay(t, n) { this.ekstra?.olay(t, n); }
-  bildi(w, ok) { const K = this.K, R = this.puan; if (ok) this.olay('kelime'); if (!R.sorulan.has(w)) { R.sorulan.add(w); R[ok ? 'ok' : 'no']++; if (!ok) R.yanlis.add(w); } else if (!ok) R.yanlis.add(w); if (ok) K.kelime[w] = (K.kelime[w] || 0) + 1; else K.tekrar[w] = 1; this.kaydet(); }
+  bildi(w, ok) { const K = this.K, R = this.puan; if (ok) this.olay('kelime'); if (!R.sorulan.has(w)) { R.sorulan.add(w); R[ok ? 'ok' : 'no']++; if (!ok) R.yanlis.add(w); } else if (!ok) R.yanlis.add(w); if (ok) K.kelime[w] = (K.kelime[w] || 0) + 1; else { K.tekrar[w] = 1; (K.zor ||= {})[w] = (K.zor[w] || 0) + 1; } this.kaydet(); }
   // karışmayacak yanlış seçenekler
   celdirici(w, n, H) { const x = A.wordOf(w), Q = { present: 'gift' }; const tr = s => new Set(s.toLowerCase().split(/[^a-zçğıöşü]+/).filter(t => t.length > 2)), a = tr(x.tr); const ayni = [['child', 'boy', 'girl', 'baby', 'person', 'friend', 'student'], ['man', 'father', 'husband', 'adult', 'person', 'uncle', 'son', 'brother'], ['woman', 'mother', 'wife', 'adult', 'person', 'aunt', 'daughter', 'sister'], ['parent', 'mother', 'father', 'family'], ['people', 'person', 'family', 'guest'], ['time', 'hour', 'clock', 'now'], ['many', 'all'], ['morning', 'early'], ['night', 'evening', 'late'], ['week', 'weekend', 'Saturday', 'Sunday'], ['date', 'today', 'day', 'November'], ['child', 'cousin', 'daughter', 'son', 'sister', 'brother']]; const kot = new Set(ayni.filter(g => g.includes(w)).flat()); const h = (H || [...(this.gorevde?.w || []), ...this.D.kelime.map(k => k.w)]).filter((v, i, L) => v !== w && L.indexOf(v) === i && !kot.has(v) && ![...tr(A.wordOf(v).tr)].some(t => a.has(t))); const g = this.gorevde?.w || [], ilk = h.filter(v => g.includes(v)).sort(() => Math.random() - .5), son = h.filter(v => !g.includes(v)).sort(() => Math.random() - .5); return [...ilk, ...son].slice(0, n); }
   ayarla(k) { const K = this.K; if (k === 'ses') setSound(K.ses); if (k === 'muzik') { muzikKur(K.muzik); wake(); } if (k === 'altyazi') U.altyazi = K.altyazi; if (k === 'yatay') this.boyut(); if (k === 'kalite') setTimeout(() => location.reload(), 250); }

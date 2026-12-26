@@ -1,19 +1,18 @@
-// Eski kelimeler: yeni bölümde önceki bölümlerden hangi kelimelerin geri geleceğini oyuncu seçer
+// Eski kelimeler: yeni bölümde önceki bölümlerin kelimeleri kendiliğinden geri gelir
 export const HAFTA_SAYI = { A1: 30, A2: 30, B1: 80, B2: 90 }, ESKI_HAFTA = 10;
 const kay = K => { const E = K.eski ||= {}; E.b ||= {}; E.k ||= {}; return E; };
 // kelime daha önce kaç bölümde geri geldi (n: şimdiki bölüm sayılmaz)
 export function kacKez(K, n) { const E = kay(K), S = {}; for (const b in E.b) if (+b !== n) for (const w of E.b[b]) S[w] = (S[w] || 0) + 1; return S; }
 export const eskiSecili = (K, n) => kay(K).b[n] || null;
-// sıradan öneri: bu haftadan 30 (B1 80, B2 90), eski haftalardan 10; önce hiç geri gelmeyenler. Tekrar listesindekiler zaten her gün geliyor, atlanır
+// seçim: bu haftadan 30 (B1 80, B2 90), eski haftalardan 10; önce hiç geri gelmeyenler, onların içinde de en çok yanlış yapılanlar. Tekrar listesindekiler zaten her gün geliyor, atlanır
 export function eskiOneri(K, B, L, n, secili) {
-  const bu = B.find(b => b.n === n), S = kacKez(K, n), var1 = new Set(secili), once = B.filter(b => b.n < n), hs = HAFTA_SAYI[bu?.seviye] || 30; const havuz = f => { const P = [...new Set(once.filter(f).flatMap(b => L[b.n] || []))].filter(w => !K.tekrar[w] && !var1.has(w)); return P.map((w, i) => [S[w] || 0, i, w]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(q => q[2]); };
+  const bu = B.find(b => b.n === n), S = kacKez(K, n), var1 = new Set(secili), once = B.filter(b => b.n < n), hs = HAFTA_SAYI[bu?.seviye] || 30; const havuz = f => { const P = [...new Set(once.filter(f).flatMap(b => L[b.n] || []))].filter(w => !K.tekrar[w] && !var1.has(w)); const Z = K.zor || {}; return P.map((w, i) => [S[w] || 0, -(Z[w] || 0), i, w]).sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).map(q => q[3]); };
   const H = havuz(b => b.hafta === bu.hafta), G = havuz(b => b.hafta !== bu.hafta), T = hs + ESKI_HAFTA; let R = H.slice(0, hs); R = R.concat(G.slice(0, T - R.length)); return R.concat(H.slice(hs, hs + T - R.length)).slice(0, T);
 }
 // seçimi saklar: oynanmış görevler olduğu gibi kalır, kalan kelimeler onarlı yeni görevlere bölünür
 export function eskiKaydet(K, n, L) {
   const E = kay(K), P = (E.k[n] || []).filter(p => K.gorev[p.id]), bitti = new Set(P.flatMap(p => p.w)), k = L.filter(w => !bitti.has(w)); let no = 1 + Math.max(-1, ...(E.k[n] || []).map(p => +p.id.split('_')[1])); const say = Math.ceil(k.length / 10), Y = []; for (let i = 0; i < say; i++) Y.push({ id: `eski${n}_${no++}`, w: k.slice(Math.floor(i * k.length / say), Math.floor((i + 1) * k.length / say)) }); E.k[n] = [...P, ...Y]; E.b[n] = [...bitti, ...k];
 }
-export const eskiOynanan = (K, n) => new Set((kay(K).k[n] || []).filter(p => K.gorev[p.id]).flatMap(p => p.w));
 const KISI = [
   ['gma', 'park', 'balon', 'Hello, dear! Do you remember the old words?', 'Merhaba canım! Eski kelimeleri hatırlıyor musun?', 'They are in the balloons. Pop the right one!', 'Balonların içindeler. Doğru olanı patlat!', 'Wonderful! You never forget!', 'Harika! Sen hiç unutmuyorsun!'],
   ['deniz', 'beach', 'baskin', 'Oh no! The old monsters are back!', 'Olamaz! Eski canavarlar geri döndü!', 'You know these words. Help me!', 'Bu kelimeleri biliyorsun. Bana yardım et!', 'Thank you! They are gone.', 'Teşekkürler! Gittiler.'],
