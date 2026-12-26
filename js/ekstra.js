@@ -2,7 +2,7 @@
 import * as T from './three.module.min.js';
 import { clamp, lerp, TAU, angDiff } from './temel.js';
 import { model } from './paket.js';
-import { S, say, muzikKur, muzikDuzey, muzikTur } from './ses.js';
+import { S, say, muzikKur, muzikDuzey, muzikTur, muzikSec } from './ses.js';
 import { sahneFoto, resimKoy, has as resimVar, NUM } from './resim.js';
 import * as A from './ui.js';
 import { EK } from './ekran.js';
@@ -24,7 +24,7 @@ export class Ekstra {
     this.O = O; const K = O.K; this.goz = false; this.et = []; this.sec = []; this.st = 0; gunluk(K); this.sabit = O.W.env.concat(this.yerler()); this.kap = $('#goz'); try { this.album = JSON.parse(localStorage.getItem('oyun-album')) || {}; } catch (e) { this.album = {}; } for (const w in this.album) if (!resimVar(w)) resimKoy(w, this.album[w]);
     for (let i = 0; i < 8; i++) { const b = document.createElement('button'); b.className = 'gz'; b.style.display = 'none'; b.onclick = () => this.bak(this.sec[i]); this.kap.append(b); this.et.push(b); }
     this.sandik = SAND.map(([x, z], i) => { const f = O.W.free(x, z, .9, false), g = model('chest', { s: 1, noglow: 1 }); g.position.set(f.x, 0, f.z); g.rotation.y = i * 1.7; g.traverse(o => { if (o.isMesh) o.castShadow = true; }); const l = new T.Sprite(new T.SpriteMaterial({ map: O.W.glowTex, color: '#ffd76a', transparent: true, blending: T.AdditiveBlending, depthWrite: false })); l.scale.setScalar(2.6); l.position.y = 1; g.add(l); O.sc.add(g); O.W.post(f.x, f.z, .6, 1.1); const s = { i, x: f.x, z: f.z, g, l, kapak: Object.values(g.parts)[0], a: 0 }; if (K.sandik[i]) { s.acik = 1; s.a = 1; l.visible = false; } return s; });
-    this.radT = 0; muzikKur(K.muzik);
+    this.radT = 0; muzikSec(K.sarki); muzikKur(K.muzik);
   }
   yerler() { return [['clock', 39, 0, -34.6], ['hospital', -95.6, 0, -22], ['school', -95.6, 0, 22], ['station', 0, 0, -73.4], ['market', -63, 0, -8.4], ['cafe', -47, 0, -8.4], ['toy', -14.5, 0, -8.4], ['museum', 63, 0, -39.4], ['building', -46, 0, -39], ['building', -14, 0, -39], ['house', -62, 0, 13], ['house', -45, 0, 13], ['house', -28, 0, 13], ['house', -26, 0, 83], ['garden', -45, 0, 40], ['park', 39, 0, 10], ['beach', 117, 0, 2], ['sea', 150, 0, 26], ['sea', 140, 0, -30], ['road', 28, 0, 0], ['road', 0, 0, 32], ['road', 80, 0, 26], ['road', -40, 0, 60], ['street', -34, 0, 0], ['village', -34, 0, 78]]; }
   // ------------------------------------------------ kelime gözlüğü
