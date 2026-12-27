@@ -38,6 +38,11 @@ svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 #yon{position:absolute;left:calc(22px + var(--sl));bottom:calc(30px + var(--sb));display:flex;gap:16px}#yon .tus{width:84px;height:84px;font-size:42px}.tus.pedal{width:92px;height:78px;border-radius:26px;grid-column:1/-1;font-size:38px;justify-self:end}.tus.gaz{background:#2aa876;color:#fff}.tus.basik{transform:scale(.93);filter:brightness(.86)}.tus.yanik{background:var(--gun)}.tus.rk{background:#fff;color:var(--mercan2)}
 #karanlik{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 52%,rgba(4,8,16,0) 40%,rgba(4,8,16,.5) 80%,rgba(3,5,12,.85) 100%)}
 .kart.kd{background:#f1e2bd}.kd .b{display:flex;gap:12px;align-items:flex-start}.kd .b p{flex:1;font-size:23px;line-height:1.35;font-weight:500}.kd em{font-style:normal;color:var(--mercan2);font-weight:600}.kd .t{font-size:16.5px;color:var(--ink2);margin-top:10px;line-height:1.4}
+.rnk{background:#fff;border-radius:18px;padding:9px 12px;display:grid;justify-items:center;gap:3px;min-width:88px;box-shadow:0 2px 0 #e5d6b4}.rnk.on{box-shadow:inset 0 0 0 3px var(--mercan)}.rnk i{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(22,35,61,.15)}.rnk b{font-size:15px;font-weight:600}.rnk span{font-size:13.5px;color:var(--ink2);display:flex;gap:4px;align-items:center}
+#gecis{position:absolute;inset:0;background:#05060d;opacity:0;pointer-events:none;transition:opacity .35s}
+.secim{position:absolute;left:0;right:0;bottom:calc(20px + var(--sb));display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 14px;pointer-events:none}.secim button{pointer-events:auto;min-width:74px;min-height:66px;border-radius:24px;background:var(--cream);box-shadow:0 5px 0 #d9c69c,0 9px 20px rgba(10,20,40,.35);font-size:21px;font-weight:600;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:9px}.secim button:active{transform:translateY(3px)}.secim i{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 -5px 9px rgba(0,0,0,.22),0 0 0 3px #fff}.secim svg{width:34px;height:34px}.secim.genis{justify-content:space-between;padding:0 calc(26px + var(--sr)) 0 calc(26px + var(--sl))}.secim.genis button{min-width:118px;min-height:78px;background:var(--mercan);color:#fff;box-shadow:0 5px 0 var(--mercan2),0 9px 20px rgba(10,20,40,.35)}
+.noktalar{position:absolute;inset:0;pointer-events:none}.nkt{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;pointer-events:auto;background:rgba(255,196,61,.34);border:4px solid #ffc43d;box-shadow:0 0 0 3px rgba(22,35,61,.4)}.nkt.ufak{width:34px;height:34px;border-width:3px}.nkt.ok{background:#3ddc84;border-color:#fff}
+html.secv #dug,html.secv #joy{}
 #ipucu{position:absolute;left:50%;bottom:calc(180px + var(--sb));transform:translateX(-50%);background:rgba(22,35,61,.82);color:#fff;padding:9px 16px;border-radius:14px;font-size:15px;text-align:center;max-width:calc(78*var(--vw))}
 #ucan{position:absolute;inset:0;pointer-events:none;overflow:hidden}#ucan div{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-weight:700;font-size:34px;color:#fff;text-shadow:0 3px 0 rgba(22,35,61,.55),0 6px 18px rgba(0,0,0,.4);animation:uc 1.3s ease-out both;text-align:center;width:calc(90*var(--vw))}#ucan div.no{color:#ffd9d0}#ucan small{display:block;font-size:19px;font-weight:600}
 @keyframes uc{0%{opacity:0;transform:translate(-50%,-20%) scale(.7)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}70%{opacity:1;transform:translate(-50%,-62%)}100%{opacity:0;transform:translate(-50%,-105%)}}
@@ -103,7 +108,7 @@ html.yt #giris .kk{width:min(100%,640px);grid-template-columns:1fr 1fr;align-ite
 </style>
 </head>
 <body>
-<canvas id="c"></canvas><div id="karanlik"></div><div id="etiket"></div><div id="goz"></div>
+<canvas id="c"></canvas><div id="karanlik"></div><div id="gecis"></div><div id="etiket"></div><div id="goz"></div>
 <div id="hud" class="gizli">
 <button id="mini" aria-label="Harita"><canvas width="172" height="172"></canvas></button>
 <div id="sayac"></div><div id="sure" class="gizli"></div><div id="radyo" class="gizli"></div>

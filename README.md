@@ -3,6 +3,7 @@
 İngilizce kelimeleri ve konuşmayı oynayarak öğreten 3 boyutlu oyun. Bölüm bölüm ilerler; her bölümde kasabadaki insanlarla İngilizce konuşup görev alırsın.
 
 - 1. bölüm: Sürpriz parti. 109 kelime, 28 konuşma kalıbı, 22 görev.
+- 2. bölüm: Kayıp renkler. 109 kelime, 29 konuşma kalıbı, 16 yeni görev ve 4 eski kelime görevi. Yeni yerler: kendi evin, Gökkuşağı Adası, Kristal Mağara ve yer altı tüneli.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 

@@ -127,6 +127,7 @@ gl_FragColor=vec4(c,1.);
   }
   setShadow(r) { const c = this.sun.shadow.camera; c.left = -r; c.right = r; c.top = r; c.bottom = -r; c.updateProjectionMatrix(); }
   weather(w) { this.w = w || 'clear'; this.wantGloom = w === 'rain' ? .75 : w === 'snow' ? .5 : 0; this.rain.visible = w === 'rain'; this.snow.visible = w === 'snow'; }
+  preset(k, v) { TIME[k] = v; }
   zorla(k) { this.zor = k; this.set(this.ist || 'day'); }
   set(k, now) { this.ist = k; if (this.zor) k = this.zor; const t = { fn: 80, ff: 380, ...(TIME[k] || TIME.day) }; this.key = k; const o = {}; for (const q in t) o[q] = typeof t[q] === 'string' ? new T.Color(t[q]) : t[q]; this.to = o; if (now || !this.cur) { this.cur = {}; for (const q in o) this.cur[q] = o[q].isColor ? o[q].clone() : o[q]; } }
   update(dt, cam, focus, time) {

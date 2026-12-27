@@ -14,6 +14,8 @@ const ANI = [
   // kumsalda tek renkli halka
   { id: 'ucus', x: 111, z: -20, gizle: () => false, kur: g => { const b = new Batch(); b.add(G.tor(.1), 111, 2.1, -20, 1.05, 1.05, 1.05, '#ffc43d', 0, .5); b.cyl(111, 0, -20, .08, 1.05, '#fff3dc', 8); g.add(new T.Mesh(b.geo(), BM())); } },
 ];
+// 2. bölüm: evin yanında iki boş koli, okulun çiminde top
+ANI.push({ id: 'tasin', x: 95, z: -34, gizle: g => g.yer === 'evim', kur: g => { koy(g, 'cardboardboxopen', 94.9, 0, -34.4, 1.2, .4); koy(g, 'cardboardboxclosed', 94.2, 0, -33.7, 1, -.3); } }, { id: 'penalti', x: -121, z: 27, gizle: g => g.t === 'penalti', kur: g => { const b = new Batch(); b.sph(-121, .24, 27, .24, .24, .24, '#fff', 14, 10); for (let i = 0; i < 7; i++) { const a = i * 2.4, y = 1 - i / 3.4, r = Math.sqrt(Math.max(0, 1 - y * y)); b.sph(-121 + Math.cos(a) * r * .19, .24 + y * .19, 27 + Math.sin(a) * r * .19, .08, .08, .08, '#20242e', 7, 5); } g.add(new T.Mesh(b.geo(), BM())); } });
 export class Ani {
   constructor(O) { this.O = O; this.t = 0; this.L = ANI.map(a => { const g = new T.Group(); a.kur(g); g.visible = false; g.traverse(m => { if (m.isMesh) m.castShadow = true; }); O.sc.add(g); return { ...a, g }; }); }
   update(dt) { if ((this.t -= dt) > 0) return; this.t = .3; const O = this.O, p = O.p; for (const a of this.L) a.g.visible = !!O.K.gorev[a.id] && !(O.gorevde && a.gizle(O.gorevde)) && Math.hypot(a.x - p.x, a.z - p.z) < 90; }
