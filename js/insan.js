@@ -2,7 +2,7 @@
 import * as T from './three.module.min.js';
 import { GLTFLoader } from './GLTFLoader.js';
 import { clone } from './SkeletonUtils.js';
-import { G, Batch, clamp, lerp, angDiff } from './temel.js';
+import { G, Batch, clamp, lerp, angDiff, TAU } from './temel.js';
 
 let RENK = {}, BASE = {}, CLIP = {}; const san = n => n.replace(/[\s.:\[\]\/]/g, m => m === ' ' ? '_' : '');
 const loader = new GLTFLoader();
@@ -39,6 +39,11 @@ const WEAR = {
   topuz: (b, c) => { b.sph(0, .12, -.1, .07, .065, .07, c, 10, 8); },
   kurdele: b => { b.sph(-.05, .14, .02, .045, .03, .02, '#ff5d8f', 8, 6).sph(.05, .14, .02, .045, .03, .02, '#ff5d8f', 8, 6).sph(0, .14, .025, .018, .018, .02, '#ffd1e0', 8, 6); },
   sac: (b, c) => { b.sph(0, .055, -.02, .118, .105, .125, c, 14, 10); b.sph(-.03, .13, .06, .05, .035, .05, c, 8, 6); },
+  bere: b => { b.sph(0, .075, -.008, .125, .105, .13, '#e2352c', 16, 10); b.add(G.tor(.2), 0, .06, -.004, .121, .121, .126, '#fff6e6', 0, Math.PI / 2 + .06); b.sph(0, .19, -.01, .036, .036, .036, '#fff6e6', 10, 8); },
+  gunes: b => { for (const s of [-1, 1]) b.add(G.cyl(14, 1), s * .046, .01, .131, .037, .012, .031, '#15171f', 0, Math.PI / 2); b.box(0, .012, .132, .03, .008, .008, '#e8b23a'); for (const s of [-1, 1]) b.box(s * .083, .01, .07, .006, .012, .12, '#15171f'); },
+  tac: b => { b.cyl(0, .09, 0, .1, .045, '#ffcf2e', 16, 1.05); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; b.add(G.cone(5), Math.sin(a) * .098, .158, Math.cos(a) * .098, .025, .06, .025, '#ffcf2e'); b.sph(Math.sin(a) * .098, .192, Math.cos(a) * .098, .011, .011, .011, i % 2 ? '#e2352c' : '#2f8fe6', 6, 5); } },
+  sihirbaz: b => { b.add(G.cyl(18, 1), 0, .085, 0, .19, .012, .19, '#4a2fa0'); b.cone(0, .085, 0, .108, .3, '#5b3ac0', 16); for (let i = 0; i < 5; i++) b.sph(Math.sin(i * 1.4) * (.085 - i * .013), .13 + i * .045, Math.cos(i * 1.4) * (.085 - i * .013), .012, .012, .012, '#ffd34d', 6, 5); },
+  melon: b => { b.add(G.cyl(18, 1), 0, .085, 0, .165, .012, .175, '#22242c'); b.sph(0, .1, 0, .115, .1, .122, '#22242c', 16, 10); b.cyl(0, .09, 0, .118, .022, '#7a2f3a', 16); },
   bebek: (b, c) => { b.sph(0, .07, -.03, .112, .09, .115, c, 14, 10).sph(.0, .16, .02, .02, .03, .02, c, 6, 5); },
   kasket: (b, c) => { b.sph(0, .055, -.005, .128, .105, .135, c || '#d9483b', 14, 9); b.add(G.cyl(14), 0, .07, .125, .09, .016, .1, c || '#d9483b', 0, .1); },
 };
@@ -56,6 +61,8 @@ export class Kisi {
   wear(k, col) { const bone = this.b.Head, key = k + (col || ''); let g = wearC.get(key); if (!g) { const b = new Batch(); WEAR[k](b, col || '#5a3a24'); g = b.geo(); wearC.set(key, g); } const m = new T.Mesh(g, wm); m.castShadow = true; const bd = BASE[this.look.m].userData.bind.Head, p = new T.Vector3().setFromMatrixPosition(bd); _m.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y + .1, p.z + .012)); m.matrixAutoUpdate = false; m.matrix.copy(_m); m.userData.w = k; bone.add(m); (this.worn ||= {})[k] = m; return m; }
   // göğüs kemiğine takılır, gövdeyle birlikte eğilir; verilen konumlar göğsün ortasına göredir
   sirt(g) { const bd = BASE[this.look.m].userData.bind.Chest, p = new T.Vector3().setFromMatrixPosition(bd); g.matrixAutoUpdate = false; g.matrix.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y, p.z)); this.b.Chest.add(g); }
+  // bir kemiğe, duruş konumuna göre çizilmiş parçayı takar (kol, bacak)
+  kemik(ad, f) { const B = BASE[this.look.m].userData.bind, p = n => new T.Vector3().setFromMatrixPosition(B[n]); if (!B[ad] || !this.b[ad]) return; const m = f(p); m.matrixAutoUpdate = false; m.matrix.copy(B[ad]).invert(); m.castShadow = true; this.b[ad].add(m); }
   unwear(k) { const m = this.worn?.[k]; if (m) { m.removeFromParent(); delete this.worn[k]; } }
   play(n, f = .22, o = {}) { const a = this.act[n]; if (!a || this.cur === n && !o.force) return; const p = this.act[this.cur]; a.reset(); a.enabled = true; a.setEffectiveWeight(1); a.timeScale = o.speed || 1; a.setLoop(o.once ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = !!o.once; a.play(); if (p && f) p.crossFadeTo(a, f, false); else if (p) p.stop(); this.cur = n; if (o.once) this.back = (a.getClip().duration / (o.speed || 1)) - .15; else this.back = 0; }
   once(n, speed = 1) { if (this.act[n]) this.play(n, .15, { once: 1, speed, force: 1 }); }

@@ -3,6 +3,9 @@ import * as T from './three.module.min.js';
 import { clamp, lerp, TAU, rng, G, Batch, rrPath, textTex, FONT } from './temel.js';
 import { Topla, M, U, model, box } from './paket.js';
 import { evKur, icerde } from './ev.js';
+import { yeniKara, yeniIt, dagY, dagD, sehirD, sehirYol, hangi, alanda, denizGLSL } from './yerler.js';
+import { sehirKur } from './sehir.js';
+import { dagKur } from './dag.js';
 import { AD, adaD, adaKur, iskelede } from './ada.js';
 import { OR, KOP, ormanD, ormanKur, kopruZemin, kopruda } from './orman.js';
 
@@ -17,7 +20,7 @@ export const SEASON = ['winter', 'spring', 'summer', 'autumn'];
 export class Dunya {
   constructor(scene, q = {}) { this.scene = scene; this.q = q; this.grid = new Map(); this.places = {}; this.anim = []; this.parked = []; this.signs = []; this.lamps = []; this.r = rng(77); this.ring = rrPath(RING.hx, RING.hz, RING.r); this.t = new Topla(q.cell || 54); this.b = new Map(); this.root = new T.Group(); scene.add(this.root); }
   async kur(step = () => {}) {
-    const W = () => new Promise(r => setTimeout(r)); this.env = []; const AD = [[/^(CommonTree|Birch|Pine|CherryBlossom|palm)/, 'tree'], [/^(Flower|Bush.*Flowers|display-flowers)/, 'flower'], [/^chair/, 'chair'], [/^table/, 'table'], [/^loungesofa/, 'sofa'], [/^light-curved/, 'lamp'], [/^display-fruit/, 'fruit'], [/^display-bread/, 'bread'], [/^Door/i, 'door'], [/Window/, 'window']], ekle = this.t.add.bind(this.t); this.t.add = (n, x, y, z, o) => { const a = AD.find(q => q[0].test(n)); if (a && y < 3.4) this.env.push([a[1], x, y, z]); return ekle(n, x, y, z, o); }; const L = [() => this.ground(), () => this.roads(), () => this.homes(), () => this.shops(), () => this.square(), () => this.park(), () => this.west(), () => this.north(), () => this.east(), () => this.farm(), () => ormanKur(this), () => this.green(), () => evKur(this), () => adaKur(this), () => this.bitir()];
+    const W = () => new Promise(r => setTimeout(r)); this.env = []; const AD = [[/^(CommonTree|Birch|Pine|CherryBlossom|palm)/, 'tree'], [/^(Flower|Bush.*Flowers|display-flowers)/, 'flower'], [/^chair/, 'chair'], [/^table/, 'table'], [/^loungesofa/, 'sofa'], [/^light-curved/, 'lamp'], [/^display-fruit/, 'fruit'], [/^display-bread/, 'bread'], [/^Door/i, 'door'], [/Window/, 'window']], ekle = this.t.add.bind(this.t); this.t.add = (n, x, y, z, o) => { const a = AD.find(q => q[0].test(n)); if (a && y < 3.4) this.env.push([a[1], x, y, z]); return ekle(n, x, y, z, o); }; const L = [() => this.ground(), () => this.roads(), () => this.homes(), () => this.shops(), () => this.square(), () => this.park(), () => this.west(), () => this.north(), () => this.east(), () => this.farm(), () => ormanKur(this), () => this.green(), () => evKur(this), () => adaKur(this), () => sehirKur(this), () => dagKur(this), () => this.bitir()];
     for (let i = 0; i < L.length; i++) { L[i](); step((i + 1) / L.length); await W(); }
   }
   B(x, z) { const k = Math.floor(x / 54) + ',' + Math.floor(z / 54); let b = this.b.get(k); if (!b) { b = new Batch(); b.at = [x, z]; this.b.set(k, b); } return b; }
@@ -34,16 +37,16 @@ export class Dunya {
       if (d >= r) continue; if (d > .0001) { p.x = cx + dx / d * r; p.z = cz + dz / d * r; hit = Math.max(hit, r - d); }
       else { const a = [p.x - o.x0, o.x1 - p.x, p.z - o.z0, o.z1 - p.z], i = a.indexOf(Math.min(...a)); if (i === 0) p.x = o.x0 - r; else if (i === 1) p.x = o.x1 + r; else if (i === 2) p.z = o.z0 - r; else p.z = o.z1 + r; hit = Math.max(hit, r); }
     }
-    if (y < -20) return hit + (this.magara ? this.magara.it(p, r) : 0); if (y > 2.4) { p.x = clamp(p.x, -350, 330); p.z = clamp(p.z, -165, 165); return hit; } if (p.x < -140 && Math.abs(p.z - KOP.z) < KOP.w + .7 && r < 1.2 && isleD(p.x, p.z) > .985 && ormanD(p.x, p.z) > .985) { p.z = clamp(p.z, KOP.z - KOP.w + .15, KOP.z + KOP.w - .15); return hit; } if (p.x < -164) { const e = ormanD(p.x, p.z); if (e > 1) { const k = Math.pow(1 / e, 1 / 2.6); p.x = OR.x + (p.x - OR.x) * k; p.z = OR.z + (p.z - OR.z) * k; hit = Math.max(hit, .05); } return hit; }
+    if (y < -20) return hit + (this.ozel ? this.ozel.it(p, r, y) : this.magara ? this.magara.it(p, r) : 0); if (y > 2.4 && y > dagY(p.x, p.z) + .6) { p.x = clamp(p.x, -350, 330); p.z = clamp(p.z, -430, 402); return hit; } { const q = yeniIt(p, r); if (q !== null) return hit + q; } if (p.x < -140 && Math.abs(p.z - KOP.z) < KOP.w + .7 && r < 1.2 && isleD(p.x, p.z) > .985 && ormanD(p.x, p.z) > .985) { p.z = clamp(p.z, KOP.z - KOP.w + .15, KOP.z + KOP.w - .15); return hit; } if (p.x < -164) { const e = ormanD(p.x, p.z); if (e > 1) { const k = Math.pow(1 / e, 1 / 2.6); p.x = OR.x + (p.x - OR.x) * k; p.z = OR.z + (p.z - OR.z) * k; hit = Math.max(hit, .05); } return hit; }
     if (p.x > 188) { if (iskelede(p.x, p.z, .4) && p.x < 217.5) { p.x = Math.max(p.x, 204); p.z = clamp(p.z, AD.z - 1.25, AD.z + 1.25); return hit; } const e = adaD(p.x, p.z); if (e > .97) { const k = Math.pow(.97 / e, 1 / 2.4); p.x = AD.x + (p.x - AD.x) * k; p.z = AD.z + (p.z - AD.z) * k; hit = Math.max(hit, .05); } return hit; }
     const pier = p.x > 120 && p.x < 171 && Math.abs(p.z - 8) < 2.6; if (pier) { p.x = Math.min(p.x, 169); if (p.x > 146) p.z = clamp(p.z, 6, 10); }
     else { const e = isleD(p.x, p.z); if (e > 1) { const k = Math.pow(1 / e, 1 / 3); p.x *= k; p.z *= k; hit = Math.max(hit, .05); } } return hit;
   }
-  floorAt(x, z, y) { let g = y < -20 ? this.magara.zemin(x, z) : icerde({ x, z }) ? .12 : iskelede(x, z) ? .55 : (x > 128 && Math.abs(z - 8) < 2.7) ? .55 : x < -140 ? kopruZemin(x, z) : 0; for (const o of this.near(x, z, .1)) if (!o.c && !o.off && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && o.h <= y + .55 && o.h > g) g = o.h; return g; }
-  blocked(x, z, r, y = 0) { return this.push({ x, z }, r, y) > 0; }
+  floorAt(x, z, y) { let g = y < -20 && this.ozel ? this.ozel.zemin(x, z, y) : y < -20 ? this.magara.zemin(x, z) : icerde({ x, z }) ? .12 : iskelede(x, z) ? .55 : (x > 128 && Math.abs(z - 8) < 2.7) ? .55 : x < -140 ? kopruZemin(x, z) : z > 200 ? dagY(x, z) : 0; for (const o of this.near(x, z, .1)) if (!o.c && !o.off && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && o.h <= y + .55 && o.h > g) g = o.h; return g; }
+  blocked(x, z, r, y = z > 200 ? dagY(x, z) : 0) { return this.push({ x, z }, r, y) > 0; }
   ringDist(x, z) { return rrDist(x, z, RING.hx, RING.hz, RING.r); }
-  onRoad(x, z, m = 0) { if (Math.abs(this.ringDist(x, z)) < RING.w / 2 + m) return true; if (Math.abs(x) < 80 && Math.abs(z) < 60 && (Math.abs(x) < 4 + m || Math.abs(z) < 4 + m)) return true; return Math.abs(z - RAILZ) < 3 + m; }
-  kara(x, z) { return isleD(x, z) < .92 || ormanD(x, z) < .88 || adaD(x, z) < .8; }
+  onRoad(x, z, m = 0) { if (Math.abs(this.ringDist(x, z)) < RING.w / 2 + m) return true; if (Math.abs(x) < 80 && Math.abs(z) < 60 && (Math.abs(x) < 4 + m || Math.abs(z) < 4 + m)) return true; if (z < -200) return sehirYol(x, z, m); return Math.abs(z - RAILZ) < 3 + m; }
+  kara(x, z) { return isleD(x, z) < .92 || ormanD(x, z) < .88 || adaD(x, z) < .8 || sehirD(x, z) < .62 || dagD(x, z) < .86 || alanda(x, z, 1); }
   free(x, z, r = 1, road = true) { for (let R = 0; R < 50; R += 1.1) for (let k = 0; k < (R ? 14 : 1); k++) { const a = k / 14 * TAU + R, X = x + Math.cos(a) * R, Z = z + Math.sin(a) * R; if (this.kara(X, Z) && !this.blocked(X, Z, r) && !(road && this.onRoad(X, Z, r))) return { x: X, z: Z }; } return { x, z }; }
   place(k, name, x, z, a = 0) { this.places[k] = { name, x, z, a }; }
 
@@ -80,14 +83,14 @@ export class Dunya {
     this.wu = { t: U.t, c1: { value: new T.Color('#1f86c4') }, c2: { value: new T.Color('#55c6dd') }, fogC: { value: new T.Color() }, fn: { value: 80 }, ff: { value: 380 }, dim: { value: 1 }, sun: { value: new T.Vector3(0, 1, 0) }, sunC: { value: new T.Color('#fff') } };
     const w = new T.Mesh(new T.CircleGeometry(620, 48), new T.ShaderMaterial({ uniforms: this.wu, vertexShader: 'varying vec3 w;varying float z;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;vec4 v=viewMatrix*p;z=-v.z;gl_Position=projectionMatrix*v;}', fragmentShader: `varying vec3 w;varying float z;uniform float t,fn,ff,dim;uniform vec3 c1,c2,fogC,sun,sunC;
 void main(){vec2 p=w.xz;float a=sin(p.x*.11+t*.7+sin(p.y*.07+t*.3)*2.)*sin(p.y*.13-t*.5+sin(p.x*.05)*2.);float b=sin(p.x*.9+p.y*.55+t*1.8)*sin(p.y*1.1-p.x*.4-t*1.3);
-float e=pow(pow(abs(p.x/${ISLE.x.toFixed(1)}),3.)+pow(abs(p.y/${ISLE.z.toFixed(1)}),3.),.3333);e=min(e,pow(pow(abs((p.x-(${OR.x.toFixed(1)}))/${OR.rx.toFixed(1)}),2.6)+pow(abs((p.y-${OR.z.toFixed(1)})/${OR.rz.toFixed(1)}),2.6),.3846));e=min(e,pow(pow(abs((p.x-${AD.x.toFixed(1)})/${AD.rx.toFixed(1)}),2.4)+pow(abs((p.y-${AD.z.toFixed(1)})/${AD.rz.toFixed(1)}),2.4),.41667));float f=smoothstep(1.16,1.0,e+sin(t*.8+p.x*.09+p.y*.08)*.008);
+float e=pow(pow(abs(p.x/${ISLE.x.toFixed(1)}),3.)+pow(abs(p.y/${ISLE.z.toFixed(1)}),3.),.3333);e=min(e,pow(pow(abs((p.x-(${OR.x.toFixed(1)}))/${OR.rx.toFixed(1)}),2.6)+pow(abs((p.y-${OR.z.toFixed(1)})/${OR.rz.toFixed(1)}),2.6),.3846));e=min(e,pow(pow(abs((p.x-${AD.x.toFixed(1)})/${AD.rx.toFixed(1)}),2.4)+pow(abs((p.y-${AD.z.toFixed(1)})/${AD.rz.toFixed(1)}),2.4),.41667));${denizGLSL}float f=smoothstep(1.16,1.0,e+sin(t*.8+p.x*.09+p.y*.08)*.008);
 vec3 n=normalize(vec3(cos(p.x*.5+t)*.10+cos(p.y*.9+p.x*.3+t*1.4)*.08,1.,cos(p.y*.6-t*1.1)*.10+sin(p.x*.8-t)*.07));vec3 v=normalize(cameraPosition-w);float fr=pow(1.-max(dot(v,n),0.),3.);
 vec3 c=mix(c1,c2,.32+.22*a);c=mix(c,fogC*1.05,fr*.55);c+=smoothstep(.8,.97,b)*.12;vec3 h=normalize(v+sun);c+=sunC*pow(max(dot(n,h),0.),160.)*.9;c=mix(c,vec3(.95,.99,1.),smoothstep(.66,.74,f)*.8*step(f,.93)*(.6+.4*b));c=mix(c,c2*1.15,f*.4);c*=dim;gl_FragColor=vec4(mix(c,fogC,smoothstep(fn,ff,z)),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`})); w.rotation.x = -Math.PI / 2; w.position.y = -.72; this.root.add(w);
     // ufukta dağlar
-    const mb = new Batch(); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + r() * .1, D = 430 + r() * 60, h = 34 + r() * 60; for (let j = 0; j < 3; j++) mb.add(G.ico(2), Math.cos(a + j * .05) * D, -14, Math.sin(a + j * .05) * D, 40 + r() * 55, h * (.55 + r() * .5), 40 + r() * 40, ['#7fa7b8', '#8fb4bf', '#769db0'][j], r() * 3); } const mm = new T.Mesh(mb.geo(), new T.MeshLambertMaterial({ vertexColors: true, fog: false })); this.mount = mm; this.root.add(mm);
+    const mb = new Batch(); for (let i = 0; i < 26; i++) { const a = i / 26 * TAU + r() * .1, D = 575 + r() * 60, h = 44 + r() * 74; for (let j = 0; j < 3; j++) mb.add(G.ico(2), Math.cos(a + j * .05) * D, -14, Math.sin(a + j * .05) * D, 40 + r() * 55, h * (.55 + r() * .5), 40 + r() * 40, ['#7fa7b8', '#8fb4bf', '#769db0'][j], r() * 3); } const mm = new T.Mesh(mb.geo(), new T.MeshLambertMaterial({ vertexColors: true, fog: false })); this.mount = mm; this.root.add(mm);
   }
   // ---------- yollar
   roads() {

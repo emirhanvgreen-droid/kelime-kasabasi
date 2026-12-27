@@ -4,6 +4,7 @@
 
 - 1. bölüm: Sürpriz parti. 109 kelime, 28 konuşma kalıbı, 22 görev.
 - 2. bölüm: Kayıp renkler. 109 kelime, 29 konuşma kalıbı, 16 yeni görev ve 4 eski kelime görevi. Yeni yerler: kendi evin, Gökkuşağı Adası, Kristal Mağara ve yer altı tüneli.
+- 3. bölüm: Kayıp yıldız. 108 kelime, 30 konuşma kalıbı, 15 yeni görev ve 4 eski kelime görevi. Yeni yerler: Büyük Şehir (uçakla), Karlı Dağ (teleferikle) ve kasabanın havaalanı. Yeni: köpeğin Max, kıyafet dolabı, değişen hava, buz ejderhası Frost.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
@@ -12,7 +13,7 @@ Hazır parçaların listesi: LICENSES.md
 ## Serbest gezinti
 
 - Kelime gözlüğü: etraftaki eşyaların İngilizce adını gösterir
-- İskelede balık tutma, 14 gizli sandık, araba radyosu
+- İskelede balık tutma, 20 gizli sandık, araba radyosu
 - Günün hedefleri, seri, seviye ve rozetler
 - Sırt roketi: istediğin yerden havalan, turboyla hızlan, çatılara kon, ormana uç
 - Gölge Ormanı: batıdaki köprüden geçilir. El feneri, sis, karanlıkta bakan gözler, Leo'nun kayıp defterinin altı sayfası ve taş kapı
@@ -21,5 +22,9 @@ Hazır parçaların listesi: LICENSES.md
 - Menüden müzik seçme: karışık ya da tek parça. Ormanda müzik yok, doğa sesleri var
 - Cümle kurarken ipucu tuşu
 - Görevlerden kalan üç küçük süs: bahçede pasta ve balonlar, oyuncakçıda hediyeler, kumsalda halka
+- Max ile gezinti: Come here, Sit, Go, Get it, Do a trick komutları
+- Kasabada yağmur, kar ve rüzgar; yağmurdan sonra gökkuşağı
+- Dönme dolap, gökdelen çatısı, kızak pisti ve ejderhayla uçuş
+- Bisiklet, traktör ve itfaiye aracı
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir

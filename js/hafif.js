@@ -6,7 +6,7 @@ const SUS = new Set(['tas', 'tasyesil', 'taskoyu', 'sus', 'metal', 'ic', 'icgece
 export class Hafif {
   constructor(O) {
     this.O = O; const q = this.q = O.K.kalite; this.t = 0; this.L = []; const uz = { k: [55, 80, 110][q], a: [110, 150, 200][q], d: [150, 200, 270][q] };
-    O.W.root.traverse(m => { const mt = m.userData.mat; if (!mt || !m.isMesh || !m.visible) return; let v = m; while (v) { if (v === O.W.ormanG) return; v = v.parent; } const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere; if (s.radius > 60) return; const c = s.center.clone().applyMatrix4(m.matrixWorld); this.L.push({ m, x: c.x, z: c.z, r: s.radius, u: KUCUK.has(mt) ? uz.k : AGAC.has(mt) ? uz.a : uz.d }); });
+    O.W.root.traverse(m => { const mt = m.userData.mat; if (!mt || !m.isMesh || !m.visible) return; let v = m; while (v) { if (v === O.W.ormanG || v.userData.kendi) return; v = v.parent; } const g = m.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); const s = g.boundingSphere; if (s.radius > 60) return; const c = s.center.clone().applyMatrix4(m.matrixWorld); this.L.push({ m, x: c.x, z: c.z, r: s.radius, u: KUCUK.has(mt) ? uz.k : AGAC.has(mt) ? uz.a : uz.d }); });
     // ince süsler gölge düşürmez, gölge her karede akıcı kalır
     O.sc.traverse(m => { if (SUS.has(m.userData.mat)) m.castShadow = false; });
   }
