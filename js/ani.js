@@ -1,0 +1,20 @@
+// Görevlerden kalan küçük süsler: görev bitince kasabanın birkaç köşesinde durur
+import * as T from './three.module.min.js';
+import { TAU, G, Batch } from './temel.js';
+import { model } from './paket.js';
+
+const BM = () => new T.MeshLambertMaterial({ vertexColors: true }), RENK = ['#ff6b4a', '#ffc43d', '#4fa3ff'];
+const koy = (gr, m, x, y, z, s, ry = 0) => { const q = model(m, { s, noglow: 1 }); q.position.set(x, y, z); q.rotation.y = ry; gr.add(q); };
+// kur: süsü hazırlar, gizle: aynı yeri kullanan görev sırasında saklanır
+const ANI = [
+  // bahçe masasında pasta, çitte üç balon
+  { id: 'parti', x: -45, z: 36, gizle: g => g.t === 'balon' || g.nerede === 'garden' || g.yer === 'garden', kur: g => { koy(g, 'cake-birthday', -45, 1.38, 36, 1.5); koy(g, 'cupcake', -44, 1.38, 36.2, 1); const b = new Batch(), x = -36.42, z = 29.6; for (let i = 0; i < 3; i++) { const a = i / 3 * TAU, X = x + Math.cos(a) * .3, Z = z + Math.sin(a) * .3, Y = 2.75 + i * .24; b.sph(X, Y, Z, .27, .32, .27, RENK[i], 14, 10); b.cyl(x + Math.cos(a) * .2, .8, z + Math.sin(a) * .2, .009, Y - 1.1, '#ffffff', 4); } g.add(new T.Mesh(b.geo(), BM())); } },
+  // oyuncakçının önünde iki hediye
+  { id: 'hazirlik', x: -11, z: -7, gizle: g => g.t === 'topla', kur: g => { koy(g, 'present-a-cube', -11.2, .13, -7.6, .8, .3); koy(g, 'present-b-cube', -10.2, .13, -7.4, .6, -.4); } },
+  // kumsalda tek renkli halka
+  { id: 'ucus', x: 111, z: -20, gizle: () => false, kur: g => { const b = new Batch(); b.add(G.tor(.1), 111, 2.1, -20, 1.05, 1.05, 1.05, '#ffc43d', 0, .5); b.cyl(111, 0, -20, .08, 1.05, '#fff3dc', 8); g.add(new T.Mesh(b.geo(), BM())); } },
+];
+export class Ani {
+  constructor(O) { this.O = O; this.t = 0; this.L = ANI.map(a => { const g = new T.Group(); a.kur(g); g.visible = false; g.traverse(m => { if (m.isMesh) m.castShadow = true; }); O.sc.add(g); return { ...a, g }; }); }
+  update(dt) { if ((this.t -= dt) > 0) return; this.t = .3; const O = this.O, p = O.p; for (const a of this.L) a.g.visible = !!O.K.gorev[a.id] && !(O.gorevde && a.gizle(O.gorevde)) && Math.hypot(a.x - p.x, a.z - p.z) < 90; }
+}

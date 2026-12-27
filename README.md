@@ -19,5 +19,6 @@ Hazır parçaların listesi: LICENSES.md
 - Araba tuşları: solda sol ve sağ, sağda ileri ve geri
 - Menüden müzik seçme: karışık ya da tek parça. Ormanda müzik yok, doğa sesleri var
 - Cümle kurarken ipucu tuşu
+- Görevlerden kalan üç küçük süs: bahçede pasta ve balonlar, oyuncakçıda hediyeler, kumsalda halka
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir
