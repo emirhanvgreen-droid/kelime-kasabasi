@@ -1,4 +1,5 @@
 // Oyundaki kişiler: model + renk + aksesuar
+import { G } from './temel.js';
 export const KADRO = {
   ben: { m: 'hoodie-man', skin: '#e8b88f', hair: '#3a2416', c: { Purple: '#e4572e', LightBlue: '#2c4a78', 'Feet/Purple': '#e4572e', White: '#ffffff' }, ad: 'Sen' },
   ben2: { m: 'casual-man', skin: '#dba67c', hair: '#1f1712', c: { Red_Dark: '#f4f4f4', LightBlue: '#3b3f58', LightBrown: '#1f9a7a', White: '#ffffff' }, ad: 'Sen' },
@@ -31,6 +32,12 @@ export const KADRO = {
   pilot: { m: 'worker-man', skin: '#e2b089', hair: '#3b2a1e', c: { Worker_Vest: '#1f3f7a', Worker_Yellow: '#1f3f7a', 'Head/Worker_Yellow': '#1f3f7a', LightBrown: '#f4f6fa', Brown: '#16233d', Brown2: '#16233d', Grey: '#16233d', Black: '#0f1424' }, w: ['sofor'], ad: 'Captain Sam' },
   bekci: { m: 'worker-man', skin: '#d09a70', hair: '#4a4e58', c: { Worker_Vest: '#22304f', Worker_Yellow: '#22304f', 'Head/Worker_Yellow': '#22304f', LightBrown: '#5a6b8f', Brown: '#141b33', Brown2: '#141b33', Grey: '#141b33', Black: '#0f1424' }, w: ['polis', 'biyik'], ad: 'Guard' },
   dagci: { m: 'woman-b', skin: '#f0c39d', hair: '#a4501f', c: { White: '#e4572e', Orange: '#2b62b8', Grey: '#6b4426', Hair_Blond: '#a4501f', Hair_Brown: '#8a4018' }, w: ['bere'], ad: 'Heidi' },
+  mia: { kask: 1, m: 'woman-b', skin: '#c98f62', hair: '#2b1b12', c: { White: '#f4f6fa', Orange: '#ff8a1f', Grey: '#dfe4ee', Hair_Blond: '#2b1b12', Hair_Brown: '#1f130c' }, w: [], ad: 'Captain Mia' },
+  ay1: { yil: 1, ad: 'Twinkle', renk: '#ffd84a', w: [] },
+  yk: { yil: 1, s: .8, ad: 'Pip', renk: '#ff9ad0', w: [] },
+  yogr: { yil: 1, s: 1.15, ad: 'Star teacher', renk: '#8fdcff', w: [], sus: b => { for (const q of [-1, 1]) b.add(G.tor(.16), q * .24, .1, .34, .19, .19, .19, '#2b2f52'); b.box(0, .1, .35, .12, .03, .03, '#2b2f52'); } },
+  ysat: { yil: 1, s: 1.1, ad: 'Star seller', renk: '#c9a6ff', w: [], sus: b => { b.cyl(0, .78, 0, .5, .07, '#e2352c', 14).cyl(0, .84, 0, .3, .32, '#e2352c', 14, .9).cyl(0, .86, 0, .31, .09, '#fff6e0', 14); } },
+  zero: { kral: 1, ad: 'King Zero', w: [] },
   y1: { m: 'suit-woman', skin: '#e9b78f', c: { Black: '#40507a', White: '#ffffff', Hair_Blond: '#3a2416', Hair_Brown: '#2b1b12' }, ad: 'Woman' },
   y2: { m: 'casual-man', skin: '#c68e63', hair: '#120d0a', c: { Red_Dark: '#6b4a2f', LightBlue: '#3d405b', LightBrown: '#6a994e' }, ad: 'Man' },
   prof: { m: 'business-man', skin: '#e2b089', hair: '#6b6460', c: { Suit: '#3f6b57', Black: '#2f3440', Tie: '#e8b23a', White: '#fff' }, w: ['gozluk'], ad: 'Teacher' },

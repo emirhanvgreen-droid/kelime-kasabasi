@@ -19,18 +19,18 @@ import { giy } from './giysi.js';
 
 const { $ } = A, dik = () => EK.h > EK.w, sag = a => [-Math.cos(a), Math.sin(a)];
 // süreli hareket: f(0..1, dt)
-const sure = (O, sn, f) => new Promise(r => { let t = 0; const s = O.is(dt => { t += dt; f(Math.min(1, t / sn), dt); if (t >= sn) { s(); r(); } }); });
-const yum = t => t * t * (3 - 2 * t);
+export const sure = (O, sn, f) => new Promise(r => { let t = 0; const s = O.is(dt => { t += dt; f(Math.min(1, t / sn), dt); if (t >= sn) { s(); r(); } }); });
+export const yum = t => t * t * (3 - 2 * t);
 // yanlış şıklarla birlikte karışık seçenekler
-const secenek = (O, w, n) => kar([w, ...O.celdirici(w, n - 1)]);
-const saat = (O, v) => { const e = $('#sure'); if (v === null) { e.classList.add('gizli'); return; } e.classList.remove('gizli'); e.textContent = Math.ceil(v); e.style.color = v < 3 ? '#ffb3a3' : '#fff'; };
+export const secenek = (O, w, n) => kar([w, ...O.celdirici(w, n - 1)]);
+export const saat = (O, v) => { const e = $('#sure'); if (v === null) { e.classList.add('gizli'); return; } e.classList.remove('gizli'); e.textContent = Math.ceil(v); e.style.color = v < 3 ? '#ffb3a3' : '#fff'; };
 // levhalı üç kapı: ekranda büyük ve okunur
-const levha = (O, w, resim, en, boy) => { const m = resimLevha(null, en, boy); m.yaz(w, resim); m.material.side = T.DoubleSide; return m; };
+export const levha = (O, w, resim, en, boy) => { const m = resimLevha(null, en, boy); m.yaz(w, resim); m.material.side = T.DoubleSide; return m; };
 // yer altında kurulan geçici salon
 export function salon(O, { x = 0, y = -60, z = 0, en, boy, tavan = 9, sky, taban }) {
-  const W = O.W, g = new T.Group(), K = []; g.position.set(x, y, z); O.sc.add(g); W.ozel = { taban: y, zemin: () => y, it: (p, r) => { const a = p.x, b = p.z; p.x = clamp(p.x, x - en / 2 + r, x + en / 2 - r); p.z = clamp(p.z, z - boy / 2 + r, z + boy / 2 - r); return Math.hypot(a - p.x, b - p.z); }, duvar: (X, Y, Z) => Math.abs(X - x) > en / 2 - .3 || Math.abs(Z - z) > boy / 2 - .3 || Y > y + tavan }; W.root.visible = false; O.sky.zorla(sky); O.sky.set(O.sky.ist, true); $('#mini').style.visibility = 'hidden'; const yer = O.gorevde;
-  O.at(() => { O.sc.remove(g); K.forEach(k => { k.off = 1; }); W.ozel = null; W.root.visible = true; O.sky.zorla(null); O.sky.set(O.sky.ist, true); $('#mini').style.visibility = ''; if (O.p.y < -20) { const q = yer.yer ? O.kisiYeri(yer) : O.W.places.garden; O.p.y = 0; O.isinla(q.x + 1.6, q.z + 1.6, 0); } });
-  return { g, x, y, z, kat: (a, b, w, d, h = 4) => { const k = W.solid(x + a, z + b, w, d, y + h, y - 1); K.push(k); return k; }, ekle: m => { g.add(m); return m; } };
+  const W = O.W, g = new T.Group(), K = []; g.position.set(x, y, z); O.sc.add(g); W.ozel = { taban: y, zemin: () => y, it: (p, r) => { const a = p.x, b = p.z; p.x = clamp(p.x, x - en / 2 + r, x + en / 2 - r); p.z = clamp(p.z, z - boy / 2 + r, z + boy / 2 - r); return Math.hypot(a - p.x, b - p.z); }, duvar: (X, Y, Z) => Math.abs(X - x) > en / 2 - .3 || Math.abs(Z - z) > boy / 2 - .3 || Y > y + tavan }; const uy = O.uzay.yer; W.root.visible = false; if (uy) O.uzay.g[uy].visible = false; O.sky.zorla(sky); O.sky.set(O.sky.ist, true); $('#mini').style.visibility = 'hidden'; const yer = O.gorevde; let bt = 0;
+  const kapat = () => { if (bt) return; bt = 1; O.sc.remove(g); K.forEach(k => { k.off = 1; }); W.ozel = null; W.root.visible = true; O.sky.zorla(null); O.sky.set(O.sky.ist, true); $('#mini').style.visibility = ''; if (uy) { O.uzay.yer = null; O.uzay.gir(uy); } if (O.p.y < -20) { const q = yer.yer ? O.kisiYeri(yer) : O.W.places.garden; O.p.y = 0; O.isinla(q.x + 1.6, q.z + 1.6, 0); } }; O.at(kapat);
+  return { g, x, y, z, kapat, kat: (a, b, w, d, h = 4) => { const k = W.solid(x + a, z + b, w, d, y + h, y - 1); K.push(k); return k; }, ekle: m => { g.add(m); return m; } };
 }
 export function salonSky(O) {
   O.sky.preset('studyo', { top: '#2a1a5a', bot: '#5b3ab0', fog: '#3a2580', sun: '#fff4e0', si: 2.1, amb: '#d9ccff', gr: '#6a4a9c', ai: 2, el: 1.1, az: .5, night: 0, fn: 40, ff: 140 }); O.sky.preset('muzegece', { top: '#05070f', bot: '#10182e', fog: '#0c1222', sun: '#9fb6ff', si: .55, amb: '#8fa4e6', gr: '#2a3050', ai: 1.05, el: 1.1, az: .8, night: .2, fn: 14, ff: 60 });

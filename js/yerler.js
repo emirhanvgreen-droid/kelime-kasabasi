@@ -11,7 +11,7 @@ export const SY = [[-84, 30, 84, 30], [-84, -26, 84, -26], [0, 30, 0, -60], [-50
 export const sehirYol = (x, z, m = 0) => { x -= CT.x; z -= CT.z; return SY.some(([a, b, c, d]) => a === c ? Math.abs(x - a) < SYW + m && z > Math.min(b, d) - SYW - m && z < Math.max(b, d) + SYW + m : Math.abs(z - b) < SYW + m && x > a - m && x < c + m); };
 // yeni yerlerden biri mi (deniz değil)
 export const yeniKara = (x, z) => sehirD(x, z) < 1 || dagD(x, z) < 1 || alanda(x, z) || alanKopru(x, z);
-export const hangi = (x, z) => z < -200 ? 'sehir' : z > 150 && x > 6 ? 'dag' : z > 152 ? 'alan' : x < -166 ? 'orman' : x > 190 ? 'ada' : 'kasaba';
+export const hangi = (x, z) => x > 800 ? (z < 300 ? 'ay' : z < 900 ? 'yildizg' : 'robotg') : z < -200 ? 'sehir' : z > 150 && x > 6 ? 'dag' : z > 152 ? 'alan' : x < -166 ? 'orman' : x > 190 ? 'ada' : 'kasaba';
 
 // ---------------------------------------------------------------- dağın yükseklik haritası
 export const ZIRVE = [10, 28, 7.5], KOY = [-4, -52, 25], GOL = [46, -40, 15], N = 112, YA = 90;
@@ -33,6 +33,15 @@ export const nehir = () => egri(NH, 60);
 // kızak pistinin s metresindeki yer: dünya konumu, yön ve yükseklik
 export function pistYer(s, u = 0) { const L = pist(); s = clamp(s, 0, L.boy - .01); let a = 0, b = L.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (L[m][3] <= s) a = m; else b = m; } const p = L[a], q = L[b], f = (s - p[3]) / Math.max(.001, q[3] - p[3]), dx = q[0] - p[0], dz = q[1] - p[1], d = Math.hypot(dx, dz) || 1, x = lerp(p[0], q[0], f) - dz / d * u, z = lerp(p[1], q[1], f) + dx / d * u; return { x: DG.x + x, z: DG.z + z, a: Math.atan2(dx, dz), y: Math.max(dagY(DG.x + x, DG.z + z), lerp(p[2], q[2], f) - .3) }; }
 export function dagY(x, z) { x = (x - DG.x + YA) / (YA * 2) * N; z = (z - DG.z + YA) / (YA * 2) * N; if (x < 0 || z < 0 || x >= N || z >= N) return 0; dagHazir(); const i = Math.floor(x), j = Math.floor(z), a = x - i, b = z - j, W = N + 1, p = H[j * W + i], q = H[j * W + i + 1], r = H[(j + 1) * W + i], s = H[(j + 1) * W + i + 1]; return Math.max(0, a + b < 1 ? p + (q - p) * a + (r - p) * b : s + (r - s) * (1 - a) + (q - s) * (1 - b)); }
+
+// ---------------------------------------------------------------- gezegenler: her biri küçük bir küre, ufuk çizgisi kıvrılır
+export const GZ = { ay: { x: 1200, z: 0, y: -400, R: 112, E: 55, cek: 5.4, duz: [[0, -36, 9], [0, 10, 17], [18, 2, 8]] }, yildizg: { x: 1200, z: 600, y: -400, R: 100, E: 50, cek: 10, duz: [[0, -34, 8], [-18, 6, 9], [18, 4, 10]] }, robotg: { x: 1200, z: 1200, y: -400, R: 125, E: 55, cek: 14, duz: [] } };
+const KRT = (() => { const r = rng(41), L = []; for (let i = 0; i < 400 && L.length < 17; i++) { const a = r() * 6.28, d = 12 + r() * 40, k = [Math.cos(a) * d, Math.sin(a) * d, 2.6 + r() * 5.4]; if (L.every(q => Math.hypot(q[0] - k[0], q[1] - k[1]) > q[2] + k[2] + 1) && GZ.ay.duz.every(q => Math.hypot(q[0] - k[0], q[1] - k[1]) > q[2] + k[2] * .8)) L.push(k); } return L; })(); export const KRATER = KRT;
+export function gezYerel(k, x, z) { const G1 = GZ[k], d = Math.hypot(x, z), y = d < G1.R ? Math.sqrt(G1.R * G1.R - d * d) - G1.R : -G1.R; let b = 0, f = 1; for (const [a, c, r] of G1.duz) f = Math.min(f, yum((Math.hypot(x - a, z - c) - r) / 6)); if (k === 'ay') { b = gur(x * .8, z * .8) * .42 * f; for (const [a, c, r] of KRT) { const q = Math.hypot(x - a, z - c) / r; if (q < 1.9) b += q < 1 ? -r * .2 * (1 - q * q) + r * .11 * Math.exp(-((q - 1) ** 2) / .05) : r * .11 * Math.exp(-((q - 1) ** 2) / .09); } } else if (k === 'yildizg') b = gur(x * .55 + 4, z * .55) * 1.05 * f + 6.5 * yum((17 - Math.hypot(x, z - 30)) / 11); else b = 2.4 * yum((14.5 - Math.hypot(x, z - 33)) / 2.4); return y + b; }
+export const gezY = (x, z) => { const k = hangi(x, z), G1 = GZ[k]; return G1.y + gezYerel(k, x - G1.x, z - G1.z); };
+export const gezD = (x, z) => { const G1 = GZ[hangi(x, z)]; return G1 ? Math.hypot(x - G1.x, z - G1.z) / G1.E : 9; };
+// bir yerin zemin yüksekliği
+export const yuk = (x, z) => x > 800 ? gezY(x, z) : z > 200 ? dagY(x, z) : 0;
 
 // ---------------------------------------------------------------- yürürken sınırlar
 export function yeniIt(p, r) { // yeni kara parçalarındaysa sınırda tutar; değilse null

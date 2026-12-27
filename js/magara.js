@@ -1,4 +1,5 @@
 // Gölge Ormanı'ndaki ikinci kapının arkası: kristal mağara, vagon tüneli ve robot Grey
+import { OZEL } from './insan.js';
 import * as T from './three.module.min.js';
 import { clamp, lerp, TAU, rng, G, Batch } from './temel.js';
 import { Topla, M } from './paket.js';
@@ -79,6 +80,7 @@ const parca = {
   heart: b => { for (const s of [-1, 1]) b.sph(s * .075, .06, 0, .1, .1, .06, '#ff3b5c', 12, 9); b.add(G.cone(4), 0, -.08, 0, .16, .24, .07, '#ff3b5c', 0, Math.PI); },
 };
 export const parcaMesh = k => { const b = new Batch(); parca[k](b); const m = new T.Mesh(b.geo(), k === 'heart' ? new T.MeshLambertMaterial({ vertexColors: true, emissive: '#ff2244', emissiveIntensity: .6 }) : BM()); m.castShadow = true; return m; };
+OZEL.robot = l => new Robot(l);
 export class Robot {
   constructor(look) {
     this.look = look || { w: [] }; this.h = 1.95; this.g = new T.Group(); this.in = new T.Group(); this.g.add(this.in); this.act = {}; this.b = {}; this.t = Math.random() * 9; this.w = 0; const P = this.P = {}, ekle = (k, ad, x, y, z, ust = this.in) => { const m = parcaMesh(k); m.position.set(x, y, z); ust.add(m); (P[k] ||= []).push(m); this[ad] = m; return m; };
