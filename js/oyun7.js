@@ -22,7 +22,7 @@ const { $ } = A, PI = Math.PI, C = GZ.eski, Yx = (x, z) => [C.x + x, C.z + z];
 const mo = (m, s = 1, o = {}) => model(m, { s, noglow: 1, ...o });
 const yan = () => { if (window.__yan > Math.random()) { window.__yn = (window.__yn || 0) + 1; return true; } return false; };
 // kişinin başının üstünde konuşma balonu
-const balonY = (O, t, k, h = 2.35) => { const e = O.etiket(t, () => k.g.visible ? [k.x ?? k.g.position.x, (k.y ?? k.g.position.y) + h, k.z ?? k.g.position.z, 60] : null, 'bln'); let s = 0; const sil = () => { if (!s) { s = 1; e.sil(); } }; O.at(sil); return { sil, yaz: e.yaz }; };
+export const balonY = (O, t, k, h = 2.35) => { const e = O.etiket(t, () => k.g.visible ? [k.x ?? k.g.position.x, (k.y ?? k.g.position.y) + h, k.z ?? k.g.position.z, 60] : null, 'bln'); let s = 0; const sil = () => { if (!s) { s = 1; e.sil(); } }; O.at(sil); return { sil, yaz: e.yaz }; };
 const eskide = O => { O.uzay.yerSec(C.x, C.z); O.kaldir(() => true); O.trafikYok = true; };
 const kisi = (O, id, x, z, a, o = {}) => O.koy(id, ...Yx(x, z), a, { sahne: 1, y: C.y, ...o });
 

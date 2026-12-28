@@ -7,6 +7,7 @@
 - 3. bölüm: Kayıp yıldız. 108 kelime, 30 konuşma kalıbı, 15 yeni görev ve 4 eski kelime görevi. Yeni yerler: Büyük Şehir (uçakla), Karlı Dağ (teleferikle) ve kasabanın havaalanı. Yeni: köpeğin Max, kıyafet dolabı, değişen hava, buz ejderhası Frost.
 - 4. bölüm: Yıldızların evi. 107 kelime, 33 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni yerler: Ay, Yıldız Gezegeni, Robot Gezegeni (roketle), uzay istasyonu ve denizin altı. Yeni kişiler: Twinkle, Kaptan Mia, Kral Zero.
 - 5. bölüm: Dün geri geldi. 108 kelime, 27 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni güç: zamanı geri sarmak. Yeni yer: yüz yıl önceki Eski Kasaba (zaman kapısından). Görevlerin çoğunda şık yok, söyleneni gerçekten yaparsın. Yeni kişiler: Müfettiş Fox, Lady Violet, Tom ve Lily, Kral Otto, küçük Zero, Kraliçe Rosa.
+- 6. bölüm: Küçük dev. 109 kelime, 27 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni güç: küçülmek ve dev olmak. Yeni yer: yüz yıl sonraki Gelecek Kasabası (zaman kapısından). Her görev başka bir oyun: hamur topu, pizza tilti, yüz katlı asansör, güneş makinesi, kutu fabrikası, kağıt uçak, kelime blokları, dev gösterisi. Yeni kişiler: robot Zoe, Bobo, May, Sol, Mr Page ve Dr Nano.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
@@ -15,7 +16,7 @@ Hazır parçaların listesi: LICENSES.md
 ## Serbest gezinti
 
 - Kelime gözlüğü: etraftaki eşyaların İngilizce adını gösterir
-- İskelede balık tutma, 28 gizli sandık (altısı uzayda, ikisi Eski Kasaba'da), araba radyosu
+- İskelede balık tutma, 30 gizli sandık (altısı uzayda, ikisi Eski Kasaba'da, ikisi Gelecek Kasabası'nda), araba radyosu
 - Günün hedefleri, seri, seviye ve rozetler
 - Sırt roketi: istediğin yerden havalan, turboyla hızlan, çatılara kon, ormana uç
 - Gölge Ormanı: batıdaki köprüden geçilir. El feneri, sis, karanlıkta bakan gözler, Leo'nun kayıp defterinin altı sayfası ve taş kapı
@@ -31,6 +32,8 @@ Hazır parçaların listesi: LICENSES.md
 - Roketle gezegenler arası yolculuk; her gezegende çekim gücü farklı
 - Bisiklet, traktör, itfaiye aracı, Ay arabası ve uçan daire
 - Zaman tuşu: basılı tutunca son saniyeler geri sarılır, istediğin yerde bırakırsın; dünyadaki 14 kırık eşya bir dokunuşla dünkü haline döner
+- Küçülme ve büyüme tuşları: küçükken saklı 12 minikle konuşur, devken 8 kayanın altındaki hayvanları kurtarırsın
+- Uçan araba ve uçan kaykay
 - 1926 model araba, uçan halı, gramofonda çalan kendi şarkın, duvarda kendi çektiğin fotoğraflar
 - Cümlede dokunduğun her kelimeyi tekrar listene ekleme
 - Kayıt yedeği

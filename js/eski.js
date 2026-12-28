@@ -47,9 +47,16 @@ const KISI5 = [
   ['fox', 'eski', 'kovala', 'Those kids are playing again. Quick!', 'O çocuklar yine oyun oynuyor. Çabuk!', 'They are under the old words. Read the signs and run!', 'Eski kelimelerin altındalar. Tabelaları oku ve koş!', 'You are the best detective here!', 'Buradaki en iyi dedektif sensin!'],
   ['mini', 'saha', 'pas', 'Beep! One more game, please!', 'Bip! Bir maç daha, lütfen!', 'My friends have old words. Pass the ball to the right one!', 'Arkadaşlarımda eski kelimeler var. Topu doğru olana at!', 'GOAL! I like playing with you.', 'GOL! Seninle oynamayı seviyorum.'],
 ];
+// 6. bölümden sonra: mutfakta ve gelecekteki kasabada
+const KISI6 = [
+  ['mom', 'home', 'yuvarla', 'The shopping bag fell down again!', 'Alışveriş torbası yine düştü!', 'Old words are on the floor. Roll the ball to the right picture!', 'Yerde eski kelimeler var. Topu doğru resme yuvarla!', 'My kitchen is clean. Thank you!', 'Mutfağım temiz. Teşekkürler!'],
+  ['bobo', 'pizza26', 'tilt', 'My pizza table is free. One more game?', 'Pizza masam boş. Bir oyun daha?', 'There are old words on it. Hit the right one!', 'Üstünde eski kelimeler var. Doğru olanı vur!', 'What a game! You can eat it now.', 'Ne oyundu ama! Artık onu yiyebilirsin.'],
+  ['zoe', 'pist26', 'ucak26', 'The wind is good today. Let\'s fly!', 'Bugün rüzgar güzel. Hadi uçalım!', 'The rings have old words. Fly into the right one!', 'Halkalarda eski kelimeler var. Doğru olandan geç!', 'You never forget a word!', 'Hiçbir kelimeyi unutmuyorsun!'],
+  ['zoe', 'lab26', 'kural', 'The word blocks are awake again.', 'Kelime blokları yine uyandı.', 'Look at the picture. Push the right old word!', 'Resme bak. Doğru eski kelimeyi it!', 'Now the lab is quiet.', 'Şimdi laboratuvar sessiz.'],
+];
 // eski kelime görevlerini yeni görevlerin arasına eşit aralıkla yerleştirir
 export function eskiGorev(K, D, n) {
   const P = kay(K).k[n] || [], Y = D.gorev.filter(g => !g.eski), say = P.length; if (!say) { D.gorev = Y; return; } const ara = Y.length / (say + 1), R = []; let k = 0;
   Y.forEach((g, i) => { while (k < say && i >= Math.round(ara * (k + 1))) { R.push(yap(P[k], k)); k++; } R.push(g); }); while (k < say) { R.splice(R.length - 1, 0, yap(P[k], k)); k++; } D.gorev = R;
-  function yap(p, i) { const [kim, yer, t, a1, a2, b1, b2, z1, z2] = (n > 4 ? KISI5 : n > 3 ? KISI4 : n > 2 ? KISI3 : n > 1 ? KISI2 : KISI)[+p.id.split('_')[1] % 4]; return { id: p.id, ad: `Eski kelimeler ${i + 1}`, en: 'Old friends', kim, yer, sky: 'day', tekrar: 1, eski: 1, w: p.w, t, serbest: t === 'balon' ? 1 : 0, nerede: yer, genel: 1, gd: '', a: [{ k: kim, en: a1, tr: a2 }, { k: kim, en: b1, tr: b2 }], z: [{ k: kim, en: z1, tr: z2 }] }; }
+  function yap(p, i) { const [kim, yer, t, a1, a2, b1, b2, z1, z2] = (n > 5 ? KISI6 : n > 4 ? KISI5 : n > 3 ? KISI4 : n > 2 ? KISI3 : n > 1 ? KISI2 : KISI)[+p.id.split('_')[1] % 4]; return { id: p.id, ad: `Eski kelimeler ${i + 1}`, en: 'Old friends', kim, yer, sky: 'day', tekrar: 1, eski: 1, w: p.w, t, serbest: t === 'balon' ? 1 : 0, nerede: yer, genel: 1, gd: '', a: [{ k: kim, en: a1, tr: a2 }, { k: kim, en: b1, tr: b2 }], z: [{ k: kim, en: z1, tr: z2 }] }; }
 }
