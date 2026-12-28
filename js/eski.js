@@ -37,7 +37,7 @@ const KISI3 = [
 const KISI4 = [
   ['deniz', 'beach', 'dalis', 'Hey! The water is beautiful today.', 'Hey! Su bugün çok güzel.', 'There are old words in the bubbles. Swim and find them!', 'Kabarcıklarda eski kelimeler var. Yüz ve onları bul!', 'You are a fish now, ha ha!', 'Artık bir balıksın, ha ha!'],
   ['mia', 'aybaz', 'telsiz', 'Listen! Somebody is talking to us from the stars.', 'Dinle! Biri bizimle yıldızlardan konuşuyor.', 'They are saying old words. Turn the dish and find them!', 'Eski kelimeler söylüyorlar. Çanağı çevir ve onları bul!', 'Good ears, captain!', 'Kulakların iyi, kaptan!'],
-  ['mia', 'garaj', 'rover', 'My car is clean and ready. Do you want to drive again?', 'Arabam temiz ve hazır. Yine sürmek ister misin?', 'There are old words on the lights today.', 'Bugün ışıkların üstünde eski kelimeler var.', 'You drive like a moon driver!', 'Bir ay sürücüsü gibi sürüyorsun!'],
+  ['mia', 'garaj', 'golf', 'The balls are ready. Do you want to play golf again?', 'Toplar hazır. Yine golf oynamak ister misin?', 'There are old words on the flags today.', 'Bugün bayrakların üstünde eski kelimeler var.', 'You play better than me!', 'Benden iyi oynuyorsun!'],
   ['yogr', 'yuva', 'hafiza', 'We are playing a memory game at school.', 'Okulda hafıza oyunu oynuyoruz.', 'The words are old, but do you remember them?', 'Kelimeler eski ama onları hatırlıyor musun?', 'Wonderful! You never forget!', 'Harika! Sen hiç unutmuyorsun!'],
 ];
 // eski kelime görevlerini yeni görevlerin arasına eşit aralıkla yerleştirir
