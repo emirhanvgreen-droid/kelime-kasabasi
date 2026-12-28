@@ -30,7 +30,7 @@ Hazır parçaların listesi: LICENSES.md
 - Dönme dolap, gökdelen çatısı, kızak pisti ve ejderhayla uçuş
 - Roketle gezegenler arası yolculuk; her gezegende çekim gücü farklı
 - Bisiklet, traktör, itfaiye aracı, Ay arabası ve uçan daire
-- Zaman tuşu: basılı tutunca son saniyeler geri sarılır; dünyadaki 14 kırık eşya dünkü haline döner
+- Zaman tuşu: basılı tutunca son saniyeler geri sarılır, istediğin yerde bırakırsın; dünyadaki 14 kırık eşya bir dokunuşla dünkü haline döner
 - 1926 model araba, uçan halı, gramofonda çalan kendi şarkın, duvarda kendi çektiğin fotoğraflar
 - Cümlede dokunduğun her kelimeyi tekrar listene ekleme
 - Kayıt yedeği
