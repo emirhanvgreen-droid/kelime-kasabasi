@@ -31,6 +31,8 @@ const bardak = dolu => g => { g.lineWidth = 7; if (dolu) { g.fillStyle = '#4fb4f
 const damga = (t, c) => g => { el(g, 204, 204, 42, 42, c); txt(g, t, 204, 206, 50, '#fff'); };
 const isaret = (x, y, r, c, t, s = 1.1, ys = 700) => g => { el(g, x, y, r + 6, r + 6, '#fff'); el(g, x, y, r, r, c); txt(g, t, x, y + 2, r * s, '#fff', ys); };
 
+export { kod, kisi, nes, p, ok, e, balon, dus, halka, kart, yaz, agac, adam, damga, isaret };
+
 resimEkle({
   // duymak, görmek, söylemek
   see: p(0, kisi('deniz', { k: [-34, 24, 236] }), e('👁️', 196, 68, 96), e('🦋', 204, 190, 66)), look: p(4, kisi('zey', { k: [-20, 20, 244], p: 'look', a: 'Idle_Neutral' }), e('👀', 200, 60, 74), ok(204, 150, 0, .9)), hear: p(1, e('👂', 84, 140, 132), e('🔔', 200, 84, 84), g => { g.strokeStyle = '#e8362b'; g.lineWidth = 8; g.lineCap = 'round'; for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(214, 96, 58 + i * 20, 2.3, 3.2); g.stroke(); } }),

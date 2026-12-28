@@ -26,7 +26,7 @@ export class Gece {
     const bg = new T.BufferGeometry(); bg.setAttribute('position', new T.Float32BufferAttribute([0, 0, .3, 0, 0, -.3, 1.1, 0, -.1, 0, 0, .3, -1.1, 0, -.1, 0, 0, -.3], 3)); this.kus = new T.InstancedMesh(bg, new T.MeshBasicMaterial({ color: '#3b4658', side: T.DoubleSide }), 11); this.kus.frustumCulled = false; O.sc.add(this.kus);
   }
   ac(v) { if (v === this.acik) return; this.acik = v; S.tick(); }
-  gerek() { return this.O.sky.night > .3; }
+  gerek() { if (this.O.W.ozel && !this.O.W.ozel.gezegen) return false; return this.O.sky.night > .3; }
   update(dt) {
     const O = this.O, p = O.p, t = O.time, nt = this.n = clamp((O.sky.cur.night - .25) / .5, 0, 1), ar = p.mode === 'araba', yaya = p.mode === 'yaya'; if (this.acik && O.sky.to.night < .1 && O.sky.cur.night < .2) this.ac(false);
     const gor = nt > .02; for (const m of [this.yer, this.yerO, this.dem]) m.visible = gor; this.yer.material.opacity = nt * .5; this.yerO.material.opacity = nt * .5; this.dem.material.uniforms.k.value = nt * .2; this.orG.material.opacity = .9 + Math.sin(t * 9) * .06;
