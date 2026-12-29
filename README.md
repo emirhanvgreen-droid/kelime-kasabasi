@@ -10,6 +10,7 @@
 - 6. bölüm: Küçük dev. 109 kelime, 27 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni güç: küçülmek ve dev olmak. Yeni yer: yüz yıl sonraki Gelecek Kasabası (zaman kapısından). Her görev başka bir oyun: hamur topu, pizza tilti, yüz katlı asansör, güneş makinesi, kutu fabrikası, kağıt uçak, kelime blokları, dev gösterisi. Yeni kişiler: robot Zoe, Bobo, May, Sol, Mr Page ve Dr Nano.
 - 7. bölüm: Kayıp gülüşler. 68 kelime, 16 konuşma kalıbı, 11 yeni görev ve 4 eski kelime görevi. Yeni güç: takınca hayvana dönüştüren sihirli maske. Yeni yer: Gece Sirki (kumsaldaki çizgili çadırdan). Her görev başka bir oyun: maske parkuru, bilet gişesi, düdüklü rehber, dev palyaço yüzü, eski aile fotoğrafı, kulis, huysuz atlıkarınca, doktor çantası, beş panayır oyunu, aynalı ev ve maske ustası.
 - 8. bölüm: Boş gemi. 68 kelime, 13 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: geçmişin izlerini gösteren fener. Yeni yer: Yaşayan Gemi (kumsaldaki iskeleden). Görevler Gölge Ormanı'na, Karlı Dağ'a, Büyük Şehir'e, Ay'a ve Eski Kasaba'ya uzanır. Yeni kişiler: Bertha, Kaptan Rose, Basil, Olly, Pip ve Pop.
+- 9. bölüm: Gece mağazası. 68 kelime, 11 konuşma kalıbı, 10 yeni görev ve 4 eski kelime görevi. Yeni güç: uzaktaki metali çeken mıknatıslı eldiven. Yeni yer: Büyük Mağaza (Büyük Şehir'de). Kasabanın okulu, meydanı ve Gelecek Kasabası da görevlerde. Yeni kişiler: Vera, Monty, Bay Velvet.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
@@ -45,3 +46,4 @@ Hazır parçaların listesi: LICENSES.md
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir
 - İz feneri: dünyaya dağılmış 12 ışıktan anıyı bulur
+- Mıknatıslı eldiven: çatı kenarlarındaki 12 kayıp eşyayı çekip alır

@@ -46,6 +46,7 @@ import './oyun10.js';
 import './oyun11.js';
 import './resim8.js';
 import './b8.js'; import './b8o.js';
+import './resim9.js'; import './b9.js'; import './b9o.js';
 import { CT, DG, HA, HK, yuk, GZ, dagY, dagD, sehirD, hangi, kapili } from './yerler.js';
 import './oyun2.js';
 import { kizakSur, salonSky } from './oyun3.js';
