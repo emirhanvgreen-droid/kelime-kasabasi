@@ -50,7 +50,7 @@ const KISI5 = [
 // 6. bölümden sonra: mutfakta ve gelecekteki kasabada
 const KISI6 = [
   ['mom', 'home', 'yuvarla', 'The shopping bag fell down again!', 'Alışveriş torbası yine düştü!', 'Old words are on the floor. Roll the ball to the right picture!', 'Yerde eski kelimeler var. Topu doğru resme yuvarla!', 'My kitchen is clean. Thank you!', 'Mutfağım temiz. Teşekkürler!'],
-  ['bobo', 'pizza26', 'tilt', 'My pizza table is free. One more game?', 'Pizza masam boş. Bir oyun daha?', 'There are old words on it. Hit the right one!', 'Üstünde eski kelimeler var. Doğru olanı vur!', 'What a game! You can eat it now.', 'Ne oyundu ama! Artık onu yiyebilirsin.'],
+  ['bobo', 'pizza26', 'hafiza', 'My pizza is in the oven. Let\'s play a game!', 'Pizzam fırında. Hadi bir oyun oynayalım!', 'These cards have old words. Find the pairs!', 'Bu kartlarda eski kelimeler var. Eşlerini bul!', 'You remember everything! The pizza is ready.', 'Her şeyi hatırlıyorsun! Pizza hazır.'],
   ['zoe', 'pist26', 'ucak26', 'The wind is good today. Let\'s fly!', 'Bugün rüzgar güzel. Hadi uçalım!', 'The rings have old words. Fly into the right one!', 'Halkalarda eski kelimeler var. Doğru olandan geç!', 'You never forget a word!', 'Hiçbir kelimeyi unutmuyorsun!'],
   ['zoe', 'lab26', 'kural', 'The word blocks are awake again.', 'Kelime blokları yine uyandı.', 'Look at the picture. Push the right old word!', 'Resme bak. Doğru eski kelimeyi it!', 'Now the lab is quiet.', 'Şimdi laboratuvar sessiz.'],
 ];

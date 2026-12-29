@@ -46,7 +46,7 @@ export class Boy {
   get dev() { return this.h > 2; } get minik() { return this.h < .5; }
   // bir basamak küçülür ya da büyür
   bas(y) { const L = this.oyun?.L || BOY, i = L.indexOf(L.reduce((a, b) => Math.abs(b - this.h) < Math.abs(a - this.h) ? b : a)), j = clamp(i + y, 0, L.length - 1); if (i === j || this.O.kilit && !this.oyun?.kilitli) return S.no(); if (L[j] > this.h && !this.yerVar(L[j])) { S.no(); return A.ucan('No space here', 'no', 'Burada büyüyecek yer yok'); } this.kur(L[j]); }
-  yerVar(k) { const O = this.O, p = O.p; if (this.oyun?.yer) return this.oyun.yer(k); if (k < 2) return true; return !O.W.near(p.x, p.z, 2).some(o => !o.off && !o.c && p.x > o.x0 - .5 && p.x < o.x1 + .5 && p.z > o.z0 - .5 && p.z < o.z1 + .5 && p.y < o.h - .3 && o.h - p.y > 2); }
+  yerVar(k) { const O = this.O, p = O.p; if (this.oyun?.yer) return this.oyun.yer(k); if (k < 2) return true; return ![...O.W.near(p.x, p.z, 2)].some(o => !o.off && !o.c && p.x > o.x0 - .5 && p.x < o.x1 + .5 && p.z > o.z0 - .5 && p.z < o.z1 + .5 && p.y < o.h - .3 && o.h - p.y > 2); }
   kur(h, hemen) { if (h === this.h && !hemen) return; const b = h > this.h; this.h = h; if (hemen) this.k = h; else { (b ? S.buyu : S.kucul)?.(); const p = this.O.p; this.O.silah.duman(p.x, p.y + .5, p.z, b ? '#ffd0f0' : '#bff0ff', b ? 2 : 1); } }
   // yürürken kullanılan ölçüler
   get hiz() { const k = this.k; return k < 1 ? lerp(.48, 1, (k - .22) / .78) : 1 + (k - 1) * .5; }

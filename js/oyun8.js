@@ -96,7 +96,7 @@ Object.assign(GOREV, {
   },
 
   // ---------------------------------------------------------------- yüz katlı kule: tuşu basılı tut, söylenen katta bırak
-  async asansor(O, g, o) {
+  async kule100(O, g, o) {
     O.sky.preset('kulesky', { top: '#3f7fe0', bot: '#ffd9ee', fog: '#d9d4f4', sun: '#fff1d8', si: 2.2, amb: '#f0e6ff', gr: '#a9a4d0', ai: 1.7, el: .9, az: .4, night: 0, fn: 50, ff: 150 }); O.kaldir(() => true); const Q = salon(O, { en: 60, boy: 40, tavan: 60, sky: 'kulesky' }), y0 = Q.y; ray(O); O.tusYok = 1; O.ben.g.visible = true; const KAT = 3.4, R1 = ['#ff8fc4', '#7ad7ff', '#ffe08a', '#b79cff', '#8ff0c0', '#ffb48a'];
     const SAY = n => { const b = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'], t = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']; return n < 20 ? b[n] : n === 100 ? 'one hundred' : t[Math.floor(n / 10)] + (n % 10 ? '-' + b[n % 10] : ''); };
     // görünen katlar: 7 parça sırayla yeniden kullanılır
