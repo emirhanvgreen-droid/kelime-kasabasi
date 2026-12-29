@@ -2,8 +2,9 @@
 import { clamp, lerp, rng } from './temel.js';
 import { gelY } from './gelecek.js';
 import { sirkY } from './sirk.js';
+import { BOLGE, BSIRA } from './yeniler.js';
 // zaman kapısından gidilen, havası olan yerler
-export const kapili = k => k === 'eski' || k === 'gelecek' || k === 'sirkg';
+export const kapili = k => k === 'eski' || k === 'gelecek' || k === 'sirkg' || !!BOLGE[k];
 
 export const CT = { x: 0, z: -330, rx: 96, rz: 84 }, DG = { x: 100, z: 306, rx: 84, rz: 84 }, HA = { x0: -132, x1: -8, z0: 160, z1: 198 }, HK = { x: -70, w: 2.6, z0: 108, z1: 163 };
 export const sehirD = (x, z) => Math.pow(Math.abs((x - CT.x) / CT.rx), 5) + Math.pow(Math.abs((z - CT.z) / CT.rz), 5);
@@ -15,7 +16,7 @@ export const SY = [[-84, 30, 84, 30], [-84, -26, 84, -26], [0, 30, 0, -60], [-50
 export const sehirYol = (x, z, m = 0) => { x -= CT.x; z -= CT.z; return SY.some(([a, b, c, d]) => a === c ? Math.abs(x - a) < SYW + m && z > Math.min(b, d) - SYW - m && z < Math.max(b, d) + SYW + m : Math.abs(z - b) < SYW + m && x > a - m && x < c + m); };
 // yeni yerlerden biri mi (deniz değil)
 export const yeniKara = (x, z) => sehirD(x, z) < 1 || dagD(x, z) < 1 || alanda(x, z) || alanKopru(x, z);
-export const hangi = (x, z) => x > 800 ? (z < 300 ? 'ay' : z < 900 ? 'yildizg' : z < 1500 ? 'robotg' : z < 2100 ? 'eski' : z < 2700 ? 'gelecek' : 'sirkg') : z < -200 ? 'sehir' : z > 150 && x > 6 ? 'dag' : z > 152 ? 'alan' : x < -166 ? 'orman' : x > 190 ? 'ada' : 'kasaba';
+export const hangi = (x, z) => x > 800 ? (z < 300 ? 'ay' : z < 900 ? 'yildizg' : z < 1500 ? 'robotg' : z < 2100 ? 'eski' : z < 2700 ? 'gelecek' : z < 3300 ? 'sirkg' : BSIRA[Math.min(BSIRA.length - 1, Math.round((z - 3600) / 600))]) : z < -200 ? 'sehir' : z > 150 && x > 6 ? 'dag' : z > 152 ? 'alan' : x < -166 ? 'orman' : x > 190 ? 'ada' : 'kasaba';
 
 // ---------------------------------------------------------------- dağın yükseklik haritası
 export const ZIRVE = [10, 28, 7.5], KOY = [-4, -52, 25], GOL = [46, -40, 15], N = 112, YA = 90;
@@ -40,8 +41,9 @@ export function dagY(x, z) { x = (x - DG.x + YA) / (YA * 2) * N; z = (z - DG.z +
 
 // ---------------------------------------------------------------- gezegenler: her biri küçük bir küre, ufuk çizgisi kıvrılır
 export const GZ = { ay: { x: 1200, z: 0, y: -400, R: 112, E: 55, cek: 5.4, duz: [[0, -36, 9], [0, 10, 17], [18, 2, 8]] }, yildizg: { x: 1200, z: 600, y: -400, R: 100, E: 50, cek: 10, duz: [[0, -34, 8], [-18, 6, 9], [18, 4, 10]] }, robotg: { x: 1200, z: 1200, y: -400, R: 125, E: 55, cek: 14, duz: [] }, eski: { x: 1200, z: 1800, y: -400, R: 120, E: 59, cek: 17, duz: [] }, gelecek: { x: 1200, z: 2400, y: -400, R: 120, E: 64, cek: 17, duz: [] }, sirkg: { x: 1200, z: 3000, y: -400, R: 120, E: 64, cek: 17, duz: [] } };
+BSIRA.forEach((k, i) => { GZ[k] = { x: 1200, z: 3600 + i * 600, y: -400, R: BOLGE[k].R || 120, E: BOLGE[k].E || 64, cek: 17, duz: [] }; });
 const KRT = (() => { const r = rng(41), L = []; for (let i = 0; i < 400 && L.length < 17; i++) { const a = r() * 6.28, d = 12 + r() * 40, k = [Math.cos(a) * d, Math.sin(a) * d, 2.6 + r() * 5.4]; if (L.every(q => Math.hypot(q[0] - k[0], q[1] - k[1]) > q[2] + k[2] + 1) && GZ.ay.duz.every(q => Math.hypot(q[0] - k[0], q[1] - k[1]) > q[2] + k[2] * .8)) L.push(k); } return L; })(); export const KRATER = KRT;
-export function gezYerel(k, x, z) { const G1 = GZ[k], d = Math.hypot(x, z); if (k === 'gelecek') return gelY(x, z); if (k === 'sirkg') return sirkY(x, z); if (k === 'eski') { const a = Math.atan2(z, x); return d < 57 ? 0 : (8 + 5 * Math.sin(a * 5 + 1) + 3 * Math.sin(a * 11)) * yum((d - 57) / 34); } const y = d < G1.R ? Math.sqrt(G1.R * G1.R - d * d) - G1.R : -G1.R; let b = 0, f = 1; for (const [a, c, r] of G1.duz) f = Math.min(f, yum((Math.hypot(x - a, z - c) - r) / 6)); if (k === 'ay') { b = gur(x * .8, z * .8) * .42 * f; for (const [a, c, r] of KRT) { const q = Math.hypot(x - a, z - c) / r; if (q < 1.9) b += q < 1 ? -r * .2 * (1 - q * q) + r * .11 * Math.exp(-((q - 1) ** 2) / .05) : r * .11 * Math.exp(-((q - 1) ** 2) / .09); } } else if (k === 'yildizg') b = gur(x * .55 + 4, z * .55) * 1.05 * f + 6.5 * yum((17 - Math.hypot(x, z - 30)) / 11); else b = 2.4 * yum((14.5 - Math.hypot(x, z - 33)) / 2.4); return y + b; }
+export function gezYerel(k, x, z) { const G1 = GZ[k], d = Math.hypot(x, z); if (k === 'gelecek') return gelY(x, z); if (k === 'sirkg') return sirkY(x, z); if (BOLGE[k]) return BOLGE[k].y(x, z); if (k === 'eski') { const a = Math.atan2(z, x); return d < 57 ? 0 : (8 + 5 * Math.sin(a * 5 + 1) + 3 * Math.sin(a * 11)) * yum((d - 57) / 34); } const y = d < G1.R ? Math.sqrt(G1.R * G1.R - d * d) - G1.R : -G1.R; let b = 0, f = 1; for (const [a, c, r] of G1.duz) f = Math.min(f, yum((Math.hypot(x - a, z - c) - r) / 6)); if (k === 'ay') { b = gur(x * .8, z * .8) * .42 * f; for (const [a, c, r] of KRT) { const q = Math.hypot(x - a, z - c) / r; if (q < 1.9) b += q < 1 ? -r * .2 * (1 - q * q) + r * .11 * Math.exp(-((q - 1) ** 2) / .05) : r * .11 * Math.exp(-((q - 1) ** 2) / .09); } } else if (k === 'yildizg') b = gur(x * .55 + 4, z * .55) * 1.05 * f + 6.5 * yum((17 - Math.hypot(x, z - 30)) / 11); else b = 2.4 * yum((14.5 - Math.hypot(x, z - 33)) / 2.4); return y + b; }
 export const gezY = (x, z) => { const k = hangi(x, z), G1 = GZ[k]; return G1.y + gezYerel(k, x - G1.x, z - G1.z); };
 export const gezD = (x, z) => { const G1 = GZ[hangi(x, z)]; return G1 ? Math.hypot(x - G1.x, z - G1.z) / G1.E : 9; };
 // bir yerin zemin yüksekliği

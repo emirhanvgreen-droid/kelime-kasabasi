@@ -1,4 +1,5 @@
 // Ses: İngilizce okuma ve oyun sesleri
+import { topla, birles } from './yeniler.js';
 let AC = null, on = true, vo = null, last = 0; export const setSound = v => { on = v; if (!v) try { speechSynthesis.cancel(); } catch (e) {} };
 function voice() { try { const L = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); vo = L.find(v => /en[-_]GB/i.test(v.lang) && /google|natural|premium|enhanced|daniel|kate|serena/i.test(v.name)) || L.find(v => /en[-_]GB/i.test(v.lang)) || L.find(v => /en[-_]US/i.test(v.lang)) || L[0] || null; } catch (e) {} }
 try { voice(); speechSynthesis.onvoiceschanged = voice; } catch (e) {}
@@ -42,7 +43,8 @@ let rk = null, rkT = 0; export function jet(v) {
 
 // Müzik: her yerin kendi müziği vardır ve orada hep o çalar. Kasabada oyuncu menüden seçer. Karışıkta gündüz ve gece ayrı listeler çalar. Ormanda müzik yoktur, yalnızca doğa sesleri duyulur
 export const SARKI = [['karisik', 'Karışık', 'Parçalar sırayla değişir'], ['baguira', 'Baguira', 'Oyunun ilk müziği'], ['boy', 'Boy', 'Oyunun ikinci müziği'], ['sabah', 'Sabah', 'Neşeli piyano'], ['kafe', 'Kafe', 'Piyano, bas ve hafif ritim'], ['sahil', 'Sahil', 'Gitar ve piyano'], ['aksam', 'Akşam', 'Sakin piyano'], ['golge', 'Gizemli', 'Ağır ve karanlık'], ['sehir', 'Büyük Şehir', 'Hareketli gitar, bas ve davul'], ['kar', 'Karlı Dağ', 'Müzik kutusu ve piyano'], ['uzay', 'Uzay', 'Yavaş, uzak ve huzurlu'], ['yildiz', 'Yıldız Gezegeni', 'Oyuncu ve neşeli'], ['eskikasaba', 'Eski Kasaba', 'Laterna ve vals'], ['saatler', 'Saatler', 'Tik taklı müzik kutusu'], ['gelecek', 'Gelecek Kasabası', 'Işıltılı ve hareketli'], ['minikdev', 'Küçük dev', 'Minik zıplayan melodi'], ['sirk', 'Gece Sirki', 'Gizemli ve neşeli vals'], ['donme', 'Dönme dolap', 'Yıldızların altında, yavaş']];
-const YERM = { ada: 'sahil', sehir: 'sehir', dag: 'kar', ay: 'uzay', yildizg: 'yildiz', robotg: 'saatler', eski: 'eskikasaba', gelecek: 'gelecek', sirkg: 'sirk' };
+SARKI.push(...topla('sarki'));
+const YERM = { ...birles('sarkiYer'), ada: 'sahil', sehir: 'sehir', dag: 'kar', ay: 'uzay', yildizg: 'yildiz', robotg: 'saatler', eski: 'eskikasaba', gelecek: 'gelecek', sirkg: 'sirk' };
 const PARCA = { gun: ['baguira', 'sabah', 'boy', 'minikdev', 'kafe'], gece: ['aksam', 'donme', 'boy', 'kafe'] }, sira = {};
 let mz = { on: false, sec: null, d: 1, tur: 'gun', src: null, g: null, yuk: false, ara: 0 };
 const mzSus = sn => { const s = mz.src, g = mz.g; mz.src = mz.g = null; if (!s) return; s.onended = null; try { g.gain.cancelScheduledValues(AC.currentTime); g.gain.setTargetAtTime(0, AC.currentTime, sn / 3); s.stop(AC.currentTime + sn * 1.6); } catch (e) {} };

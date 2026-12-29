@@ -9,6 +9,7 @@
 - 5. bölüm: Dün geri geldi. 108 kelime, 27 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni güç: zamanı geri sarmak. Yeni yer: yüz yıl önceki Eski Kasaba (zaman kapısından). Görevlerin çoğunda şık yok, söyleneni gerçekten yaparsın. Yeni kişiler: Müfettiş Fox, Lady Violet, Tom ve Lily, Kral Otto, küçük Zero, Kraliçe Rosa.
 - 6. bölüm: Küçük dev. 109 kelime, 27 konuşma kalıbı, 14 yeni görev ve 4 eski kelime görevi. Yeni güç: küçülmek ve dev olmak. Yeni yer: yüz yıl sonraki Gelecek Kasabası (zaman kapısından). Her görev başka bir oyun: hamur topu, pizza tilti, yüz katlı asansör, güneş makinesi, kutu fabrikası, kağıt uçak, kelime blokları, dev gösterisi. Yeni kişiler: robot Zoe, Bobo, May, Sol, Mr Page ve Dr Nano.
 - 7. bölüm: Kayıp gülüşler. 68 kelime, 16 konuşma kalıbı, 11 yeni görev ve 4 eski kelime görevi. Yeni güç: takınca hayvana dönüştüren sihirli maske. Yeni yer: Gece Sirki (kumsaldaki çizgili çadırdan). Her görev başka bir oyun: maske parkuru, bilet gişesi, düdüklü rehber, dev palyaço yüzü, eski aile fotoğrafı, kulis, huysuz atlıkarınca, doktor çantası, beş panayır oyunu, aynalı ev ve maske ustası.
+- 8. bölüm: Boş gemi. 68 kelime, 13 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: geçmişin izlerini gösteren fener. Yeni yer: Yaşayan Gemi (kumsaldaki iskeleden). Görevler Gölge Ormanı'na, Karlı Dağ'a, Büyük Şehir'e, Ay'a ve Eski Kasaba'ya uzanır. Yeni kişiler: Bertha, Kaptan Rose, Basil, Olly, Pip ve Pop.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
@@ -17,7 +18,7 @@ Hazır parçaların listesi: LICENSES.md
 ## Serbest gezinti
 
 - Kelime gözlüğü: etraftaki eşyaların İngilizce adını gösterir
-- İskelede balık tutma, 32 gizli sandık (altısı uzayda, ikisi Eski Kasaba'da, ikisi Gelecek Kasabası'nda, ikisi Gece Sirki'nde), araba radyosu
+- İskelede balık tutma, her bölgeye dağılmış gizli sandıklar, araba radyosu
 - Günün hedefleri, seri, seviye ve rozetler
 - Sırt roketi: istediğin yerden havalan, turboyla hızlan, çatılara kon, ormana uç
 - Gölge Ormanı: batıdaki köprüden geçilir. El feneri, sis, karanlıkta bakan gözler, Leo'nun kayıp defterinin altı sayfası ve taş kapı
@@ -43,3 +44,4 @@ Hazır parçaların listesi: LICENSES.md
 - Cümlede dokunduğun her kelimeyi tekrar listene ekleme
 - Kayıt yedeği
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir
+- İz feneri: dünyaya dağılmış 12 ışıktan anıyı bulur

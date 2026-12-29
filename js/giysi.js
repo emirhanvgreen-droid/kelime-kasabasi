@@ -1,6 +1,7 @@
 // Kıyafet dolabı: karakterin üstünü, pantolonunu, ayakkabısını değiştirir; mont, gözlük, atkı ve peri kanadı takar
 import * as T from './three.module.min.js';
 import { TAU, G, Batch } from './temel.js';
+import { topla } from './yeniler.js';
 
 // karakterin hangi rengi hangi parçaya ait
 const PARCA = { ben: ['Purple', 'LightBlue', ['Feet/Purple', 'White']], ben2: ['LightBrown', 'LightBlue', ['Red_Dark', 'White']], ben3: ['White', 'Orange', ['Grey']] };
@@ -13,6 +14,7 @@ export const GIYSI = [
   ['g_byok', 'boyun', 'no scarf', 'atkısız', 0, {}], ['g_atki', 'boyun', 'red scarf', 'kırmızı atkı', 60, { atki: ['#e2352c', '#fff6e6'] }], ['g_atki3', 'boyun', 'purple time scarf', 'mor zaman atkısı', 110, { atki: ['#6a4bd0', '#ffcf2e'] }], ['g_atki4', 'boyun', 'pink future scarf', 'pembe gelecek atkısı', 130, { atki: ['#ff8fc4', '#7dffe0'] }], ['g_atki5', 'boyun', 'red and white circus scarf', 'kırmızı beyaz sirk atkısı', 120, { atki: ['#ffffff', '#d3202e'] }], ['g_atki2', 'boyun', 'rainbow scarf', 'gökkuşağı atkı', 120, { atki: ['#ffcf2e', '#35b04a', '#2f8fe6', '#e2352c'] }],
   ['g_syok', 'sirt', 'nothing', 'boş', 0, {}], ['g_kanat', 'sirt', 'fairy wings', 'peri kanadı', 260, { kanat: '#bfe6ff' }], ['g_kanat3', 'sirt', 'star wings', 'yıldız kanadı', 440, { kanat: '#ffe27a' }], ['g_kanat4', 'sirt', 'golden clock wings', 'altın saat kanadı', 480, { kanat: '#e8a93a', ej: 1 }], ['g_kanat5', 'sirt', 'robot wings', 'robot kanadı', 520, { kanat: '#7ad7ff', ej: 1 }], ['g_kanat6', 'sirt', 'parrot wings', 'papağan kanadı', 500, { kanat: '#3ddc84' }], ['g_kanat2', 'sirt', 'dragon wings', 'ejderha kanadı', 380, { kanat: '#ff6b4a', ej: 1 }],
 ];
+GIYSI.push(...topla('giysi'));
 export const YER = { ust: 'Üst', ceket: 'Ceket ve mont', alt: 'Pantolon', ayak: 'Ayakkabı', boyun: 'Atkı', sirt: 'Sırt' };
 export const ozel = (K, y) => GIYSI.find(g => g[0] === K.giysi?.[y])?.[5] || {};
 export const kalinMi = K => !!ozel(K, 'ceket').kalin;

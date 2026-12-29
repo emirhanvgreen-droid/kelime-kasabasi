@@ -1,4 +1,5 @@
 // Eski kelimeler: yeni bölümde önceki bölümlerin kelimeleri kendiliğinden geri gelir
+import { YL } from './yeniler.js';
 export const HAFTA_SAYI = { A1: 30, A2: 30, B1: 80, B2: 90 }, ESKI_HAFTA = 10;
 const kay = K => { const E = K.eski ||= {}; E.b ||= {}; E.k ||= {}; return E; };
 // kelime daha önce kaç bölümde geri geldi (n: şimdiki bölüm sayılmaz)
@@ -65,5 +66,5 @@ const KISI7 = [
 export function eskiGorev(K, D, n) {
   const P = kay(K).k[n] || [], Y = D.gorev.filter(g => !g.eski), say = P.length; if (!say) { D.gorev = Y; return; } const ara = Y.length / (say + 1), R = []; let k = 0;
   Y.forEach((g, i) => { while (k < say && i >= Math.round(ara * (k + 1))) { R.push(yap(P[k], k)); k++; } R.push(g); }); while (k < say) { R.splice(R.length - 1, 0, yap(P[k], k)); k++; } D.gorev = R;
-  function yap(p, i) { const [kim, yer, t, a1, a2, b1, b2, z1, z2] = (n > 6 ? KISI7 : n > 5 ? KISI6 : n > 4 ? KISI5 : n > 3 ? KISI4 : n > 2 ? KISI3 : n > 1 ? KISI2 : KISI)[+p.id.split('_')[1] % 4]; return { id: p.id, ad: `Eski kelimeler ${i + 1}`, en: 'Old friends', kim, yer, sky: 'day', tekrar: 1, eski: 1, w: p.w, t, serbest: t === 'balon' ? 1 : 0, nerede: yer, genel: 1, gd: '', a: [{ k: kim, en: a1, tr: a2 }, { k: kim, en: b1, tr: b2 }], z: [{ k: kim, en: z1, tr: z2 }] }; }
+  function yap(p, i) { const [kim, yer, t, a1, a2, b1, b2, z1, z2] = (YL.find(b => b.n === n)?.kisi || (n > 6 ? KISI7 : n > 5 ? KISI6 : n > 4 ? KISI5 : n > 3 ? KISI4 : n > 2 ? KISI3 : n > 1 ? KISI2 : KISI))[+p.id.split('_')[1] % 4]; return { id: p.id, ad: `Eski kelimeler ${i + 1}`, en: 'Old friends', kim, yer, sky: 'day', tekrar: 1, eski: 1, w: p.w, t, serbest: t === 'balon' ? 1 : 0, nerede: yer, genel: 1, gd: '', a: [{ k: kim, en: a1, tr: a2 }, { k: kim, en: b1, tr: b2 }], z: [{ k: kim, en: z1, tr: z2 }] }; }
 }

@@ -3,6 +3,7 @@ import * as T from './three.module.min.js';
 import { GLTFLoader } from './GLTFLoader.js';
 import { clone } from './SkeletonUtils.js';
 import { G, Batch, clamp, lerp, angDiff, TAU } from './temel.js';
+import { birles } from './yeniler.js';
 
 let RENK = {}, BASE = {}, CLIP = {}; const san = n => n.replace(/[\s.:\[\]\/]/g, m => m === ' ' ? '_' : '');
 const loader = new GLTFLoader();
@@ -59,6 +60,7 @@ const WEAR = {
   bebek: (b, c) => { b.sph(0, .07, -.03, .112, .09, .115, c, 14, 10).sph(.0, .16, .02, .02, .03, .02, c, 6, 5); },
   kasket: (b, c) => { b.sph(0, .055, -.005, .128, .105, .135, c || '#d9483b', 14, 9); b.add(G.cyl(14), 0, .07, .125, .09, .016, .1, c || '#d9483b', 0, .1); },
 };
+Object.assign(WEAR, birles('wear'));
 const wm = new T.MeshLambertMaterial({ vertexColors: true }), wearC = new Map();
 export class Kisi {
   // look: {m: model, c: renkler, skin, hair, w: [aksesuar], s: boy, head: kafa oranı}

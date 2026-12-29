@@ -1,5 +1,6 @@
 // Oyundaki kişiler: model + renk + aksesuar
 import { G } from './temel.js';
+import { birles } from './yeniler.js';
 export const KADRO = {
   ben: { m: 'hoodie-man', skin: '#e8b88f', hair: '#3a2416', c: { Purple: '#e4572e', LightBlue: '#2c4a78', 'Feet/Purple': '#e4572e', White: '#ffffff' }, ad: 'Sen' },
   ben2: { m: 'casual-man', skin: '#dba67c', hair: '#1f1712', c: { Red_Dark: '#f4f4f4', LightBlue: '#3b3f58', LightBrown: '#1f9a7a', White: '#ffffff' }, ad: 'Sen' },
@@ -67,3 +68,4 @@ export const KADRO = {
   y3: { m: 'woman-a', skin: '#c98f62', hair: '#1c1410', c: { LimeGreen: '#f2cc4d', Gold: '#ffffff', 'Feet/Red': '#8d6b2f' }, ad: 'Woman' },
   y4: { m: 'beach-man', skin: '#e8b58c', hair: '#8c5a2b', c: { Red_Dark: '#5f9ea0', LightBrown: '#6b705c', 'Feet/Red_Dark': '#fff' }, ad: 'Man' },
 };
+Object.assign(KADRO, birles('kadro'));
