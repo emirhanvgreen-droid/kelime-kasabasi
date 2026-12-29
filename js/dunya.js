@@ -42,7 +42,7 @@ export class Dunya {
     const pier = p.x > 120 && p.x < 171 && Math.abs(p.z - 8) < 2.6; if (pier) { p.x = Math.min(p.x, 169); if (p.x > 146) p.z = clamp(p.z, 6, 10); }
     else { const e = isleD(p.x, p.z); if (e > 1) { const k = Math.pow(1 / e, 1 / 3); p.x *= k; p.z *= k; hit = Math.max(hit, .05); } } return hit;
   }
-  floorAt(x, z, y) { let g = y < -20 && this.ozel ? this.ozel.zemin(x, z, y) : y < -20 ? this.magara.zemin(x, z) : icerde({ x, z }) ? .12 : iskelede(x, z) ? .55 : (x > 128 && Math.abs(z - 8) < 2.7) ? .55 : x < -140 ? kopruZemin(x, z) : z > 200 ? dagY(x, z) : 0; for (const o of this.near(x, z, .1)) if (!o.c && !o.off && x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1 && o.h <= y + .55 && o.h > g) g = o.h; return g; }
+  floorAt(x, z, y) { let g = y < -20 && this.ozel ? this.ozel.zemin(x, z, y) : y < -20 ? this.magara.zemin(x, z) : icerde({ x, z }) ? .12 : iskelede(x, z) ? .55 : (x > 128 && Math.abs(z - 8) < 2.7) ? .55 : x < -140 ? kopruZemin(x, z) : z > 200 ? dagY(x, z) : 0; for (const o of this.near(x, z, .1)) if (!o.off && (o.c ? o.ust && Math.hypot(x - o.x, z - o.z) < o.r + .2 : x > o.x0 && x < o.x1 && z > o.z0 && z < o.z1) && o.h <= y + .55 && o.h > g) g = o.h; return g; }
   blocked(x, z, r, y = yuk(x, z)) { return this.push({ x, z }, r, y) > 0; }
   ringDist(x, z) { return rrDist(x, z, RING.hx, RING.hz, RING.r); }
   onRoad(x, z, m = 0) { if (Math.abs(this.ringDist(x, z)) < RING.w / 2 + m) return true; if (Math.abs(x) < 80 && Math.abs(z) < 60 && (Math.abs(x) < 4 + m || Math.abs(z) < 4 + m)) return true; if (z < -200) return sehirYol(x, z, m); return Math.abs(z - RAILZ) < 3 + m; }
