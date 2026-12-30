@@ -20,6 +20,7 @@
 - 16. bölüm: Oyuncak Şehir. Yatağın altındaki minik şehirde parmakla yol çizme, vinçle bina yapma, bir günde sekiz meslek, kağıt kontrolü, bebek evi oteli, dev odada hayvan arama, robota adım yazma, şehri boşaltma ve Büyük Rüzgâr. Yeni güç: Blok (basamak ve köprü koyma) ve çatılarda 12 oyuncak.
 - 17. bölüm: Orman Olimpiyatları. Şafak yürüyüşü, örümcek olup ağ atma, şekil değiştiren koşu, dönen raf, tilkiyle üç spor yarışı, fırtına kampı, yıldırım tepesi, eski televizyonun anteni ve gece finali. Yeni güç: Hayvana dönüşme (geyik, kurbağa, kelebek, yunus) ve 12 madalya.
 - 18. bölüm: Ters Dünya. Yukarı düşüş, sessiz sokak, dönen oda, tavandaki yüzler, hava küreleri, ağırlıksız bavul, sessiz film, zıtların ipi ve iki dünyanın ağacı. Yeni güç: yerçekimini çevirip göğün zemininde yürüme.
+- 19. bölüm: Anılar. Karanlık oda, okul fotoğrafı, resimden yol, silinen yüz, pencerelerdeki hayat ve fenerdeki mektuplar. Yeni güç: anı makinesi, resmi dünyaya yerleştirme.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
