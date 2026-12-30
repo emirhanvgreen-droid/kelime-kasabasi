@@ -11,8 +11,9 @@ import b16 from './b16v.js';
 import b17 from './b17v.js';
 import b18 from './b18v.js';
 import b19 from './b19v.js';
+import b20 from './b20v.js';
 
-export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19];
+export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20];
 export const topla = k => YL.flatMap(b => b[k] || []);
 export const birles = k => Object.assign({}, ...YL.map(b => b[k] || {}));
 export const BOLGE = birles('bolge'), BSIRA = Object.keys(BOLGE);
