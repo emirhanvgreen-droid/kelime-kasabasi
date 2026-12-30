@@ -18,6 +18,7 @@
 - 14. bölüm: Boşluk. 68 kelime, 12 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: kendi kopyanı bırakma, 12 ikiz çember. Yeni yer: Beyaz Ülke (kasabanın arkasındaki beyaz kapıdan), görevler bittikçe boyanır. Bütün eski arkadaşlar ve eski dünyalar görevlerde.
 - 15. bölüm: Devin İçi. Hasta dev Gulp'ın yüzünde yürüme, dişlerin arasından yiyecek çıkarma, mide denizinde meyveden meyveye zıplama, mide mutfağı, baloncuk üfleyerek servis, klinik, yutulan okul, el feneriyle arama ve büyük hapşırık. Yeni güç: Baloncuk (denizin üstünde yürüme, yüksekten süzülme) ve denizde 12 şişe mektup.
 - 16. bölüm: Oyuncak Şehir. Yatağın altındaki minik şehirde parmakla yol çizme, vinçle bina yapma, bir günde sekiz meslek, kağıt kontrolü, bebek evi oteli, dev odada hayvan arama, robota adım yazma, şehri boşaltma ve Büyük Rüzgâr. Yeni güç: Blok (basamak ve köprü koyma) ve çatılarda 12 oyuncak.
+- 17. bölüm: Orman Olimpiyatları. Şafak yürüyüşü, örümcek olup ağ atma, şekil değiştiren koşu, dönen raf, tilkiyle üç spor yarışı, fırtına kampı, yıldırım tepesi, eski televizyonun anteni ve gece finali. Yeni güç: Hayvana dönüşme (geyik, kurbağa, kelebek, yunus) ve 12 madalya.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
