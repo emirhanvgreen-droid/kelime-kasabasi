@@ -14,6 +14,7 @@
 - 10. bölüm: Dünya yarışı. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: çatılara uçuran kanca (12 yüksek bayrak). Yeni yer: havada duran Yarış Adası ve uçan tren. Üniversite, gar ve Gökkuşağı Adası da görevlerde. Yeni kişiler: Miss Zoom, Carl, Baron Vroom.
 - 11. bölüm: Fırtınanın kalbi. 68 kelime, 11 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: hava eldiveni (yağmur, güneş, rüzgar, kar) ve havayı bekleyen 12 dilek. Yeni yer: Ekranın İçi (evlerin arkasındaki dev ekrandan girilir). Çiftlik, Gölge Ormanı ve Ay da görevlerde. Yeni kişiler: Doktor Wren, Pixel, Nimbus.
 - 12. bölüm: Küçük ejderha. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: Ember adlı yavru ejderha yanında gelir, havada taşır, ateşiyle 12 ejderha kandilini yakar. Yeni yer: Ejderha Vadisi (Karlı Dağ köyündeki kapıdan). Kendi evin, Gelecek Kasabası, Karlı Dağ ve Gökkuşağı Adası da görevlerde. Yeni kişiler: Mira, Tobi, Bay Grimm.
+- 13. bölüm: Kara Ev. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: gölge olup duvarlardan geçme, 12 kaçak gölge. Yeni yer: Kara Ev'in bahçesi (okulun arkasındaki demir kapıdan). Yeni kişiler: Shade, Bay Crane, Madam Noir.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 

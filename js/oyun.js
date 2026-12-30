@@ -50,6 +50,7 @@ import './resim9.js'; import './b9.js'; import './b9o.js';
 import './resim10.js'; import './b10.js'; import './b10o.js';
 import './resim11.js'; import './b11.js'; import './b11o.js';
 import './resim12.js'; import './b12.js'; import './b12o.js';
+import './resim13.js'; import './b13.js'; import './b13o.js';
 import { CT, DG, HA, HK, yuk, GZ, dagY, dagD, sehirD, hangi, kapili } from './yerler.js';
 import './oyun2.js';
 import { kizakSur, salonSky } from './oyun3.js';

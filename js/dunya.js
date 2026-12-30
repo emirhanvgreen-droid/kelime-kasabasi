@@ -30,7 +30,7 @@ export class Dunya {
   post(x, z, r, h = 5) { return this.reg({ c: 1, x, z, r, h, y0: 0 }, x - r, x + r, z - r, z + r); }
   near(x, z, r) { const S = new Set(); for (let i = Math.floor((x - r) / 10); i <= Math.floor((x + r) / 10); i++) for (let j = Math.floor((z - r) / 10); j <= Math.floor((z + r) / 10); j++) { const a = this.grid.get(i * 1000 + j); if (a) for (const o of a) S.add(o); } return S; }
   push(p, r, y = 0) {
-    let hit = 0; for (const o of this.near(p.x, p.z, r)) {
+    let hit = 0; for (const o of this.hayalet && p === this.hayalet ? [] : this.near(p.x, p.z, r)) {
       if (o.off || y >= o.h - .25 || y + 1.6 < o.y0) continue;
       if (o.c) { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz) || .001, m = r + o.r; if (d < m) { p.x = o.x + dx / d * m; p.z = o.z + dz / d * m; hit = Math.max(hit, m - d); } continue; }
       const cx = clamp(p.x, o.x0, o.x1), cz = clamp(p.z, o.z0, o.z1), dx = p.x - cx, dz = p.z - cz, d = Math.hypot(dx, dz);
