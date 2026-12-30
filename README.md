@@ -16,6 +16,7 @@
 - 12. bölüm: Küçük ejderha. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: Ember adlı yavru ejderha yanında gelir, havada taşır, ateşiyle 12 ejderha kandilini yakar. Yeni yer: Ejderha Vadisi (Karlı Dağ köyündeki kapıdan). Kendi evin, Gelecek Kasabası, Karlı Dağ ve Gökkuşağı Adası da görevlerde. Yeni kişiler: Mira, Tobi, Bay Grimm.
 - 13. bölüm: Kara Ev. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: gölge olup duvarlardan geçme, 12 kaçak gölge. Yeni yer: Kara Ev'in bahçesi (okulun arkasındaki demir kapıdan). Yeni kişiler: Shade, Bay Crane, Madam Noir.
 - 14. bölüm: Boşluk. 68 kelime, 12 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: kendi kopyanı bırakma, 12 ikiz çember. Yeni yer: Beyaz Ülke (kasabanın arkasındaki beyaz kapıdan), görevler bittikçe boyanır. Bütün eski arkadaşlar ve eski dünyalar görevlerde.
+- 15. bölüm: Devin İçi. Hasta dev Gulp'ın yüzünde yürüme, dişlerin arasından yiyecek çıkarma, mide denizinde meyveden meyveye zıplama, mide mutfağı, baloncuk üfleyerek servis, klinik, yutulan okul, el feneriyle arama ve büyük hapşırık. Yeni güç: Baloncuk (denizin üstünde yürüme, yüksekten süzülme) ve denizde 12 şişe mektup.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 

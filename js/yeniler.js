@@ -6,8 +6,9 @@ import b11 from './b11v.js';
 import b12 from './b12v.js';
 import b13 from './b13v.js';
 import b14 from './b14v.js';
+import b15 from './b15v.js';
 
-export const YL = [b8, b9, b10, b11, b12, b13, b14];
+export const YL = [b8, b9, b10, b11, b12, b13, b14, b15];
 export const topla = k => YL.flatMap(b => b[k] || []);
 export const birles = k => Object.assign({}, ...YL.map(b => b[k] || {}));
 export const BOLGE = birles('bolge'), BSIRA = Object.keys(BOLGE);
