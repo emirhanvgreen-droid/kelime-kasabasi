@@ -15,6 +15,7 @@
 - 11. bölüm: Fırtınanın kalbi. 68 kelime, 11 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: hava eldiveni (yağmur, güneş, rüzgar, kar) ve havayı bekleyen 12 dilek. Yeni yer: Ekranın İçi (evlerin arkasındaki dev ekrandan girilir). Çiftlik, Gölge Ormanı ve Ay da görevlerde. Yeni kişiler: Doktor Wren, Pixel, Nimbus.
 - 12. bölüm: Küçük ejderha. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: Ember adlı yavru ejderha yanında gelir, havada taşır, ateşiyle 12 ejderha kandilini yakar. Yeni yer: Ejderha Vadisi (Karlı Dağ köyündeki kapıdan). Kendi evin, Gelecek Kasabası, Karlı Dağ ve Gökkuşağı Adası da görevlerde. Yeni kişiler: Mira, Tobi, Bay Grimm.
 - 13. bölüm: Kara Ev. 68 kelime, 11 konuşma kalıbı, 8 yeni görev ve 4 eski kelime görevi. Yeni güç: gölge olup duvarlardan geçme, 12 kaçak gölge. Yeni yer: Kara Ev'in bahçesi (okulun arkasındaki demir kapıdan). Yeni kişiler: Shade, Bay Crane, Madam Noir.
+- 14. bölüm: Boşluk. 68 kelime, 12 konuşma kalıbı, 9 yeni görev ve 4 eski kelime görevi. Yeni güç: kendi kopyanı bırakma, 12 ikiz çember. Yeni yer: Beyaz Ülke (kasabanın arkasındaki beyaz kapıdan), görevler bittikçe boyanır. Bütün eski arkadaşlar ve eski dünyalar görevlerde.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
