@@ -32,8 +32,9 @@ import b37 from './b37v.js';
 import b38 from './b38v.js';
 import b39 from './b39v.js';
 import b40 from './b40v.js';
+import b41 from './b41v.js';
 
-export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b40];
+export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b40, b41];
 export const topla = k => YL.flatMap(b => b[k] || []);
 export const birles = k => Object.assign({}, ...YL.map(b => b[k] || {}));
 export const BOLGE = birles('bolge'), BSIRA = Object.keys(BOLGE);

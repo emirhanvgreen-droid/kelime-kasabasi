@@ -37,7 +37,7 @@ export default {
     kalkan40e: b => { b.box(0, 0, 0, .9, .1, .6, '#6a4024', 0, 0).cyl(0, .1, 0, .07, .7, '#8a5a34', 8).add(G.cyl(30, 1), 0, 1.3, .06, .8, .1, .8, '#2a5ad8', 0, PI / 2 - .1).add(G.cyl(30, 1), 0, 1.3, .1, .62, .1, .62, '#ffffff', 0, PI / 2 - .1).add(G.cyl(30, 1), 0, 1.3, .14, .44, .1, .44, '#e8283a', 0, PI / 2 - .1).add(G.cone(5), 0, 1.3, .2, .3, .06, .3, '#ffcf2e', 0, PI / 2 - .1); },
     poster40: b => { b.box(0, .4, 0, 1.3, 1.9, .07, '#22242c', 0, 0).box(0, .46, .02, 1.18, 1.78, .06, '#ffcf2e', 0, 0); for (let i = 0; i < 10; i++) b.box(0, 1.35, .056, .05, .86, .004, '#ff8a3a', 0, 0, i * .628); b.sph(0, 1.5, .07, .16, .18, .03, '#f0c39d', 12, 9).box(0, .9, .07, .34, .44, .03, '#2a5ad8', 0, 0).box(-.28, 1.1, .065, .5, .4, .01, '#e8283a', 0, 0, .5).box(0, .52, .07, .9, .2, .02, '#22242c', 0, 0); for (const s of [-1, 1]) b.box(s * .5, 0, 0, .08, .4, .3, '#22242c', 0, 0); },
   },
-  esya: [['kalkan40e', '*kalkan40e', 'old hero shield', 'eski kahraman kalkanı', 380, 19.4, -8.4, 0, 1, 0, .5, .4], ['poster40', '*poster40', 'hero poster', 'kahraman posteri', 240, 21.4, -8.4, 0, 1, 0, .7, .2]],
+  esya: [['kalkan40e', '*kalkan40e', 'old hero shield', 'eski kahraman kalkanı', 380, 0, 14, 0, 1, 0, .5, .4], ['poster40', '*poster40', 'hero poster', 'kahraman posteri', 240, 3, 14, 0, 1, 0, .7, .2]],
   kadro: {
     nova40: { m: 'suit-woman', s: 1.02, skin: '#f0c8a8', hair: '#eef0f8', brow: '#c8ccd8', c: { White: '#ffcf2e', Suit: '#2a5ad8', Black: '#1e40a8', Grey: '#2a5ad8' }, w: ['maske40'], ad: 'Nova' },
     dull40: { m: 'business-man', s: 1.03, skin: '#c8c8d0', hair: '#5a5e6c', brow: '#3a3e4a', c: { Suit: '#6a6e7c', Tie: '#ffcf2e', Black: '#5a5e6c', White: '#d8dae2' }, w: [], ad: 'Danny Dull' },

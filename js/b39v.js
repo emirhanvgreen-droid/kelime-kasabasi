@@ -37,7 +37,7 @@ export default {
     kapi39e: b => { b.box(0, 0, 0, 1.5, 2.6, .24, '#8a5ac8', 0, 0).box(0, .06, .06, 1.2, 2.36, .22, '#e8d0ff', 0, 0); for (const y of [.3, 1.36]) b.box(0, y, .17, .84, .84, .06, '#c8a8f0', 0, 0); b.sph(.44, 1.24, .22, .08, .08, .08, '#ffcf5a', 10, 8).box(0, 2.6, 0, 1.7, .14, .34, '#ffcf5a', 0, 0).box(0, 2.06, .2, .3, .2, .03, '#ffffff', 0, 0); },
     anahtarlik39: b => { b.box(0, 1, 0, 1.6, 1, .12, '#8a5a34', 0, 0).box(0, 1.05, .04, 1.46, .9, .1, '#e8d8c0', 0, 0); for (let i = 0; i < 6; i++) { const x = -.55 + (i % 3) * .55, y = 1.72 - (i > 2 ? .42 : 0), c = ['#ffcf5a', '#e8483a', '#4a90e8', '#4fae5a', '#c83a9a', '#8a94a8'][i]; b.sph(x, y, .12, .03, .03, .05, '#5a3a24', 6, 5).add(G.tor(.2), x, y - .07, .13, .06, .06, .08, c).box(x, y - .3, .13, .03, .18, .03, c, 0, 0).box(x + .03, y - .3, .13, .06, .03, .03, c, 0, 0); } for (const s of [-1, 1]) b.box(s * .7, 0, 0, .1, 1, .1, '#8a5a34', 0, 0); b.box(0, 0, 0, 1.6, .1, .5, '#6a4024', 0, 0); },
   },
-  esya: [['kapi39e', '*kapi39e', 'magic door', 'sihirli kapı', 420, 15.4, -8.4, 0, 1, 0, .8, .2], ['anahtarlik39', '*anahtarlik39', 'key board', 'anahtar panosu', 260, 17.4, -8.4, 0, 1, 0, .8, .3]],
+  esya: [['kapi39e', '*kapi39e', 'magic door', 'sihirli kapı', 420, -6, 14, 0, 1, 0, .8, .2], ['anahtarlik39', '*anahtarlik39', 'key board', 'anahtar panosu', 260, -3, 14, 0, 1, 0, .8, .3]],
   kadro: {
     otto: { m: 'business-man', s: 1.04, skin: '#f0c8a8', hair: '#e8e8f0', brow: '#c8c8d4', c: { Suit: '#5a2a7a', Tie: '#ffcf5a', Black: '#4a2268' }, w: ['kapici39'], ad: 'Otto' },
     kucuk39: { m: 'casual-man', s: .62, skin: '#f0c39d', hair: '#4a2c18', brow: '#3a2012', c: { Red_Dark: '#ff9a3a', LightBlue: '#4a90e8', LightBrown: '#ffffff' }, w: [], ad: 'Little You' },
