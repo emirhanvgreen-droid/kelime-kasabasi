@@ -29,6 +29,8 @@
 - 25. bölüm: Çalınan Taç. Saatleri durmuş bir krallıkta taç çalınmış, suçlanan kedi Mittens. Yeni güç: kum saati (zamanı altı saniye durdur). Canlı yayın, garip seçim, zindandan kaçış, büyük mahkeme ve saat kulesi.
 - 26. bölüm: Uyanan Makine. Yerin altındaki gizli laboratuvarda düşünen bir makine kapıları kilitlemiş. Yeni güç: Beep (küçük dron; uçar, düğmelere basar, eşya taşır). Yeşil duman deneyi, hurdalık uçuşu, makinenin içi ve Dokuz.
 - 27. bölüm: Gece Treni. Aklın gücüyle ağır şeyleri kaldırma, tren çatısı, kanıt panosu, 12 dev satranç taşı.
+- 28. bölüm: Rüya Denizi. Havaya gökkuşağı yol çizme, yatak gemisi, penceresiz ev, 12 uyuyan baykuş.
+- 29. bölüm: Buz ve Ateş. Dondur ve yak eldivenleri, beyaz orman, yavru mamut, deniz üstünde yürüme, 12 donmuş hayvan.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
