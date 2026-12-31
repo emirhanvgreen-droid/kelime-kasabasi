@@ -11,6 +11,7 @@ export class GucCanta {
   }
   g(id) { return this.L.find(q => q.id === id); }
   get f() { return this.k?.f || BOS; }
+  get donuk() { return this.k?.don > 0; }
   acik() { const O = this.O; return this.L.filter(q => q.acikMi(O.K)); }
   serbest() { const O = this.O; return !O.gorevde && !O.kilit && !O.girista && O.p.mode === 'yaya' && !O.silah.elde && !O.ev.ic && !O.roket.acik && !O.magara.ic && !O.maske.bi; }
   simge() { const t = this.k || (this.oyun && this.g(this.oyun)) || this.acik()[0]; if (t) this.b.innerHTML = A.ik(t.ik); this.d.classList.toggle('dolu', !!this.k); }
