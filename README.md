@@ -34,6 +34,7 @@
 - 30. bölüm: Kumun Altındaki Şehir. Zaman merceğiyle geçmiş ve bugün arasında geçiş, tapınak, deve kovalamacası, 12 kayıp hazine.
 - 31. bölüm: Gök Korsanları. Bulut Limanı, kendini topla fırlatma, uçan gemiler, denizde 12 sandık.
 - 32. bölüm: Küskün Ev. Yüzü olan ev, sök, topla, kur ve blok koy, kasabada 12 kırık şey, yürüyen ev.
+- 33. bölüm: İpek ve Baharat. İpek Çarşısı, sihirli iplikle çatılara çekilme, kasabada 12 atkı, moda gösterisi.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
