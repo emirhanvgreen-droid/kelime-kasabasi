@@ -39,6 +39,7 @@
 - 35. bölüm: Ölçüler Adası, esnetme cetveli, kendi gözünden oynanan görevler, evin üst katları, gerçekçi hayvanlar ve arabalar
 - 36. bölüm: Şarkı Söyleyen Ada, sihirli flüt, peşine takılan hayvanlar, uyuyan dev kaplumbağa
 - 37. bölüm: Bumerang Turnuvası, baktığın yere uçan bumerang, taklitçi robot Dokuz Numara
+- 38. bölüm: Karalama Defteri, kağıt topa dönüşme, çizilmiş dünya, Silgi
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
