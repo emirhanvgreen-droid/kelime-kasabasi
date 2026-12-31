@@ -37,6 +37,7 @@
 - 33. bölüm: İpek ve Baharat. İpek Çarşısı, sihirli iplikle çatılara çekilme, kasabada 12 atkı, moda gösterisi.
 - 34. bölüm: Büyük Sessizlik. Sesleri çalınmış Sessiz Ülke; fısıltı, konuşma ve bağırma dalgası, sesle yükseğe zıplama, B1 finali.
 - 35. bölüm: Ölçüler Adası, esnetme cetveli, kendi gözünden oynanan görevler, evin üst katları, gerçekçi hayvanlar ve arabalar
+- 36. bölüm: Şarkı Söyleyen Ada, sihirli flüt, peşine takılan hayvanlar, uyuyan dev kaplumbağa
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
