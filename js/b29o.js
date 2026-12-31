@@ -19,11 +19,11 @@ import { kristal29, buzcam29, alev29, ates29, yarim29 } from './b29.js';
 import { hayvanYap } from './hayvan17.js';
 
 const PI = Math.PI, KC = { top: '#1c2a5a', bot: '#7a8ac0', fog: '#5a6a9a', sun: '#ffd8b0', si: 1.6, amb: '#d8e4ff', gr: '#7a8ab0', ai: 2, night: .3, fn: 45, ff: 150 }, SC = { top: '#3a1a2a', bot: '#e07848', fog: '#8a4a44', sun: '#ffd0a0', si: 1.9, amb: '#ffd8c8', gr: '#7a4a4a', ai: 1.9, night: .1, fn: 55, ff: 190 }, BC = { top: '#2a4a8a', bot: '#c8e4f8', fog: '#a8c8e4', sun: '#fff4e0', si: 2, amb: '#e8f4ff', gr: '#a8c0d8', ai: 1.9, night: 0, fn: 55, ff: 190 };
-const isik = (f, c = '#ff7a1a', i = .8) => { const m = batch(f); m.traverse(q => { if (q.isMesh) { q.material = q.material.clone(); q.material.emissive?.set(c); q.material.emissiveIntensity = i; q.castShadow = false; } }); return m; };
+export const isik = (f, c = '#ff7a1a', i = .8) => { const m = batch(f); m.traverse(q => { if (q.isMesh) { q.material = q.material.clone(); q.material.emissive?.set(c); q.material.emissiveIntensity = i; q.castShadow = false; } }); return m; };
 const kampic = Q => Q.ekle(batch(b => { b.box(0, -.3, 0, 80, .3, 60, '#e4f0fc', 0, 0); for (let i = 0; i < 15; i++) buzcam29(b, -27 + i * 4, -9 - (i % 3) * 3, 1.5 + (i % 2) * .4); for (let i = 0; i < 9; i++) b.sph(-26 + i * 6.6, -.4, -5 - (i % 2) * 2, 3, 1.1, 1.8, '#f4faff', 12, 8); b.add(G.cone(4), -14, 1.5, -5.4, 2.4, 3, 2.4, '#e8762a', .6).add(G.cone(4), 15, 1.5, -5.4, 2.4, 3, 2.4, '#5a8ac8', .2); }));
 const kar29 = O => { const L = Array.from({ length: 60 }, (_, i) => { const m = koy(O, new T.Mesh(new T.SphereGeometry(.06, 5, 4), new T.MeshBasicMaterial({ color: '#fff', fog: false })), 0, -999, 0); m.f = i; return m; }); return (x, y, z, w = 0) => L.forEach(m => { const u = (O.time * (.22 + w * .3) + m.f * .137) % 1; m.position.set(x + ((m.f * 37) % 26) - 13 + (w ? (u - .5) * 14 * w : 0), y + 9 - u * 11, z - 12 + (m.f * 53) % 26); }); };
-const basP = (O, h, f) => { const P = panel(O, h); f(P); return P; };
-const sayi = O => { let P = null; O.at(() => P?.sil()); return n => { if (!n) { P?.sil(); P = null; return; } P ||= panel(O, '<b class="sy22"></b>', 'ps'); P.q('b').textContent = n; }; };
+export const basP = (O, h, f) => { const P = panel(O, h); f(P); return P; };
+export const sayi = O => { let P = null; O.at(() => P?.sil()); return n => { if (!n) { P?.sil(); P = null; return; } P ||= panel(O, '<b class="sy22"></b>', 'ps'); P.q('b').textContent = n; }; };
 const eld = O => { const Z1 = O.guc.gorev('buzates29', 1); Z1.kapali = 0; O.at(() => { Z1.E = []; Z1.serbest = null; Z1.kapali = 0; }); return Z1; };
 
 Object.assign(GOREV, {

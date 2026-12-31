@@ -31,6 +31,7 @@
 - 27. bölüm: Gece Treni. Aklın gücüyle ağır şeyleri kaldırma, tren çatısı, kanıt panosu, 12 dev satranç taşı.
 - 28. bölüm: Rüya Denizi. Havaya gökkuşağı yol çizme, yatak gemisi, penceresiz ev, 12 uyuyan baykuş.
 - 29. bölüm: Buz ve Ateş. Dondur ve yak eldivenleri, beyaz orman, yavru mamut, deniz üstünde yürüme, 12 donmuş hayvan.
+- 30. bölüm: Kumun Altındaki Şehir. Zaman merceğiyle geçmiş ve bugün arasında geçiş, tapınak, deve kovalamacası, 12 kayıp hazine.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
