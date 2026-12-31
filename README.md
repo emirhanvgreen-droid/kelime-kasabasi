@@ -41,6 +41,7 @@
 - 37. bölüm: Bumerang Turnuvası, baktığın yere uçan bumerang, taklitçi robot Dokuz Numara
 - 38. bölüm: Karalama Defteri, kağıt topa dönüşme, çizilmiş dünya, Silgi
 - 39. bölüm: Başka Hayatlar Apartmanı, her şeyi açan anahtar, yedi ayrı hayat
+- 40. bölüm: Kahramanlar Şehri, ateşi geri yollayan ve üstünde kayılan kalkan, Baron Dull
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
