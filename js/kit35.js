@@ -35,7 +35,7 @@ function gozKur(O, bas) {
 }
 export const saha = (O, ad, sky, o = {}) => {
   const A1 = alan(O, ad, { ...SKY.gun, ...sky }, { en: 120, boy: 260, tavan: 110, pitch: .16, ...o }), { y0, X, Z, p, nes, kati, uz, yk } = A1, GZ = gozKur(O, o.goz ?? 1), L = [], _pm = O.pmin, ITEM = [], KUTU = [], DG = []; let el = null, HA = null, bn = 0; const W = O.W; O.pmin = o.pmin ?? -.95; O.at(() => { if (_pm === undefined) delete O.pmin; else O.pmin = _pm; });
-  const R = Object.assign(A1, { el: () => el, goz: GZ, hata: m => { S.no(); HA?.hata(m); }, get H() { return HA; } });
+  const R = Object.assign(A1, { el: () => el, goz: GZ, hata: m => { S.no(); HA?.hata(m); }, get H() { return HA; } }); if (window.__oyun) window.__M = R;
   const ekle = q => { L.push(q); return q; }; R.ek = (x, z, y, yazi, f, d = {}) => ekle({ x, z, y, yazi, f, ...d }); R.cikar = q => { const i = L.indexOf(q); if (i >= 0) L.splice(i, 1); };
   R.T = () => { const T1 = []; for (const q of L) { if (q.kapali || q.gor && !q.gor()) continue; const yz = typeof q.yazi === 'function' ? q.yazi() : q.yazi; if (!yz) continue; T1.push({ id: q.id ||= 'w' + L.indexOf(q) + Math.random().toString(36).slice(2, 6), x: X(q.x), z: Z(q.z), y: y0 + (q.y || 0), ara: 1, yap: 1, ik: q.ik, yazi: yz, f: () => q.f(q) }); } return T1; };
   // elde taşınan eşya
