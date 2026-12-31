@@ -22,6 +22,7 @@
 - 18. bölüm: Ters Dünya. Yukarı düşüş, sessiz sokak, dönen oda, tavandaki yüzler, hava küreleri, ağırlıksız bavul, sessiz film, zıtların ipi ve iki dünyanın ağacı. Yeni güç: yerçekimini çevirip göğün zemininde yürüme.
 - 19. bölüm: Anılar. Karanlık oda, okul fotoğrafı, resimden yol, silinen yüz, pencerelerdeki hayat ve fenerdeki mektuplar. Yeni güç: anı makinesi, resmi dünyaya yerleştirme.
 - 20. bölüm: Gece Hastanesi. Karanlıkta röntgen, koridordaki gölge, gece eczanesi, gölge oyunu, taş kalp ve sabahtan önce. Yeni güç: nabız, duvarların arkasındaki kalpleri duyma.
+- 21. bölüm: Bulut Akademisi, gökyüzünde uçan bir okul. Baktığın yere ışınlanan sihirli asa, dönen merdivenler, hasta gök hayvanları, onarılan dev kitap ve düşen okul
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
