@@ -18,7 +18,7 @@ export default {
   ik: { ses34: '<path d="M4 9v6h4l6 5V4L8 9zM17 8c2 2 2 6 0 8M20 5c4 4 4 10 0 14"/>', zipla34: '<path d="M12 13V3M8 7l4-4 4 4M5 17c4-2 10-2 14 0M7 21c3-1.2 7-1.2 10 0"/>', radyo34: '<path d="M3 9h18v11H3zM7 9l9-6"/><circle cx="8" cy="14.5" r="2.5"/><path d="M14 13h4M14 16h4"/>', kus34: '<path d="M3 15c5 0 6-7 11-7 3 0 4 2 4 4l3 1-3 1c0 4-4 6-8 6-3 0-5-1-7-5zM15 11h.1"/>' },
   sarki: [['sessizlik', 'Büyük Sessizlik', 'Yavaşça uyanan, umutlu bir ezgi']], sarkiYer: { sessiz34g: 'sessizlik' },
   sand: [[1186, 19216], [1216, 19186]],
-  rozet: [['kule34', 'B1 tamam!', '34. bölümü tamamla, A1\'den B1\'e geldin', K => K.gorev.kule34], ['kus34', 'Kuşların sesi', 'Sesinle 12 suskun kuşu uyandır', K => Object.keys(K.kus34 || {}).length >= 12]],
+  rozet: [['kule34', 'Sesler geri geldi', '34. bölümü tamamla, Sessiz Ülke yeniden konuşsun', K => K.gorev.kule34], ['kus34', 'Kuşların sesi', 'Sesinle 12 suskun kuşu uyandır', K => Object.keys(K.kus34 || {}).length >= 12]],
   toyun: [['frekans34', 'radyo34', 'Radyo avı', 'Frekansı çevir, doğru resmin yayınını bul', 'radyo34'], ['yanki34', 'kus34', 'Kuş korosu', 'Doğru resmi taşıyan kuşa sesini ulaştır', 'sokak34']],
   yeni3: { frekans34: ['bkap34', 'vivi'], yanki34: ['sokak34y', 'penn'] },
   kisi: [
@@ -37,7 +37,7 @@ export default {
     radyoev34: b => { b.box(0, 0, 0, 1.3, .8, .5, '#c8303a', 0, 0).box(0, .8, 0, 1.36, .06, .56, '#ffcf5a', 0, 0).add(G.cyl(24, 1), -.34, .42, .25, .24, .04, .24, '#22242c', 0, PI / 2).box(.3, .54, .26, .5, .2, .03, '#fff4d8', 0, 0).box(.36, .54, .28, .02, .2, .02, '#e2352c', 0, 0); for (const s of [-1, 1]) b.add(G.cyl(14, 1), .3 + s * .14, .26, .28, .07, .06, .07, '#ffcf5a', 0, PI / 2); b.cyl(.5, .86, -.1, .015, .7, '#d8dce4', 6).sph(.5, 1.58, -.1, .04, .04, .04, '#d8dce4', 7, 5); },
     kupa34: b => { b.cyl(0, 0, 0, .5, .9, '#3a3a5a', 24).cyl(0, .9, 0, .54, .08, '#ffcf5a', 24).cyl(0, .98, 0, .22, .12, '#ffcf5a', 18).cyl(0, 1.1, 0, .06, .24, '#ffcf5a', 10).cyl(0, 1.34, 0, .2, .5, '#ffd94a', 24, 1.6); for (const s of [-1, 1]) b.add(G.tor(.16), s * .38, 1.62, 0, .16, .18, .2, '#ffcf5a'); b.sph(0, 2, 0, .16, .16, .16, '#ffffff', 12, 9).box(0, .36, .5, .5, .3, .03, '#ffffff', 0, 0).box(-.08, .4, .52, .05, .22, .02, '#e2352c', 0, 0).box(.1, .4, .52, .05, .22, .02, '#e2352c', 0, 0); },
   },
-  esya: [['radyoev34', '*radyoev34', 'old radio', 'eski radyo', 380, 3.4, 12.5, PI, 1, 0, .6, .3], ['kupa34', '*kupa34', 'B1 trophy', 'B1 kupası', 100, 6.6, 6.6, 0, 1, 0, .5, .5]],
+  esya: [['radyoev34', '*radyoev34', 'old radio', 'eski radyo', 380, 3.4, 12.5, PI, 1, 0, .6, .3], ['kupa34', '*kupa34', 'golden trophy', 'altın kupa', 100, 6.6, 6.6, 0, 1, 0, .5, .5]],
   kadro: {
     vivi: { m: 'woman-b', s: 1, skin: '#f0c39d', hair: '#ff6aa8', brow: '#a83a6a', c: { White: '#e2352c', Grey: '#3a3a5a', Hair_Blond: '#ff6aa8', Hair_Brown: '#e84a90', Orange: '#ffffff' }, w: ['kulaklik34'], ad: 'Vivi' },
     penn: { m: 'business-man', s: 1.04, skin: '#d99a6c', hair: '#4a3a2a', brow: '#3a2a1c', c: { Suit: '#2a7a5a', Black: '#1e5a42', Tie: '#ffcf5a', White: '#ffffff' }, w: ['gozluk'], ad: 'Mr Penn' },

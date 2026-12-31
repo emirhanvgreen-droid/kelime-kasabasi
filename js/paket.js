@@ -102,6 +102,16 @@ export class Topla {
   }
 }
 // Hareketli nesne: kendi grubu olur, tekerlek gibi parçaları ayrı kalır
+// hayvanlar kendiliğinden canlanır: yer değiştirdikçe bacaklar yürür, dururken nefes alır ve kuyruk sallar
+const _w = new T.Vector3();
+function canli(g) {
+  const P = g.parts, m = g.children.find(q => q.isMesh && !Object.values(P).includes(q)); if (!m) return; let x0 = null, y0 = 0, z0 = 0, t0 = 0, f = Math.random() * 6, v = 0; const zi = g; g.vurKanat = 0;
+  m.onBeforeRender = () => { const t = performance.now() / 1000, dt = Math.min(.1, Math.max(.001, t - t0)); t0 = t; const e = m.matrixWorld.elements, s = Math.hypot(e[0], e[1], e[2]) || 1; _w.setFromMatrixPosition(m.matrixWorld); if (x0 === null) { x0 = _w.x; y0 = _w.y; z0 = _w.z; } const d = Math.hypot(_w.x - x0, _w.z - z0), h = d > 3 ? 0 : d / dt / s, hv = Math.abs(_w.y - y0) / dt / s; x0 = _w.x; y0 = _w.y; z0 = _w.z; v += (Math.min(h, 9) - v) * Math.min(1, dt * 8); f += dt * (2 + Math.min(v, 7) * 1.9); const a = Math.min(.75, v * .16), c = Math.sin(f);
+    if (P['leg-fl']) { P['leg-fl'].rotation.x = c * a; P['leg-br'] && (P['leg-br'].rotation.x = c * a); P['leg-fr'].rotation.x = -c * a; P['leg-bl'] && (P['leg-bl'].rotation.x = -c * a); } else if (P['leg-bl']) { P['leg-bl'].rotation.x = c * a; P['leg-br'].rotation.x = -c * a; }
+    if (P.tail) { P.tail.rotation.y = Math.sin(t * (name0(g) ? 9 : 2.1) + f * .2) * .22; }
+    if (P['wing-l']) { const k = hv > 1.2 || zi.vurKanat > 0 ? Math.abs(Math.sin(t * 16)) * 1.25 : v > .4 ? Math.abs(c) * .22 : .02 + Math.sin(t * 1.7) * .02; P['wing-l'].rotation.z = k; P['wing-r'].rotation.z = -k; } };
+}
+const name0 = g => g.balik;
 export function model(name, o = {}) {
   const g = new T.Group(); g.parts = {}; const by = {}; for (const d of DATA[name]) (by[d.k || '_'] ||= []).push(d);
   const src = open(name);
@@ -109,6 +119,7 @@ export function model(name, o = {}) {
     const t = new Topla(1e6), one = [d], save = cache.get(name), v = d.v; cache.set(name, one); const keep = d.v; d.v = null; t.add(name, 0, 0, 0, o); d.v = keep; cache.set(name, save);
     const ms = t.finish(g); for (const m of ms) { m.matrixAutoUpdate = true; if (v) m.position.set(...v); if (d.k) g.parts[d.k] = m; }
   }
+  if (name.startsWith('animal-')) { g.balik = name === 'animal-fish'; canli(g); }
   return g;
 }
 export function release() { cache.clear(); }
