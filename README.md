@@ -43,6 +43,7 @@
 - 39. bölüm: Başka Hayatlar Apartmanı, her şeyi açan anahtar, yedi ayrı hayat
 - 40. bölüm: Kahramanlar Şehri, ateşi geri yollayan ve üstünde kayılan kalkan, Baron Dull
 - 41. bölüm: Dilek Kuyusu, cinin dev eli, B1 sonu
+- 42. bölüm: Duygular Konağı, duygu şişeleri (zıplatan, hızlandıran, sakinleştiren, çağıran lekeler)
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
