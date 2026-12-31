@@ -24,6 +24,7 @@
 - 20. bölüm: Gece Hastanesi. Karanlıkta röntgen, koridordaki gölge, gece eczanesi, gölge oyunu, taş kalp ve sabahtan önce. Yeni güç: nabız, duvarların arkasındaki kalpleri duyma.
 - 21. bölüm: Bulut Akademisi, gökyüzünde uçan bir okul. Baktığın yere ışınlanan sihirli asa, dönen merdivenler, hasta gök hayvanları, onarılan dev kitap ve düşen okul
 - 22. bölüm: Altın Gökdelen. Hırsız kedi Mittens ile soygun planı, para makinesi, ofiste ilk gün, altın atölyesi, kasa ve batan kule. Yeni güç: altın dokunuş, dokunduğunu altına çevirme ve heykel olma
+- 23. bölüm: Dünya Turu. Altın eldiveni çalan bin yüzlü casusun peşinde istasyon, garaj, gümrük, liman ve son uçuş. Yeni güç: iki kapı, birinden gir öbüründen çık
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
