@@ -27,6 +27,7 @@
 - 23. bölüm: Dünya Turu. Altın eldiveni çalan bin yüzlü casusun peşinde istasyon, garaj, gümrük, liman ve son uçuş. Yeni güç: iki kapı, birinden gir öbüründen çık
 - 24. bölüm: Hasta Gezegen. Dünyanın altındaki gezegenin kalbi zayıflamış. Yeni güç: tohum (yere tohum ek, dev sarmaşıkla yukarı çık, uçuruma yapraktan köprü kur). Denizaltı, köpekbalığı, deprem, sel, kuraklık, yanardağ ve bütün arkadaşların katıldığı büyük final.
 - 25. bölüm: Çalınan Taç. Saatleri durmuş bir krallıkta taç çalınmış, suçlanan kedi Mittens. Yeni güç: kum saati (zamanı altı saniye durdur). Canlı yayın, garip seçim, zindandan kaçış, büyük mahkeme ve saat kulesi.
+- 26. bölüm: Uyanan Makine. Yerin altındaki gizli laboratuvarda düşünen bir makine kapıları kilitlemiş. Yeni güç: Beep (küçük dron; uçar, düğmelere basar, eşya taşır). Yeşil duman deneyi, hurdalık uçuşu, makinenin içi ve Dokuz.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 

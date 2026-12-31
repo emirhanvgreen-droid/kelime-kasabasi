@@ -20,9 +20,9 @@ export default {
   sand: [[1168, 13816], [1232, 13792]],
   rozet: [['krallik25', 'Kralın dostu', '25. bölümü tamamla', K => K.gorev.baris25], ['kacak25', 'Zaman avcısı', 'Kasabadaki 12 kaçak saati yakala', K => Object.keys(K.kacak25 || {}).length >= 12]],
   toyun: [['oy25', 'oy25', 'Oy sandığı', 'Oyu doğru resimli sandığa at', 'secim25'], ['canli25', 'canli25', 'Canlı yayın', 'Kamerayı doğru resme çevir', 'haber25']],
-  yeni3: { oy25: ['saray25', 'velvet'], canli25: ['mahkeme25k', 'ruby'] },
+  yeni3: { oy25: ['saray25', 'kont25'], canli25: ['mahkeme25k', 'ruby'] },
   kisi: [
-    ['velvet', 'saray25', 'oy25', 'I only count votes now. It is my punishment.', 'Artık yalnızca oy sayıyorum. Cezam bu.', 'Put each vote in the box which has the right picture!', 'Her oyu doğru resimli sandığa at!', 'Correct. I hate honest people. Well done.', 'Doğru. Dürüst insanlardan nefret ederim. Aferin.'],
+    ['kont25', 'saray25', 'oy25', 'I only count votes now. It is my punishment.', 'Artık yalnızca oy sayıyorum. Cezam bu.', 'Put each vote in the box which has the right picture!', 'Her oyu doğru resimli sandığa at!', 'Correct. I hate honest people. Well done.', 'Doğru. Dürüst insanlardan nefret ederim. Aferin.'],
     ['ruby', 'mahkeme25k', 'canli25', 'We are live in ten seconds, and I need pictures!', 'On saniye sonra canlı yayındayız ve bana görüntü lazım!', 'Turn the camera to the thing that I say!', 'Kamerayı söylediğim şeye çevir!', 'And... cut! That was perfect.', 'Ve... kestik! Mükemmeldi.'],
     ['pearl', 'kiyi24', 'balik24', 'The sea is clean now, but some old words are still down there.', 'Deniz artık temiz ama bazı eski kelimeler hâlâ aşağıda.', 'Shine the light on the right fish, please!', 'Işığı doğru balığa tut lütfen!', 'Not bad for a person who can\'t breathe under water.', 'Su altında nefes alamayan biri için hiç fena değil.'],
     ['terra', 'bahce24', 'bahce24o', 'I have nine leaves now! Look!', 'Artık dokuz yaprağım var! Bak!', 'Help me with the pots. The words are thirsty.', 'Saksılarda bana yardım et. Kelimeler susamış.', 'They asked me who watered them. I told them it was you.', 'Onları kimin suladığını sordular. Sen olduğunu söyledim.'],
@@ -41,7 +41,7 @@ export default {
   esya: [['dedesaat25', '*dedesaat25', 'grandfather clock', 'dolaplı saat', 340, 5.6, 9.7, PI, 1, 0, .4, .3], ['taht25', '*taht25', 'little throne', 'küçük taht', 420, -6.4, 9.4, PI, 1, 0, .5, .5]],
   kadro: {
     ruby: { m: 'suit-woman', s: 1, skin: '#c98f62', hair: '#c83a2a', brow: '#8a2418', c: { Black: '#e2574a', White: '#ffe9d0', Hair_Blond: '#c83a2a', Hair_Brown: '#a82e20', 'Feet/Black': '#3a2430' }, w: ['bere'], ad: 'Ruby' },
-    velvet: { m: 'business-man', s: 1.08, skin: '#e8c8b0', hair: '#1a1420', brow: '#1a1420', c: { Suit: '#5a2a7a', Black: '#2a1038', Tie: '#ffcf2e', White: '#e8d8ff' }, w: ['karasilindir', 'biyik'], ad: 'Count Velvet' },
+    kont25: { m: 'business-man', s: 1.08, skin: '#e8c8b0', hair: '#1a1420', brow: '#1a1420', c: { Suit: '#5a2a7a', Black: '#2a1038', Tie: '#ffcf2e', White: '#e8d8ff' }, w: ['karasilindir', 'biyik'], ad: 'Count Plum' },
     tock: { m: 'suit-woman', s: 1.02, skin: '#e9b78f', hair: '#f4f0e6', brow: '#c8c0b0', c: { Black: '#22222e', White: '#ffffff', Hair_Blond: '#f4f0e6', Hair_Brown: '#e4dccc', 'Feet/Black': '#14141c' }, w: ['peruk25', 'gozluk'], ad: 'Judge Tock' },
     muhafiz25: { m: 'business-man', s: 1.04, skin: '#d8a47c', hair: '#3a2416', c: { Suit: '#c8404a', Black: '#22242c', Tie: '#ffcf2e', White: '#ffcf2e' }, w: ['kask25'], ad: 'Guard' },
     koylu25: { m: 'casual-man', s: 1, skin: '#c68e63', hair: '#2a1a10', c: { Red_Dark: '#7a9a4a', LightBlue: '#6a4a34', LightBrown: '#8a6a4a' }, ad: 'Man' },

@@ -28,7 +28,7 @@ export default {
   yeni3: { ay8: ['aybaz', 'olly'], kova8: ['gemi8', 'basil'] },
   kisi: [
     ['basil', 'gemi8', 'kova8', 'Old words are hiding in my boxes.', 'Eski kelimeler sandıklarımda saklanıyor.', 'Turn on your lantern and open the right one!', 'Fenerini yak ve doğru olanı aç!', 'You have the nose of a cook!', 'Sende aşçı burnu var!'],
-    ['rose', 'burun8', 'telsiz', 'Good day, sailor! The radio is talking again.', 'İyi günler denizci! Telsiz yine konuşuyor.', 'Listen to the old words and find the right pictures.', 'Eski kelimeleri dinle, doğru resimleri bul.', 'Well done, sailor!', 'Aferin denizci!'],
+    ['rose8', 'burun8', 'telsiz', 'Good day, sailor! The radio is talking again.', 'İyi günler denizci! Telsiz yine konuşuyor.', 'Listen to the old words and find the right pictures.', 'Eski kelimeleri dinle, doğru resimleri bul.', 'Well done, sailor!', 'Aferin denizci!'],
     ['olly', 'aybaz', 'ay8', 'I am going to make a new ice cream with old words!', 'Eski kelimelerle yeni bir dondurma yapacağım!', 'Drop the right one on the cone.', 'Doğru olanı külaha düşür.', 'That is my new favourite!', 'Bu benim yeni favorim!'],
     ['basil', 'tencere8', 'hafiza', 'I put some old words in my soup.', 'Çorbama birkaç eski kelime koydum.', 'Will you help me find the pairs?', 'Çiftleri bulmama yardım eder misin?', 'Delicious!', 'Çok lezzetli!'],
   ],
@@ -46,13 +46,13 @@ export default {
   esya: [['dumen8', '*dumen8', 'ship\'s wheel', 'gemi dümeni', 220, -6.42, 7.4, PI / 2, 1, 1.5], ['akvaryum8', '*akvaryum8', 'fish tank', 'akvaryum', 380, -3.4, 5.4, 0, 1, 0, 1.3, .6], ['capa8', '*capa8', 'old anchor', 'eski çapa', 190, 5.9, -3.2, 0, 1, 0, .8, .8]],
   kadro: {
     basil: { m: 'casual-man', s: 1.05, skin: '#e2a982', hair: '#7a3a1c', c: { Red_Dark: '#ffffff', LightBlue: '#4a5a78', LightBrown: '#e2574a' }, w: ['asci8', 'biyik'], ad: 'Basil' },
-    rose: { m: 'suit-woman', s: 1.02, skin: '#c98f62', hair: '#b5432a', c: { Black: '#1d2b55', White: '#ffffff', Hair_Blond: '#b5432a', Hair_Brown: '#8a2f1c' }, w: ['kaptan8'], ad: 'Captain Rose' },
+    rose8: { m: 'suit-woman', s: 1.02, skin: '#c98f62', hair: '#b5432a', c: { Black: '#1d2b55', White: '#ffffff', Hair_Blond: '#b5432a', Hair_Brown: '#8a2f1c' }, w: ['kaptan8'], ad: 'Captain Rose' },
     olly: { m: 'hoodie-man', s: .78, head: 1.15, skin: '#8a5a3a', hair: '#1c120c', c: { Purple: '#2f8fc6', LightBlue: '#ffffff', 'Feet/Purple': '#e2574a', White: '#ffffff' }, ad: 'Olly' },
     ikiz1: { m: 'woman-a', s: .96, skin: '#f0c39d', hair: '#e8bd4e', c: { LimeGreen: '#ff9a4a', Gold: '#ffffff', 'Feet/Red': '#3a4a78' }, ad: 'Pip and Pop' },
     gemi: { gemiyuz: 1, ad: 'Bertha', w: [] },
   },
   ani: [{ id: 'bos8', x: 1194.4, z: 3580, gizle: g => g.t === 'bos8', kur: b => { b.cyl(1194.4, -400, 3580, .5, .5, '#8a5a34', 14).cyl(1194.4, -399.5, 3580, .46, .06, '#ffcf2e', 14).sph(1194.4, -399.3, 3580, .2, .16, .2, '#e2574a', 10, 8); } }],
   // görevlerden sonra gezerken nerede dururlar
-  sahne(y, K8) { if (K8.yutan8) y('basil', K8.uyan8 ? 'gemi8' : 'tencere8', -3, 3); if (K8.dag8) y('rose', K8.uyan8 ? 'burun8' : 'gemi8', -5, -2); if (K8.oda8) y('ikiz1', 'masa8', 3, 6); if (K8.ay8) y('olly', 'aybaz', -3, 2); },
+  sahne(y, K8) { if (K8.yutan8) y('basil', K8.uyan8 ? 'gemi8' : 'tencere8', -3, 3); if (K8.dag8) y('rose8', K8.uyan8 ? 'burun8' : 'gemi8', -5, -2); if (K8.oda8) y('ikiz1', 'masa8', 3, 6); if (K8.ay8) y('olly', 'aybaz', -3, 2); },
 };
 
