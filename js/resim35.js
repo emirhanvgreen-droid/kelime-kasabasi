@@ -1,0 +1,51 @@
+// 35. bölümün kelime resimleri: dil, zaman, ölçü ve uzay
+import { resimEkle } from './resim.js';
+import { p, e, yaz, blk, ok, cizgi, elp, cember, yol, K1, KR, YS, SR, MV, GR, AH, sat, srl, tik, kir, balon, yuzl } from './rkit.js';
+
+const cet = (x, y, w, h = 26) => g => { blk(x, y, w, h, SR, 3)(g); for (let i = 0; i <= w / 12; i++) blk(x + 2 + i * 12, y, 2.4, i % 5 ? h * .34 : h * .6, K1, 0)(g); };
+const yildiz = (n, c = '#ffffff') => g => { g.fillStyle = c; for (let i = 0; i < n; i++) { g.beginPath(); g.arc(30 + (i * 67) % 200, 44 + (i * 41) % 180, 1.4 + (i % 3), 0, 7); g.fill(); } };
+const gece = blk(22, 40, 216, 192, '#12183c', 10);
+resimEkle({
+  apology: p(1, e('🙇', 88, 150, 104), e('💐', 176, 164, 66), balon(164, 76, 'I\'m sorry', 24)),
+  excuse: p(4, e('🐕', 74, 170, 76), sat(118, 130, 66, 78), srl(128, 144, 46, 3), kir(150, 170, 22), e('🧒', 208, 172, 66), balon(140, 74, 'My dog ate it!', 22)),
+  rumour: p(2, e('👩', 52, 170, 62), e('👨', 130, 170, 62), e('👵', 208, 170, 62), balon(52, 104, 'psst', 18), balon(126, 86, 'PSST', 26), balon(200, 62, 'PSST!', 32, SR)),
+  gossip: p(3, e('👩‍🦰', 76, 164, 88), e('👱‍♀️', 184, 164, 88), e('🤫', 130, 84, 62), balon(190, 80, 'No way!', 19)),
+  joke: p(5, e('🤡', 74, 158, 92), e('😂', 188, 158, 86), balon(130, 72, 'HA HA HA', 26, SR)),
+  accent: p(1, e('🗺️', 130, 176, 92), balon(74, 78, 'water', 24), balon(186, 78, 'wo\'er', 24, '#ffe08a'), ok(108, 118, 84, 98, KR, 5), ok(152, 118, 176, 98, MV, 5)),
+  pronunciation: p(4, e('👄', 78, 150, 96), ok(128, 146, 154, 146, GR, 7), yaz('/ wɜːd /', 192, 146, 26, K1), yaz('word', 130, 76, 38, MV)),
+  grammar: p(2, ...[['I', KR], ['am', MV], ['happy', YS]].map(([t, c], i) => blk(30 + i * 68, 120, 64, 46, c, 7)), ...['I', 'am', 'happy'].map((t, i) => yaz(t, 62 + i * 68, 144, 22, '#ffffff')), yaz('1 + 2 + 3', 130, 84, 26, GR), e('📘', 130, 200, 46)),
+  vocabulary: p(3, ...['cat', 'sun', 'run', 'big', 'sea', 'egg', 'map', 'red', 'key'].map((t, i) => g => { sat(34 + (i % 3) * 68, 52 + Math.floor(i / 3) * 60, 60, 44)(g); yaz(t, 64 + (i % 3) * 68, 75 + Math.floor(i / 3) * 60, 22, K1)(g); })),
+  phrase: p(5, sat(30, 84, 200, 82), yaz('once upon', 130, 110, 30, MV), yaz('a time', 130, 144, 30, MV), cember(130, 125, 0, KR), blk(36, 172, 188, 6, KR, 3), yaz('4 words together', 130, 200, 20, GR)),
+  expression: p(1, e('😀', 70, 96, 62), e('😢', 186, 96, 62), e('😮', 70, 178, 62), e('😡', 186, 178, 62)),
+  translation: p(4, blk(28, 62, 84, 60, MV, 8), yaz('book', 70, 93, 28, '#ffffff'), blk(148, 150, 84, 60, KR, 8), yaz('kitap', 190, 181, 28, '#ffffff'), ok(118, 92, 184, 142, GR, 8), ok(142, 182, 78, 130, GR, 8)),
+  native: p(2, e('👶', 74, 112, 72), e('🏡', 184, 118, 84), yaz('0 years', 74, 172, 22, K1), balon(130, 206, 'my first language', 19)),
+  fluent: p(3, e('🙋', 72, 158, 92), balon(160, 70, 'blah blah', 24), balon(174, 114, 'blah blah blah', 22), balon(166, 160, 'blah blah', 24), e('🌊', 180, 204, 46)),
+  decade: p(5, sat(48, 58, 116, 128), blk(48, 58, 116, 30, KR, 0), yaz('10', 106, 128, 58, K1), yaz('YEARS', 106, 170, 22, GR), e('👦', 196, 92, 48), ok(196, 122, 196, 146, GR, 6), e('🧔', 196, 178, 54)),
+  fortnight: p(1, ...Array.from({ length: 14 }, (_, i) => g => { sat(32 + (i % 7) * 29, 86 + Math.floor(i / 7) * 50, 25, 42)(g); yaz(String(i + 1), 44 + (i % 7) * 29, 108 + Math.floor(i / 7) * 50, 15, K1)(g); }), yaz('14 days', 130, 62, 28, KR)),
+  era: p(4, e('🦕', 60, 110, 72), e('🏛️', 138, 110, 62), e('🚀', 206, 110, 60), ok(32, 168, 228, 168, GR, 8), ...[60, 138, 206].map(x => elp(x, 168, 8, 8, KR))),
+  phase: p(2, gece, ...['🌑', '🌒', '🌓', '🌔', '🌕'].map((q, i) => e(q, 50 + i * 41, 138 - Math.sin(i / 4 * Math.PI) * 44, 38)), ok(50, 196, 210, 196, SR, 6)),
+  length: p(3, e('🐍', 130, 104, 76), ok(130, 158, 38, 158, KR, 7), ok(130, 158, 222, 158, KR, 7), cet(34, 176, 192)),
+  width: p(5, blk(58, 92, 144, 116, AH, 5), blk(66, 100, 128, 100, '#a8d4f0', 3), cizgi(130, 100, 130, 200, AH, 6), ok(130, 70, 58, 70, KR, 7), ok(130, 70, 202, 70, KR, 7)),
+  depth: p(1, blk(22, 86, 216, 146, '#5ab4e8', 6), blk(22, 146, 216, 86, '#2a78b8', 6), blk(22, 200, 216, 32, '#164a80', 6), ok(66, 88, 66, 222, KR, 9), e('🤿', 164, 150, 62), e('🐟', 206, 206, 34)),
+  volume: p(4, e('🔊', 82, 128, 96), ...[0, 1, 2, 3, 4].map(i => blk(142 + i * 18, 168 - i * 20, 13, 20 + i * 20, i < 3 ? YS : i < 4 ? SR : KR, 3)), blk(40, 206, 180, 7, GR, 3), elp(168, 209, 11, 11, MV)),
+  scale: p(2, e('⚖️', 82, 136, 104), sat(144, 78, 88, 76), e('🗺️', 188, 116, 56), cet(144, 168, 88, 20), yaz('1 : 100', 188, 206, 22, K1)),
+  unit: p(3, blk(40, 82, 54, 54, SR, 5), yaz('1', 67, 110, 34, K1), ...[0, 1, 2].map(i => blk(110 + i * 38, 90, 34, 40, i % 2 ? '#ffe9a0' : SR, 4)), yaz('cm', 60, 188, 34, MV), yaz('kg', 130, 188, 34, KR), yaz('L', 196, 188, 34, YS)),
+  percent: p(5, yaz('%', 88, 128, 120, KR), cember(188, 124, 38, GR, 6), g => { g.fillStyle = YS; g.beginPath(); g.moveTo(188, 124); g.arc(188, 124, 35, -1.57, 3.14); g.fill(); }, yaz('75%', 188, 188, 28, K1)),
+  total: p(1, sat(62, 44, 136, 178), yaz('12', 162, 76, 28, K1), yaz('+ 30', 150, 112, 28, K1), blk(78, 134, 104, 5, K1, 0), yaz('42', 158, 170, 46, KR), cember(158, 170, 34, KR, 6)),
+  maximum: p(4, blk(108, 56, 44, 160, '#e8ecf4', 20), blk(114, 62, 32, 148, KR, 14), ok(60, 150, 60, 64, KR, 11), yaz('MAX', 196, 78, 34, KR), e('🔝', 196, 160, 52)),
+  minimum: p(2, blk(108, 56, 44, 160, '#e8ecf4', 20), blk(114, 188, 32, 22, MV, 10), ok(60, 100, 60, 196, MV, 11), yaz('MIN', 196, 190, 34, MV), e('🔽', 196, 100, 52)),
+  dozen: p(3, blk(30, 82, 200, 124, '#c8b088', 10), ...Array.from({ length: 12 }, (_, i) => e('🥚', 56 + (i % 6) * 30, 116 + Math.floor(i / 6) * 54, 32)), yaz('12', 130, 62, 32, KR)),
+  quarter: p(5, elp(92, 134, 62, 62, '#ffffff'), cember(92, 134, 62, K1, 6), g => { g.fillStyle = '#ffb83a'; g.beginPath(); g.moveTo(92, 134); g.arc(92, 134, 56, -1.57, 0); g.fill(); }, cizgi(92, 134, 92, 88, K1, 6), cizgi(92, 134, 140, 134, K1, 6), yaz('1/4', 198, 116, 40, KR), e('🍕', 198, 176, 54)),
+  atmosphere: p(1, blk(22, 40, 216, 192, '#0c1230', 10), yildiz(18), elp(130, 148, 88, 78, 'rgba(120,200,255,.3)'), elp(130, 148, 74, 66, 'rgba(120,200,255,.4)'), e('🌍', 130, 152, 100), ok(218, 74, 188, 100, SR, 6)),
+  oxygen: p(4, elp(94, 116, 38, 38, KR), elp(150, 116, 38, 38, KR), yaz('O', 94, 118, 40, '#ffffff'), yaz('O', 150, 118, 40, '#ffffff'), e('🌳', 66, 190, 62), ok(100, 188, 152, 188, MV, 7), e('🫁', 188, 190, 58)),
+  'carbon dioxide': p(2, elp(74, 116, 32, 32, KR), elp(186, 116, 32, 32, KR), elp(130, 116, 38, 38, K1), yaz('O', 74, 118, 34, '#ffffff'), yaz('C', 130, 118, 38, '#ffffff'), yaz('O', 186, 118, 34, '#ffffff'), e('🚗', 70, 192, 54), e('🏭', 188, 188, 60), ok(104, 190, 144, 168, GR, 7)),
+  chemical: p(3, e('🧪', 74, 140, 92), e('⚗️', 176, 128, 80), blk(146, 178, 78, 36, SR, 5), yaz('DANGER', 185, 197, 17, KR)),
+  solar: p(5, e('☀️', 186, 84, 74), ...[0, 1, 2, 3, 4, 5].map(i => blk(40 + (i % 3) * 42, 134 + Math.floor(i / 3) * 40, 38, 36, '#2a4a9a', 2)), ok(156, 108, 124, 134, SR, 7), e('🔋', 202, 182, 48)),
+  nuclear: p(1, elp(130, 134, 78, 78, SR), g => { g.fillStyle = K1; for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(130, 134); g.arc(130, 134, 64, -2.09 + i * 2.094, -1.05 + i * 2.094); g.fill(); } }, elp(130, 134, 20, 20, SR), elp(130, 134, 13, 13, K1)),
+  universe: p(4, blk(22, 40, 216, 192, '#0a0c28', 10), yildiz(34), e('🌌', 130, 136, 96), e('🪐', 62, 88, 40), e('🌍', 200, 186, 34), e('☄️', 198, 84, 36)),
+  galaxy: p(2, gece, yildiz(20), g => { for (let i = 0; i < 150; i++) { const a = i * .13, r = 4 + i * .5, k = i % 2 * Math.PI; g.fillStyle = ['#ffffff', '#b8a0ff', '#ffd0f0', '#8ad0ff'][i % 4]; g.beginPath(); g.arc(130 + Math.cos(a + k) * r * 1.1, 136 + Math.sin(a + k) * r * .72, 3.4 - i * .012, 0, 7); g.fill(); } }, elp(130, 136, 15, 11, '#fff4c8')),
+  telescope: p(3, gece, yildiz(16), e('🔭', 106, 162, 116), e('🪐', 196, 82, 54)),
+  microscope: p(5, e('🔬', 88, 138, 124), cember(188, 128, 42, K1, 6), elp(188, 128, 38, 38, '#dff4c8'), e('🦠', 188, 128, 44)),
+  magnet: p(1, e('🧲', 82, 124, 100), e('🔑', 186, 96, 40), e('🔩', 198, 146, 38), e('📎', 172, 188, 38), ok(162, 96, 134, 104, KR, 5), ok(172, 146, 138, 140, KR, 5)),
+  region: p(4, sat(30, 54, 200, 160), g => { [['#8fc66a', [[34, 58], [120, 58], [104, 128], [34, 140]]], ['#f0d08a', [[120, 58], [226, 58], [226, 120], [104, 128]]], ['#a8c8f0', [[34, 140], [104, 128], [130, 210], [34, 210]]]].forEach(([c, L]) => { g.fillStyle = c; g.beginPath(); L.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.fill(); }); g.fillStyle = KR; g.beginPath(); g.moveTo(104, 128); g.lineTo(226, 120); g.lineTo(226, 210); g.lineTo(130, 210); g.fill(); }, e('📍', 178, 158, 52)),
+}); void yuzl; void yol; void tik;

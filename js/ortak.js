@@ -46,3 +46,10 @@ export const bekle = (O, sn) => sure(O, sn, bos);
 export const soyle = (O, en, tr) => { A.ucan(en, '', tr); say(en); };
 // bölge zemini: net görünsün diye tek resim olarak çizilir. f(g, s): g merkezde, s bir metrenin piksel karşılığı
 export const zeminCiz = (g, R, f, o = {}) => { const n = o.n || 1024, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), s = n / (R * 2); x.translate(n / 2, n / 2); f(x, s); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; const m = new T.Mesh(new T.CircleGeometry(R, 64), new T.MeshLambertMaterial({ map: t, transparent: !!o.saydam })); m.rotation.x = -Math.PI / 2; m.position.y = o.y || .02; m.receiveShadow = true; g.add(m); return m; };
+
+// önü açık yön: kameradan bakılan noktalara giden yolda bir ağaç ya da bina varsa başka yöne döner
+// kur(a) -> [kamera, [nokta, nokta, ...]]
+export const acikYon = (O, a, kur, n = 12) => {
+  const R = new T.Raycaster(), M = [], c = new T.Vector3(), v = new T.Vector3(); O.sc.updateMatrixWorld(); O.sc.traverseVisible(m => { if (m.isMesh && m.geometry?.attributes.position && !m.isSkinnedMesh && m.material?.depthWrite !== false) M.push(m); });
+  let iy = a, en = 1e9; for (let i = 0; i < n; i++) { const b = a + Math.ceil(i / 2) * (i % 2 ? 1 : -1) * TAU / n, [k, P] = kur(b); let e = 0; c.set(...k); for (const q of P) { v.set(...q).sub(c); R.far = v.length() - .2; R.near = 0; R.set(c, v.normalize()); if (R.intersectObjects(M, false).length) e++; } if (e < en) { en = e; iy = b; } if (!e) break; } return iy;
+};

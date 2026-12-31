@@ -36,6 +36,7 @@
 - 32. bölüm: Küskün Ev. Yüzü olan ev, sök, topla, kur ve blok koy, kasabada 12 kırık şey, yürüyen ev.
 - 33. bölüm: İpek ve Baharat. İpek Çarşısı, sihirli iplikle çatılara çekilme, kasabada 12 atkı, moda gösterisi.
 - 34. bölüm: Büyük Sessizlik. Sesleri çalınmış Sessiz Ülke; fısıltı, konuşma ve bağırma dalgası, sesle yükseğe zıplama, B1 finali.
+- 35. bölüm: Ölçüler Adası, esnetme cetveli, kendi gözünden oynanan görevler, evin üst katları, gerçekçi hayvanlar ve arabalar
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
