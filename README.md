@@ -40,6 +40,7 @@
 - 36. bölüm: Şarkı Söyleyen Ada, sihirli flüt, peşine takılan hayvanlar, uyuyan dev kaplumbağa
 - 37. bölüm: Bumerang Turnuvası, baktığın yere uçan bumerang, taklitçi robot Dokuz Numara
 - 38. bölüm: Karalama Defteri, kağıt topa dönüşme, çizilmiş dünya, Silgi
+- 39. bölüm: Başka Hayatlar Apartmanı, her şeyi açan anahtar, yedi ayrı hayat
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
