@@ -32,6 +32,8 @@
 - 28. bölüm: Rüya Denizi. Havaya gökkuşağı yol çizme, yatak gemisi, penceresiz ev, 12 uyuyan baykuş.
 - 29. bölüm: Buz ve Ateş. Dondur ve yak eldivenleri, beyaz orman, yavru mamut, deniz üstünde yürüme, 12 donmuş hayvan.
 - 30. bölüm: Kumun Altındaki Şehir. Zaman merceğiyle geçmiş ve bugün arasında geçiş, tapınak, deve kovalamacası, 12 kayıp hazine.
+- 31. bölüm: Gök Korsanları. Bulut Limanı, kendini topla fırlatma, uçan gemiler, denizde 12 sandık.
+- 32. bölüm: Küskün Ev. Yüzü olan ev, sök, topla, kur ve blok koy, kasabada 12 kırık şey, yürüyen ev.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
