@@ -45,6 +45,7 @@
 - 41. bölüm: Dilek Kuyusu, cinin dev eli, B1 sonu
 - 42. bölüm: Duygular Konağı, duygu şişeleri (zıplatan, hızlandıran, sakinleştiren, çağıran lekeler)
 - 43. bölüm: Max'in İçindeki Şehir, akyuvar ekibi (gönder, taşıt, kurdur), 6 görev, 2 tekrar oyunu, sağlık ve duygu kelimeleri
+- 44. bölüm: Sonsuz Kütüphane, mürekkepte yüzme (at, dal, duvara tırman), 6 görev, 2 tekrar oyunu, okul ve araştırma kelimeleri
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
