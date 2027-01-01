@@ -50,8 +50,9 @@ import b55 from './b55v.js';
 import b56 from './b56v.js';
 import b57 from './b57v.js';
 import b58 from './b58v.js';
+import b59 from './b59v.js';
 
-export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b40, b41, b42, b43, b44, b45, b46, b47, b48, b49, b50, b51, b52, b53, b54, b55, b56, b57, b58];
+export const YL = [b8, b9, b10, b11, b12, b13, b14, b15, b16, b17, b18, b19, b20, b21, b22, b23, b24, b25, b26, b27, b28, b29, b30, b31, b32, b33, b34, b35, b36, b37, b38, b39, b40, b41, b42, b43, b44, b45, b46, b47, b48, b49, b50, b51, b52, b53, b54, b55, b56, b57, b58, b59];
 export const topla = k => YL.flatMap(b => b[k] || []);
 export const birles = k => Object.assign({}, ...YL.map(b => b[k] || {}));
 export const BOLGE = birles('bolge'), BSIRA = Object.keys(BOLGE);

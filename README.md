@@ -60,6 +60,7 @@
 - 56. bölüm: gece yarısı uyanan müze heykelleri, yaylı bot (basılı tut, bırak, çok yükseğe zıpla), yürüyen kaide aracı, dev heykelin içi ve taş klinik
 - 57. bölüm: neredeyse her şeyin öğretildiği okul, iki renkli gözlük (kırmızı ve mavi zeminler, havada renk değiştir), kitap arabası, kayıp son sayfa
 - 58. bölüm: ışıkları hiç sönmeyen gökdelen ofis, uçan kaykay (hızlı, kayan, suyun üstünde giden), turbo ofis koltuğu, kasabada acil paket yetiştirme
+- 59. bölüm: eski hangar, kayıp parçalar deposu, gülen bilgisayar, motor atölyesi ve kontrol kulesi, ağırlık kemeri (tüy gibi hafif ya da kaya gibi ağır), eski küçük uçak, kasabada rüzgâr kuleleri
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
