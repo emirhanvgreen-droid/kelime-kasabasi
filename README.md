@@ -68,6 +68,7 @@
 - 64. bölüm: Kayıp Şeyler Ülkesi. Rüzgar şemsiyesi, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
 - 65. bölüm: Masa Oyunu Krallığı. Sihirli tebeşir, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
 - 66. bölüm: Kopya Gezegen. Görünmezlik pelerini, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
+- 67. bölüm: Son Kelime. Kağıt kanatlar, B2 listesinin son 34 kelimesi, bütün dostlarla büyük final, 6 görev, 2 tekrar oyunu.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
