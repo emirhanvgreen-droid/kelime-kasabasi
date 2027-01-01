@@ -52,6 +52,7 @@
 - 48. bölüm: yanardağ ile buzul arasındaki vadi, yeri kaldırıp indiren eldiven, mamut arabası
 - 49. bölüm: hep yağmur yağan gizemli şehir, doğruluk ışığı (yalanları eritir, aynadan seker), dedektif arabası
 - 50. bölüm: evleri ağır ağır dönen şehir, odaları çeviren kol (duvar yer olur, her şey düşer), içinde yuvarlandığın küp
+- 51. bölüm: perdeler ve iplerle dolu kukla ülkesi, ödünç şapka (fırlat, değdiğin hayvan ya da eşya ol), tahta at arabası
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
