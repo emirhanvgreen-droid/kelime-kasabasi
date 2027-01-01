@@ -61,6 +61,7 @@
 - 57. bölüm: neredeyse her şeyin öğretildiği okul, iki renkli gözlük (kırmızı ve mavi zeminler, havada renk değiştir), kitap arabası, kayıp son sayfa
 - 58. bölüm: ışıkları hiç sönmeyen gökdelen ofis, uçan kaykay (hızlı, kayan, suyun üstünde giden), turbo ofis koltuğu, kasabada acil paket yetiştirme
 - 59. bölüm: eski hangar, kayıp parçalar deposu, gülen bilgisayar, motor atölyesi ve kontrol kulesi, ağırlık kemeri (tüy gibi hafif ya da kaya gibi ağır), eski küçük uçak, kasabada rüzgâr kuleleri
+- 60. bölüm: hayvanların oy verdiği ülke, uzun bulut, eski kralların sarayı ve elçilikler sokağı, güneş aynası (ışık tutan ve aynalardan seken), kaplumbağa arabası, kasabada uyuyan ayçiçekleri
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
