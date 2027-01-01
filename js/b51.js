@@ -57,7 +57,7 @@ const _v = new T.Vector3(), _a = new T.Vector3();
 class Sapka extends Guc35 {
   constructor(O) { super(O, { id: 'sapka51', ik: 'sp51', en: 'The borrowing hat!', tr: 'Şapkayı fırlat. Bir kuklaya değerse o olursun. Boşa giderse şapkanın kendisi olursun', acan: 'koy51', kay: 'sapka51', YER: YER51, duy: ['A puppet lost its button!', 'Bir kuklanın düğmesi kayıp! Şapkanı ona fırlat, düğmeyi onun gücüyle al'], f: { hiz: 1, zip: 1, cek: 1 } }); this.E = []; this.H = []; this.KR = []; this.TS = []; this.q = null; }
   tuslar() { const q = this.q; return this.tusYok ? [] : [{ id: 'sp51', ik: 'sp51', cls: 'el29 k35', bas: x => { if (x) this.at(); } }, ...(q && (q.t.oz || q.oz) ? [{ id: 'oz51', ik: 'oz51', cls: 'el29 k35', bas: x => { this.ozt = x ? 1 : 0; if (x) this.oz(); } }] : []), ...(q && !this.geriYok ? [{ id: 'ge51', ik: 'ge51', cls: 'el29 k35', bas: x => { if (x) this.birak(); } }] : [])]; }
-  kapandi() { this.birak(1); if (this.sp) { this.O.sc.remove(this.sp.g); this.sp = null; } }
+  kapandi() { if (this.M) this.bd = null; this.birak(1); if (this.sp) { this.O.sc.remove(this.sp.g); this.sp = null; } }
   // kukla ekle. x, y, z dünya yeri
   bin(tip, x, y, z, o = {}) { const t = typeof tip === 'string' ? TIP[tip] : tip, g = new T.Group(), m = o.m || t.yap?.() || mod(t.m, t.s); g.add(m); if (!o.ipsiz && !t.ipsiz) g.add(BL(b => ipler(b, 0, t.s ? t.s * .5 : 1, 0, o.ip || 9, .34))); g.position.set(x, y, z); g.rotation.y = o.a || 0; this.O.sc.add(g); const q = { tip: typeof tip === 'string' ? tip : t.ad, t, g, m, x, y, z, x0: x, y0: y, z0: z, a: o.a || 0, r: 1.25, boy: (t.s || 1) * .55, ...o, x, y, z }; q.don = () => { if (this.q === q) this.birak(1); Object.assign(q, { x: q.x0, y: q.y0, z: q.z0, a: o.a || 0 }); }; this.E.push(q); return q; }
   cikar(q) { if (this.q === q) this.birak(1); this.O.sc.remove(q.g); this.E = this.E.filter(e => e !== q); }
@@ -82,7 +82,7 @@ class Sapka extends Guc35 {
 GUC.push(Sapka);
 // görevlerde şapka: yerler göreve göre
 export const sapkaAl = (O, M) => {
-  const Z1 = O.guc.gorev('sapka51', 1), { X, Z, y0 } = M, tem = () => { Z1.birak(1); Z1.E.forEach(q => O.sc.remove(q.g)); Z1.TS.forEach(t => O.sc.remove(t.m)); Object.assign(Z1, { E: [], H: [], KR: [], TS: [], tusYok: 0, geriYok: 0, sus: 0, tasi: null, di: -1, N: null }); if (Z1.sp) { O.sc.remove(Z1.sp.g); Z1.sp = null; } }; tem(); Z1.M = M; O.at(() => { tem(); Z1.M = null; });
+  const Z1 = O.guc.gorev('sapka51', 1), { X, Z, y0 } = M, tem = () => { Z1.birak(1); Z1.E.forEach(q => O.sc.remove(q.g)); Z1.TS.forEach(t => O.sc.remove(t.m)); Object.assign(Z1, { E: [], H: [], KR: [], TS: [], tusYok: 0, geriYok: 0, sus: 0, tasi: null, di: -1, N: null }); if (Z1.sp) { O.sc.remove(Z1.sp.g); Z1.sp = null; } }; tem(); Z1.M = M; O.at(() => { Z1.bd = null; tem(); Z1.M = null; });
   const R = { G: Z1, kim: () => Z1.kim(), ol: q => Z1.ol(q, 1), birak: () => Z1.birak(1), cikar: q => Z1.cikar(q) };
   R.bin = (tip, x, z, o = {}) => Z1.bin(tip, X(x), y0 + (o.y || 0), Z(z), o);
   R.he = (d, r, f, o = {}) => { const k = typeof d === 'function' ? d : () => d; return Z1.he({ r, f, p: () => { const a = k(); return [X(a[0]), y0 + a[1], Z(a[2])]; }, ...o }); };

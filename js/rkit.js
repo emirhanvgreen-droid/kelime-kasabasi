@@ -7,7 +7,7 @@ export const K1 = '#16233d', KR = '#e8362b', YS = '#2faa55', SR = '#ffcf2e', MV 
 // beyaz kağıt
 export const sat = (x, y, w, h, c = '#ffffff') => g => { g.fillStyle = 'rgba(20,30,60,.16)'; g.fillRect(x + 5, y + 6, w, h); g.fillStyle = c; g.fillRect(x, y, w, h); g.strokeStyle = '#8a94a8'; g.lineWidth = 3; g.strokeRect(x, y, w, h); };
 // yazı satırları
-export const srl = (x, y, w, n, a = 16, c = AC, kl = 7) => g => { g.fillStyle = c; for (let i = 0; i < n; i++) g.fillRect(x, y + i * a, i === n - 1 && n > 1 ? w * .6 : w, kl); };
+export const srl = (x, y, w, n, a = 16, c = AC, kl = 7) => g => { if (typeof a === 'string') { g.fillStyle = a; return g.fillRect(x, y, w, n); } g.fillStyle = c; for (let i = 0; i < n; i++) g.fillRect(x, y + i * a, i === n - 1 && n > 1 ? w * .6 : w, kl); };
 export const yasak = (x, y, r = 24, k = 8) => g => { g.strokeStyle = KR; g.lineWidth = k; g.beginPath(); g.arc(x, y, r, 0, 7); g.moveTo(x - r * .7, y - r * .7); g.lineTo(x + r * .7, y + r * .7); g.stroke(); };
 export const kir = (x, y, r = 20, k = 9, c = KR) => g => { g.strokeStyle = c; g.lineWidth = k; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke(); };
 export const tik = (x, y, r = 14, c = YS) => g => { g.strokeStyle = c; g.lineWidth = r * .55; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x - r * .3, y + r * .7); g.lineTo(x + r, y - r * .8); g.stroke(); };
