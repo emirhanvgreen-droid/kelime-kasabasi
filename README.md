@@ -47,6 +47,7 @@
 - 43. bölüm: Max'in İçindeki Şehir, akyuvar ekibi (gönder, taşıt, kurdur), 6 görev, 2 tekrar oyunu, sağlık ve duygu kelimeleri
 - 44. bölüm: Sonsuz Kütüphane, mürekkepte yüzme (at, dal, duvara tırman), 6 görev, 2 tekrar oyunu, okul ve araştırma kelimeleri
 - 45. bölüm: Karınca İmparatorluğu, tünel kazma (küp küp toprak, köstebek yolu), 6 görev, 2 tekrar oyunu, iş dünyası kelimeleri; uzaktaki kişiler çizilmez, telefon yükü çok azaldı
+- 46. bölüm: Şeker Fabrikası, sakız sapanı (gerilip uçma, duvara yapışma, sakız atma), 6 görev, 2 tekrar oyunu, şirket ve teknoloji kelimeleri
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
