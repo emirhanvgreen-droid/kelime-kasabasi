@@ -63,6 +63,7 @@
 - 59. bölüm: eski hangar, kayıp parçalar deposu, gülen bilgisayar, motor atölyesi ve kontrol kulesi, ağırlık kemeri (tüy gibi hafif ya da kaya gibi ağır), eski küçük uçak, kasabada rüzgâr kuleleri
 - 60. bölüm: hayvanların oy verdiği ülke, uzun bulut, eski kralların sarayı ve elçilikler sokağı, güneş aynası (ışık tutan ve aynalardan seken), kaplumbağa arabası, kasabada uyuyan ayçiçekleri
 - 61. bölüm: otuz yıldır çekilen film, siyah beyaz şehir, mahkeme, kovboy kasabası ve gala gecesi, kement (yük çeken, kaçanı yakalayan), yürüyen kamera, kasabada kaçak kaktüsler
+- 62. bölüm: tavanda merdiveni, yedi kapısı ve mavi ağaçları olan ev, bakış eldiveni (uzağa bırakınca büyüten, yakına bırakınca küçülten), yürüyen küçük ev, kasabada dev olmak isteyen oyuncaklar
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
