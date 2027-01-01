@@ -1,0 +1,47 @@
+// 63. bölümün kelime resimleri: resmi ve akademik fiiller
+import { resimEkle } from './resim.js';
+import { p, e, yaz, blk, ok, cember, K1, KR, YS, MV, GR, sat, tik, kir, yol } from './rkit.js';
+
+const N = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+resimEkle({
+  conduct: p(1, e('🔋', 52, 124, 46), yol('#c8783a', 9, [[76, 124], [184, 124]]), ...N(3, i => e('⚡', 98 + i * 32, 100, 24)), e('💡', 208, 112, 56), yaz('electricity goes through', 130, 184, 19, K1), yaz('also: do (a survey)', 130, 214, 18, MV)),
+  confine: p(2, e('🐕', 130, 140, 56), ...N(8, i => blk(52 + i * 21, 92, 7, 90, '#a87850', 2)), blk(46, 112, 168, 8, '#a87850', 2), yaz('can\'t leave this place', 130, 216, 21, KR)),
+  consult: p(3, e('🤔', 62, 134, 58), e('👩‍⚕️', 190, 128, 72), yaz('"What should I do?"', 104, 76, 16, MV), ok(94, 124, 144, 124, KR, 7), yaz('ask somebody who knows', 130, 214, 19, K1)),
+  contemplate: p(4, blk(36, 60, 188, 128, '#1e2a5a', 8), ...N(9, i => e('⭐', 56 + (i * 47) % 150, 78 + (i * 31) % 60, 14)), e('🧘', 130, 152, 56), yaz('think long and deeply', 130, 216, 21, MV)),
+  convey: p(5, e('🧑', 54, 130, 54), e('💌', 130, 118, 44), ok(86, 122, 106, 122, KR, 6), ok(154, 122, 176, 122, KR, 6), e('👵', 208, 130, 54), yaz('"He says thank you."', 176, 78, 14, MV), yaz('bring the message', 130, 212, 24, K1)),
+  coordinate: p(1, e('🧑‍✈️', 130, 92, 52), ...['🚁', '🚒', '🚑'].map((q, i) => e(q, 58 + i * 72, 162, 42)), ...N(3, i => ok(130, 118, 64 + i * 66, 138, [KR, YS, MV][i], 5)), yaz('make them work together', 130, 216, 18, K1)),
+  cultivate: p(2, blk(36, 154, 188, 32, '#8a5a34', 4), ...N(4, i => e(['🌱', '🌿', '🌷', '🌹'][i], 62 + i * 46, 138, 30 + i * 6)), e('👩‍🌾', 206, 92, 46), yaz('grow with care', 130, 216, 25, YS)),
+  deduce: p(3, e('👣', 52, 122, 40), yaz('+', 84, 132, 28, K1), e('🧀', 118, 122, 38), yaz('=', 150, 132, 30, KR), e('🐭', 198, 120, 62), e('🔎', 130, 70, 34), yaz('find it from the clues', 130, 206, 21, MV)),
+  defy: p(4, sat(146, 74, 76, 50), yaz('NO', 184, 96, 17, KR), yaz('JUMPING', 184, 114, 14, KR), e('🤸', 84, 126, 74), yaz('"I don\'t care!"', 84, 78, 16, MV), yaz('not obey', 130, 212, 28, KR)),
+  delegate: p(5, e('👩‍💼', 60, 128, 62), ...['📦', '🧹', '📞'].map((q, i) => e(q, 146, 90 + i * 38, 28)), ...['👨', '👩', '🧑'].map((q, i) => e(q, 204, 90 + i * 38, 32)), ...N(3, i => ok(162, 90 + i * 38, 182, 90 + i * 38, KR, 4)), yaz('give your work to others', 130, 216, 18, MV)),
+  depict: p(1, e('🌊', 62, 126, 58), ok(96, 126, 122, 126, KR, 7), blk(136, 76, 88, 92, '#a87850', 4), blk(144, 84, 72, 76, '#fffaf0', 2), e('🌊', 180, 122, 52), yaz('show it in a picture', 130, 212, 21, MV)),
+  deter: p(2, e('🏠', 74, 134, 66), e('🚨', 74, 84, 30), e('🐕', 124, 158, 34), e('🥷', 206, 132, 48), ok(180, 128, 156, 128, KR, 6), yaz('"Not this house..."', 192, 86, 13, KR), yaz('make them not want to', 130, 214, 20, K1)),
+  disclose: p(3, e('🤫', 62, 122, 54), e('🔒', 110, 122, 30), ok(132, 122, 154, 122, KR, 7), e('📢', 196, 116, 56), yaz('"It was me!"', 192, 166, 17, KR), yaz('tell the secret', 130, 212, 26, MV)),
+  discourage: p(4, e('😊', 58, 122, 46), ok(88, 122, 108, 122, GR, 5), yaz('"You can\'t', 146, 88, 16, KR), yaz('do it."', 146, 106, 16, KR), ok(160, 124, 178, 124, GR, 5), e('😞', 206, 122, 50), yaz('take away the courage', 130, 206, 20, K1)),
+  dispute: p(5, e('🧔', 54, 128, 54), e('👨‍🦰', 206, 128, 54), e('🐑', 130, 138, 46), yaz('"Mine!"', 72, 80, 20, KR), yaz('"No, mine!"', 186, 80, 20, MV), yaz('not agree about it', 130, 212, 23, K1)),
+  disrupt: p(1, e('🎻', 54, 126, 44), e('🎺', 104, 126, 44), e('🎵', 78, 82, 28), e('📱', 188, 124, 56), yaz('RING!', 196, 82, 22, KR), kir(78, 126, 24, 7), yaz('stop it from going on', 130, 212, 20, KR)),
+  distort: p(2, e('🧍', 62, 128, 70), blk(128, 68, 92, 120, '#c8902a', 6), blk(136, 76, 76, 104, '#d8ecff', 3), g => { g.save(); g.translate(174, 128); g.scale(1.7, .7); g.font = '66px "Noto Color Emoji"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🧍', 0, 0); g.restore(); }, yaz('change the true shape', 130, 216, 21, KR)),
+  drain: p(3, e('🛁', 104, 124, 96), ok(150, 150, 196, 176, MV, 9), ...N(3, i => e('💧', 196 + i * 12, 150 + i * 14, 20)), yaz('let the water out', 130, 216, 24, MV)),
+  embrace: p(4, e('🫂', 130, 124, 104), e('❤️', 196, 80, 32), yaz('hold in your arms', 130, 210, 24, KR)),
+  endure: p(5, e('🌨️', 130, 74, 56), e('🧍', 130, 140, 64), ...N(6, i => e('❄️', 58 + i * 30, 104 + (i % 2) * 20, 16)), yaz('"I won\'t give up."', 130, 190, 18, MV), yaz('live through a hard time', 130, 218, 19, K1)),
+  enrol: p(1, sat(52, 70, 106, 112), yaz('ENGLISH', 105, 94, 17, K1), yaz('COURSE', 105, 112, 17, K1), yol(MV, 4, [[66, 146], [80, 136], [94, 150], [112, 138], [140, 146]]), e('✍️', 186, 136, 54), yaz('put your name on the list', 130, 214, 18, MV)),
+  evolve: p(2, ...['🦠', '🐟', '🦎', '🐒', '🧍'].map((q, i) => e(q, 48 + i * 41, 128 - i * 4, 28 + i * 5)), ...N(4, i => ok(62 + i * 41, 92, 78 + i * 41, 92, YS, 4)), yaz('change slowly over time', 130, 206, 20, MV)),
+  exaggerate: p(3, e('🎣', 48, 134, 38), e('🧔', 90, 132, 50), e('🐟', 200, 148, 26), ok(128, 110, 226, 110, KR, 5), ok(226, 110, 128, 110, KR, 5), yaz('"THIS big!"', 176, 88, 21, KR), yaz('say more than is true', 130, 212, 21, K1)),
+  execute: p(4, sat(46, 72, 92, 98), ...N(3, i => blk(72, 88 + i * 24, 54, 8, '#a8b0bc', 2)), ...N(3, i => tik(60, 92 + i * 24, 7)), ok(144, 120, 166, 120, KR, 7), e('🤖', 200, 122, 58), yaz('do it, step by step', 130, 210, 23, MV)),
+  foster: p(5, e('👩', 70, 118, 58), e('🐣', 128, 142, 40), e('🍼', 104, 138, 26), ok(154, 132, 176, 122, YS, 7), e('🐓', 206, 112, 54), yaz('help it to grow', 130, 206, 26, YS)),
+  grasp: p(1, e('✊', 70, 128, 66), yaz('take it tightly', 70, 186, 13, K1), e('💡', 188, 122, 62), yaz('"Oh! I see!"', 188, 78, 17, KR), yaz('understand', 188, 186, 16, K1), yaz('hold it, in hand or head', 130, 218, 18, MV)),
+  hinder: p(2, e('🚶', 54, 132, 56), e('🪨', 128, 144, 62), ok(78, 122, 96, 122, GR, 6), kir(128, 104, 17, 7), e('🏁', 208, 116, 46), yaz('make it slow and hard', 130, 214, 20, KR)),
+  induce: p(3, e('🎶', 62, 104, 46), e('🛌', 190, 132, 78), ok(94, 118, 138, 124, KR, 8), e('💤', 206, 82, 34), yaz('make it happen', 130, 212, 27, MV)),
+  inhibit: p(4, e('🌱', 60, 146, 34), e('❄️', 60, 98, 42), yaz('small', 60, 184, 16, KR), e('🌳', 196, 120, 84), e('☀️', 224, 70, 30), yaz('hold back the growth', 130, 216, 22, KR)),
+  initiate: p(5, e('🔘', 76, 124, 68), e('👆', 96, 154, 42), ok(122, 122, 150, 122, KR, 8), e('🚀', 196, 116, 74), yaz('make it begin', 130, 210, 27, MV)),
+  integrate: p(1, e('🧩', 54, 92, 34), e('🧩', 54, 146, 34), ok(78, 96, 108, 114, KR, 5), ok(78, 142, 108, 126, KR, 5), blk(124, 78, 96, 88, '#8ab8f0', 8), e('🧩', 172, 122, 54), yaz('make it part of the whole', 130, 206, 18, K1)),
+  merge: p(2, yol('#5a6480', 24, [[52, 184], [112, 122], [130, 78]]), yol('#5a6480', 24, [[208, 184], [148, 122], [130, 78]]), e('🚗', 74, 158, 32), e('🚙', 186, 158, 32), ok(130, 92, 130, 62, '#ffcf2e', 6), yaz('two become one', 130, 218, 25, MV)),
+  minimise: p(3, ...N(4, i => blk(50 + i * 44, 86 + i * 22, 30, 92 - i * 22, [KR, '#ff9a5a', '#ffcf2e', YS][i], 3)), ok(62, 70, 206, 138, KR, 7), yaz('as small as possible', 130, 212, 22, K1)),
+  maximise: p(4, ...N(4, i => blk(50 + i * 44, 152 - i * 22, 30, 26 + i * 22, [KR, '#ff9a5a', '#ffcf2e', YS][i], 3)), ok(56, 134, 200, 66, YS, 7), yaz('as big as possible', 130, 212, 24, K1)),
+  mislead: p(5, sat(84, 70, 92, 38), yaz('BEACH →', 130, 96, 17, MV), blk(126, 108, 8, 76, '#8a5a34', 2), e('🏖️', 52, 134, 46), e('🗑️', 208, 136, 44), e('🧳', 156, 158, 30), yaz('send the wrong way', 130, 216, 23, KR)),
+  monitor: p(1, blk(44, 72, 126, 84, '#22284a', 6), yol('#6ad05a', 5, [[54, 118], [84, 118], [94, 92], [106, 140], [116, 118], [160, 118]]), blk(98, 156, 18, 16, GR, 2), e('👩‍⚕️', 206, 130, 62), yaz('watch it all the time', 130, 214, 22, MV)),
+  motivate: p(2, e('📣', 58, 112, 46), yaz('"You can do it!"', 110, 76, 17, KR), e('🏃', 150, 134, 60), e('🏆', 212, 110, 42), yaz('make somebody want to', 130, 212, 20, MV)),
+  oppose: p(3, sat(48, 72, 72, 46), yaz('NEW', 84, 92, 15, MV), yaz('ROAD', 84, 110, 15, MV), ...N(3, i => e(['🙅', '🙅‍♀️', '🙅‍♂️'][i], 144 + i * 36, 132, 42)), yaz('NO!', 180, 88, 26, KR), yaz('be against it', 130, 212, 27, KR)),
+  outweigh: p(4, e('⚖️', 130, 108, 76), yaz('good', 62, 166, 24, YS), yaz('bad', 200, 128, 17, KR), ok(62, 110, 62, 142, YS, 8), yaz('be more important than', 130, 214, 20, K1)),
+});
+void cember;
