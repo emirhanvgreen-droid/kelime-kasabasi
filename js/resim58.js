@@ -1,0 +1,47 @@
+// 58. bölümün kelime resimleri: akademik fiiller ve iş dünyası
+import { resimEkle } from './resim.js';
+import { p, e, yaz, blk, ok, cember, K1, KR, YS, MV, GR, sat, srl, tik, kir, yol, balon } from './rkit.js';
+
+const N = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+resimEkle({
+  correspond: p(1, ...['🔴', '🔵', '🟢'].map((q, i) => e(q, 66, 96 + i * 40, 30)), ...['RED', 'BLUE', 'GREEN'].map((q, i) => yaz(q, 186, 104 + i * 40, 22, [KR, MV, YS][i])), ...N(3, i => ok(88, 96 + i * 40, 140, 96 + i * 40, GR, 5)), yaz('this one = that one', 130, 226, 20, K1)),
+  differentiate: p(2, e('🐝', 74, 124, 60), e('🪰', 186, 124, 60), yaz('bee', 74, 176, 22, YS), yaz('fly', 186, 176, 22, KR), yaz('see the difference', 130, 216, 22, K1)),
+  elaborate: p(3, balon(76, 88, 'I have a cat.', 17), ok(130, 108, 130, 128, YS, 7), sat(58, 134, 146, 66), yaz('black, fat, lazy,', 131, 158, 17, K1), yaz('with one ear...', 131, 182, 17, K1), yaz('say more', 130, 226, 22, YS)),
+  formulate: p(4, e('🧠', 66, 124, 58), ok(98, 124, 122, 124, MV, 7), sat(128, 84, 96, 84), yaz('Plan', 176, 110, 24, KR), yaz('1. 2. 3.', 176, 142, 22, K1), yaz('make it carefully', 130, 214, 22, MV)),
+  highlight: p(5, sat(50, 78, 160, 108), blk(64, 112, 96, 24, '#ffe84a', 2), srl(66, 92, 126, 1, 10), yaz('very important', 114, 131, 15, K1), srl(66, 150, 126, 2, 16), e('🖍️', 190, 168, 46), yaz('make it stand out', 130, 222, 21, KR)),
+  incorporate: p(1, e('🍓', 54, 104, 40), e('🥛', 54, 160, 40), ok(84, 130, 128, 130, KR, 9), e('🥤', 184, 130, 82), yaz('put it inside', 130, 218, 25, KR)),
+  infer: p(2, e('☂️', 62, 120, 54), yaz('wet!', 62, 176, 21, MV), ok(100, 128, 136, 128, YS, 8), e('🤔', 184, 142, 58), yaz('so it rained...', 168, 88, 21, K1), yaz('think from signs', 130, 220, 22, YS)),
+  outline: p(3, g => { g.strokeStyle = K1; g.lineWidth = 6; g.setLineDash([12, 8]); g.beginPath(); g.moveTo(74, 176); g.lineTo(74, 120); g.lineTo(130, 78); g.lineTo(186, 120); g.lineTo(186, 176); g.closePath(); g.stroke(); g.setLineDash([]); }, e('✏️', 206, 92, 40), yaz('only the main lines', 130, 216, 21, K1)),
+  quote: p(4, yaz('"', 62, 130, 84, KR), sat(84, 88, 98, 74), yaz('I am the', 133, 116, 20, K1), yaz('greatest!', 133, 142, 20, K1), yaz('"', 204, 130, 84, KR), yaz('his exact words', 130, 210, 24, KR)),
+  specify: p(5, e('👕', 72, 130, 72), yaz('size: M', 176, 100, 22, K1), yaz('blue', 176, 130, 22, MV), yaz('cotton', 176, 160, 22, K1), yaz('say exactly which', 130, 220, 22, MV)),
+  state: p(1, e('🧍', 62, 142, 66), balon(166, 104, 'My name is Ali.', 19), yaz('say it clearly', 130, 216, 24, MV)),
+  verify: p(2, e('🪪', 74, 126, 66), e('🔎', 120, 142, 50), tik(190, 128, 30), yaz('check: is it true?', 130, 214, 23, YS)),
+  asset: p(3, e('🏠', 62, 116, 48), e('🚗', 130, 116, 48), e('💎', 198, 116, 48), yaz('+', 130, 176, 46, YS), yaz('good things you own', 130, 220, 20, YS)),
+  liability: p(4, e('🧾', 72, 118, 50), e('🏦', 138, 118, 50), e('😰', 204, 118, 50), yaz('-', 130, 178, 50, KR), yaz('what you must pay', 130, 220, 21, KR)),
+  shareholder: p(5, cember(92, 134, 42, '#e8c890', 42), g => { g.fillStyle = KR; g.beginPath(); g.moveTo(92, 134); g.arc(92, 134, 62, -1.57, -.3); g.fill(); }, e('🧑‍💼', 200, 138, 62), ok(168, 118, 142, 112, KR, 6), yaz('owns a part', 130, 222, 24, KR)),
+  stakeholder: p(1, e('🏭', 130, 128, 54), ...['👷', '👵', '🧒', '🐟'].map((q, i) => e(q, [56, 204, 56, 204][i], [94, 94, 166, 166][i], 42)), yaz('it touches their life', 130, 220, 21, MV)),
+  subsidiary: p(2, e('🏢', 130, 98, 60), yol(GR, 5, [[130, 126], [130, 142], [66, 142], [66, 156]]), yol(GR, 5, [[130, 142], [194, 142], [194, 156]]), e('🏬', 66, 176, 38), e('🏬', 194, 176, 38), yaz('belongs to the big one', 130, 226, 19, K1)),
+  franchise: p(3, ...N(3, i => e('🏪', 58 + i * 72, 130, 56)), ...N(3, i => yaz('CHIK', 58 + i * 72, 92, 16, KR)), yaz('same shop, new owner', 130, 208, 20, KR)),
+  monopoly: p(4, e('🤵', 130, 112, 62), ...N(5, i => e('🏪', 48 + i * 41, 176, 32)), yaz('all of them are mine!', 130, 222, 20, KR)),
+  bid: p(5, e('🖼️', 72, 116, 58), balon(172, 84, '100!', 24), balon(192, 130, '150!', 26), balon(166, 176, '200!', 28), yaz('I offer more', 100, 224, 23, YS)),
+  invoice: p(1, sat(76, 64, 108, 132), yaz('INVOICE', 130, 90, 21, KR), srl(90, 104, 80, 3, 16), yaz('140 €', 130, 176, 26, K1), yaz('please pay this', 130, 224, 22, KR)),
+  turnover: p(2, e('🏪', 66, 140, 56), ...N(4, i => e('🪙', 122 + i * 28, 150 - i * 18, 28)), yaz('5,000,000 €', 158, 190, 23, YS), yaz('all the sales in a year', 130, 224, 19, K1)),
+  commission: p(3, e('🚗', 62, 124, 54), yaz('1000 €', 62, 176, 20, K1), ok(100, 130, 138, 130, YS, 8), yaz('10%', 190, 116, 36, YS), yaz('100 €', 190, 158, 30, YS), yaz('for the seller', 130, 216, 23, YS)),
+  dividend: p(4, e('🏢', 130, 92, 48), ...N(4, i => e('🪙', 52 + i * 52, 142, 30)), ...N(4, i => e('🧑', 52 + i * 52, 182, 34)), yaz('profit for the owners', 130, 228, 19, YS)),
+  bankruptcy: p(5, e('🏪', 92, 136, 72), g => { g.save(); g.translate(92, 132); g.rotate(-.2); blk(-44, -13, 88, 26, KR, 3)(g); yaz('CLOSED', 0, 8, 20, '#ffffff')(g); g.restore(); }, e('💸', 194, 116, 54), yaz('no money left', 130, 218, 25, KR)),
+  audit: p(1, sat(48, 82, 88, 104), srl(60, 98, 64, 5, 16), e('🔎', 128, 148, 54), e('🕵️', 200, 136, 62), yaz('checking the books', 130, 220, 21, K1)),
+  forecast: p(2, yaz('today', 62, 92, 20, GR), e('☀️', 62, 130, 46), yaz('tomorrow', 148, 92, 20, KR), e('🌧️', 148, 130, 46), e('📺', 214, 142, 46), yaz('what will happen', 130, 206, 23, MV)),
+  workforce: p(3, ...N(8, i => e(['👷', '👩‍🍳', '👨‍💻', '👩‍🔧'][i % 4], 56 + (i % 4) * 50, 104 + Math.floor(i / 4) * 52, 42)), yaz('all the workers', 130, 216, 24, K1)),
+  trainee: p(4, e('🧑‍🏫', 190, 126, 66), e('🔰', 104, 92, 36), e('🧑', 76, 140, 66), yaz('learning the job', 130, 216, 24, YS)),
+  internship: p(5, e('🎓', 62, 110, 46), e('🧑‍💻', 130, 138, 66), yaz('3 months', 204, 110, 20, MV), yaz('work to learn', 130, 212, 24, MV)),
+  apprentice: p(1, e('👴', 68, 130, 60), e('🔨', 124, 132, 40), e('👦', 182, 142, 54), e('🪑', 220, 168, 36), yaz('learns from a master', 130, 220, 20, K1)),
+  freelancer: p(2, e('🏖️', 92, 130, 84), e('💻', 176, 140, 52), yaz('no boss', 190, 88, 23, YS), yaz('works for himself', 130, 220, 22, YS)),
+  overtime: p(3, e('🧑‍💻', 88, 146, 70), e('🌙', 190, 82, 42), yaz('22:30', 190, 142, 32, KR), yaz('extra hours', 130, 218, 26, KR)),
+  workload: p(4, e('😵', 74, 146, 62), ...N(7, i => blk(140 + (i % 2) * 5, 172 - i * 15, 62, 13, i % 2 ? '#ffffff' : '#dce4f0', 2)), yaz('so much to do', 130, 222, 24, KR)),
+  appraisal: p(5, e('👩‍💼', 62, 138, 62), e('🧑', 196, 138, 62), yaz('⭐⭐⭐', 130, 92, 26, K1), tik(130, 138, 16), yaz('How good is my work?', 130, 218, 20, MV)),
+  leadership: p(1, e('🧑‍✈️', 62, 126, 60), e('🚩', 102, 90, 38), ok(138, 130, 108, 130, YS, 7), e('🚶', 160, 138, 42), e('🚶', 190, 138, 42), e('🚶', 220, 138, 42), yaz('Follow me!', 130, 210, 27, YS)),
+  teamwork: p(2, e('🙌', 130, 122, 84), e('🧩', 56, 150, 42), e('🧩', 204, 150, 42), yaz('together!', 130, 214, 28, YS)),
+  networking: p(3, yol(MV, 5, [[62, 104], [130, 150], [198, 104], [62, 104]]), e('🧑', 62, 100, 42), e('👩', 198, 100, 42), e('🙋', 130, 154, 48), yaz('meeting useful people', 130, 218, 20, MV)),
+  outsourcing: p(4, e('🏢', 60, 126, 56), ok(92, 126, 142, 126, KR, 8), e('📦', 116, 98, 30), e('🏭', 190, 126, 64), yaz('another firm does it', 130, 210, 21, KR)),
+});
+void kir;
