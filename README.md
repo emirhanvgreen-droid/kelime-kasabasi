@@ -55,7 +55,8 @@
 - 51. bölüm: perdeler ve iplerle dolu kukla ülkesi, ödünç şapka (fırlat, değdiğin hayvan ya da eşya ol), tahta at arabası
 - 52. bölüm: çatlayan barajı kurtar. Yeni güç su jeti: püskürt, it, söndür, aşağı püskürtüp yüksel. Altı yeni yer, su kamyonu, iki yeni tekrar oyunu.
 - 53. bölüm: iki yüzü birbirinin ikizi olan Yankı Vadisi, takas zili (nişan aldığın şeyle yer değiştir), yankı arabası
-- 54. bölüm: kasabaya yürüyen dev dağ Yaşlı Yosun, tırmanma eldiveni (duvara tutun, tırman, sıçra), minik dağ arabası; bitince koyda uyuyan yeni ada, B2 sonu
+- 54. bölüm: kasabaya yürüyen dev dağ Yaşlı Yosun, tırmanma eldiveni (duvara tutun, tırman, sıçra), minik dağ arabası; bitince koyda uyuyan yeni ada
+- 55. bölüm: bulut denizinde birbirinden uzaklaşan adalar, ışık köprüsü lambası (baktığın yöne köprü kur), uçan adacık aracı, on bir yıllık çaydanlık kavgası
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
