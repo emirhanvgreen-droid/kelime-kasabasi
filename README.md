@@ -53,7 +53,8 @@
 - 49. bölüm: hep yağmur yağan gizemli şehir, doğruluk ışığı (yalanları eritir, aynadan seker), dedektif arabası
 - 50. bölüm: evleri ağır ağır dönen şehir, odaları çeviren kol (duvar yer olur, her şey düşer), içinde yuvarlandığın küp
 - 51. bölüm: perdeler ve iplerle dolu kukla ülkesi, ödünç şapka (fırlat, değdiğin hayvan ya da eşya ol), tahta at arabası
-- 52. bölüm: 52. bölüm, Son Baraj: çatlayan barajı kurtar. Yeni güç su jeti: püskürt, it, söndür, aşağı püskürtüp yüksel. Altı yeni yer, su kamyonu, iki yeni tekrar oyunu.
+- 52. bölüm: çatlayan barajı kurtar. Yeni güç su jeti: püskürt, it, söndür, aşağı püskürtüp yüksel. Altı yeni yer, su kamyonu, iki yeni tekrar oyunu.
+- 53. bölüm: iki yüzü birbirinin ikizi olan Yankı Vadisi, takas zili (nişan aldığın şeyle yer değiştir), yankı arabası
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
