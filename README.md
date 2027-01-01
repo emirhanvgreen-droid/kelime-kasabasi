@@ -57,6 +57,7 @@
 - 53. bölüm: iki yüzü birbirinin ikizi olan Yankı Vadisi, takas zili (nişan aldığın şeyle yer değiştir), yankı arabası
 - 54. bölüm: kasabaya yürüyen dev dağ Yaşlı Yosun, tırmanma eldiveni (duvara tutun, tırman, sıçra), minik dağ arabası; bitince koyda uyuyan yeni ada
 - 55. bölüm: bulut denizinde birbirinden uzaklaşan adalar, ışık köprüsü lambası (baktığın yöne köprü kur), uçan adacık aracı, on bir yıllık çaydanlık kavgası
+- 56. bölüm: gece yarısı uyanan müze heykelleri, yaylı bot (basılı tut, bırak, çok yükseğe zıpla), yürüyen kaide aracı, dev heykelin içi ve taş klinik
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
