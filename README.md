@@ -51,6 +51,7 @@
 - 47. bölüm: Gök Üssü, kanat elbisesi (süzül, dal, rüzgar sütunuyla yüksel), 6 görev, 2 tekrar oyunu, havacılık ve bilim kelimeleri
 - 48. bölüm: yanardağ ile buzul arasındaki vadi, yeri kaldırıp indiren eldiven, mamut arabası
 - 49. bölüm: hep yağmur yağan gizemli şehir, doğruluk ışığı (yalanları eritir, aynadan seker), dedektif arabası
+- 50. bölüm: evleri ağır ağır dönen şehir, odaları çeviren kol (duvar yer olur, her şey düşer), içinde yuvarlandığın küp
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
