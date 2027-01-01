@@ -1,0 +1,47 @@
+// 61. bölümün kelime resimleri: toplum, mahkeme, suç, gazete ve sinema
+import { resimEkle } from './resim.js';
+import { p, e, yaz, blk, ok, cember, K1, KR, YS, MV, GR, sat, tik, kir, yol } from './rkit.js';
+
+const N = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+resimEkle({
+  propaganda: p(1, e('📢', 66, 126, 66), ...N(3, i => sat(116 + i * 38, 76 + (i % 2) * 8, 34, 44)), ...N(3, i => yaz('BUY!', 133 + i * 38, 104 + (i % 2) * 8, 12, KR)), ...N(3, i => e('🙂', 130 + i * 38, 158, 32)), yaz('the same words everywhere', 130, 218, 17, KR)),
+  'human rights': p(2, ...['🍞', '🏫', '🏥', '🏠', '🗣️'].map((q, i) => e(q, 58 + i * 36, 92, 32)), e('🧑‍🤝‍🧑', 130, 154, 68), yaz('for everybody', 130, 218, 26, MV)),
+  welfare: p(3, e('👵', 82, 116, 60), e('🍲', 160, 110, 48), e('🏥', 208, 110, 40), e('🤲', 130, 166, 46), yaz('people are looked after', 130, 220, 19, YS)),
+  inequality: p(4, ...N(6, i => e('🪙', 76, 168 - i * 16, 30)), e('🪙', 186, 168, 30), e('😀', 76, 60, 32), e('😟', 186, 138, 32), yaz('not the same', 130, 216, 26, KR)),
+  unemployment: p(5, e('🧑‍💼', 74, 134, 72), blk(128, 84, 92, 74, '#ffb0a8', 6), yaz('NO', 174, 114, 26, KR), yaz('JOBS', 174, 142, 26, KR), yaz('people without work', 130, 216, 21, K1)),
+  homelessness: p(1, e('🌧️', 74, 74, 46), e('🧍', 92, 138, 66), e('🎒', 124, 164, 30), e('🏠', 196, 136, 58), kir(196, 136, 26, 8), yaz('no place to live', 130, 218, 25, KR)),
+  urbanisation: p(2, e('🌾', 56, 148, 44), e('🐑', 92, 160, 30), ok(112, 144, 134, 144, KR, 7), e('🏙️', 188, 126, 84), yaz('fields become cities', 130, 216, 21, K1)),
+  globalisation: p(3, e('🌍', 130, 122, 84), ...['👕', '🍕', '📱', '🎬'].map((q, i) => e(q, [54, 206, 54, 206][i], [86, 86, 158, 158][i], 34)), yaz('the same things everywhere', 130, 218, 17, MV)),
+  lawsuit: p(4, e('😠', 58, 122, 50), e('😠', 202, 122, 50), sat(98, 72, 64, 80), yaz('A', 130, 104, 19, K1), yaz('against', 130, 122, 13, KR), yaz('B', 130, 142, 19, K1), e('⚖️', 130, 176, 36), yaz('going to court', 130, 222, 23, KR)),
+  defendant: p(5, blk(66, 138, 128, 50, '#8a5a34', 4), e('🧑', 130, 112, 58), yaz('"It wasn\'t me!"', 130, 72, 20, KR), yaz('must answer in court', 130, 218, 20, K1)),
+  jury: p(1, ...N(12, i => e(['👩', '👨', '👵', '🧔', '👩‍🦱', '👴'][i % 6], 46 + (i % 6) * 34, 102 + Math.floor(i / 6) * 42, 32)), yaz('12 people decide', 130, 212, 25, MV)),
+  prosecutor: p(2, e('🧑‍💼', 74, 132, 74), ok(112, 118, 146, 118, KR, 8), e('🧍', 186, 134, 62), yaz('"He did it!"', 130, 74, 22, KR), yaz('speaks against him', 130, 218, 22, K1)),
+  appeal: p(3, e('⚖️', 72, 156, 42), blk(40, 180, 66, 10, GR, 2), yol(KR, 7, [[104, 150], [136, 150], [136, 108], [158, 108]]), e('⚖️', 194, 100, 62), blk(154, 136, 80, 10, '#f4c02e', 2), yaz('please look again', 130, 218, 23, MV)),
+  penalty: p(4, e('🚗', 82, 142, 64), e('🚫', 82, 88, 36), sat(146, 78, 76, 96), yaz('50 €', 184, 122, 26, KR), yaz('TICKET', 184, 148, 14, K1), yaz('you must pay', 130, 218, 26, KR)),
+  custody: p(5, e('🧔', 130, 126, 66), ...N(7, i => blk(72 + i * 19, 74, 6, 110, GR, 2)), blk(66, 70, 130, 8, GR, 2), e('👮', 220, 150, 42), yaz('kept by the police', 130, 218, 22, K1)),
+  burglary: p(1, e('🏠', 130, 124, 100), e('🥷', 194, 150, 44), e('🌙', 58, 76, 36), ok(182, 138, 156, 134, KR, 6), yaz('stealing from a house', 130, 218, 19, KR)),
+  robbery: p(2, e('🏦', 78, 124, 70), e('🥷', 166, 132, 58), e('💰', 206, 158, 40), yaz('"Give me the money!"', 130, 76, 17, KR), yaz('stealing with force', 130, 218, 21, K1)),
+  murder: p(3, g => { g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.beginPath(); g.arc(70, 128, 15, 0, 7); g.moveTo(85, 130); g.lineTo(146, 138); g.moveTo(104, 132); g.lineTo(112, 104); g.moveTo(106, 134); g.lineTo(98, 162); g.moveTo(146, 138); g.lineTo(178, 124); g.moveTo(146, 138); g.lineTo(176, 156); g.stroke(); }, e('🕵️', 206, 116, 52), yaz('Who killed him?', 130, 212, 25, KR)),
+  kidnap: p(4, e('🚐', 86, 132, 84), e('😱', 92, 118, 28), ok(146, 130, 178, 130, KR, 8), e('👩', 214, 132, 46), yaz('"My child!"', 206, 84, 15, KR), yaz('taking a person away', 130, 218, 20, K1)),
+  smuggle: p(5, e('🛃', 54, 104, 44), e('🧳', 140, 134, 82), e('💎', 140, 142, 30), e('🤫', 210, 106, 42), yaz('secretly over the border', 130, 218, 18, KR)),
+  vandalism: p(1, blk(40, 82, 180, 92, '#c8b8a0', 3), g => { g.strokeStyle = KR; g.lineWidth = 8; g.beginPath(); g.moveTo(60, 150); g.bezierCurveTo(90, 70, 110, 170, 140, 110); g.stroke(); }, e('🔨', 178, 116, 42), e('🪟', 178, 152, 32), kir(178, 152, 14, 5), yaz('breaking things for fun', 130, 212, 19, KR)),
+  tabloid: p(2, sat(62, 60, 136, 132), yaz('SHOCK!!!', 130, 92, 27, KR), e('🐱', 102, 132, 42), e('👽', 158, 132, 42), yaz('CAT LOVES ALIEN', 130, 178, 13, K1), yaz('a gossip newspaper', 130, 222, 20, MV)),
+  editorial: p(3, sat(64, 60, 132, 132), yaz('WE THINK...', 130, 90, 20, MV), ...N(4, i => blk(82, 106 + i * 15, 96, 6, '#a8b0bc', 2)), e('✒️', 192, 168, 42), yaz('the paper\'s opinion', 130, 222, 20, K1)),
+  columnist: p(4, e('🧑‍💻', 74, 132, 72), sat(142, 72, 76, 116), e('👩', 160, 94, 26), ...N(5, i => blk(154, 114 + i * 13, 52, 5, '#a8b0bc', 2)), yaz('writes here every week', 130, 220, 18, MV)),
+  correspondent: p(5, e('🧑‍🎤', 84, 134, 66), e('🎤', 124, 138, 30), e('🌋', 192, 124, 70), yaz('LIVE', 56, 78, 17, KR), yaz('reports from far away', 130, 218, 20, K1)),
+  subtitle: p(1, blk(40, 70, 180, 116, '#22242e', 6), e('👩', 96, 112, 48), e('👨', 166, 112, 48), blk(60, 156, 140, 22, '#000000', 3), yaz('"I miss you."', 130, 173, 17, '#ffe27a'), yaz('words under the film', 130, 218, 21, MV)),
+  sequel: p(2, blk(48, 78, 70, 100, '#e0e4ec', 4), e('🦈', 83, 118, 48), yaz('SHARK', 83, 164, 15, K1), ok(124, 128, 140, 128, KR, 6), blk(146, 78, 70, 100, '#ffd0c8', 4), e('🦈', 181, 118, 48), yaz('SHARK 2', 181, 164, 15, KR), yaz('the next film', 130, 216, 25, K1)),
+  soundtrack: p(3, e('🎬', 72, 124, 60), yaz('+', 118, 134, 32, K1), e('🎻', 160, 122, 54), e('🎵', 208, 92, 36), e('🎶', 210, 148, 36), yaz('the music of a film', 130, 214, 22, MV)),
+  premiere: p(4, blk(96, 110, 68, 84, KR, 2), e('📸', 52, 130, 40), e('📸', 208, 130, 40), e('🤩', 130, 104, 48), e('⭐', 84, 72, 26), e('⭐', 176, 72, 26), yaz('the first night', 130, 222, 25, KR)),
+  genre: p(5, ...[['😂', 'comedy'], ['🤠', 'western'], ['💘', 'romance']].map(([q, t], i) => e(q, 62 + i * 68, 112, 46)), ...['comedy', 'western', 'romance'].map((t, i) => yaz(t, 62 + i * 68, 158, 15, K1)), yaz('What kind of film?', 130, 208, 24, MV)),
+  narrative: p(1, e('📖', 66, 122, 54), ...['🥚', '🐣', '🐔'].map((q, i) => e(q, 124 + i * 44, 122, 34)), ok(140, 122, 150, 122, KR, 4), ok(184, 122, 194, 122, KR, 4), yaz('first, then, in the end', 130, 180, 19, MV), yaz('how a story is told', 130, 214, 20, K1)),
+  metaphor: p(2, e('🧒', 66, 126, 66), yaz('=', 122, 136, 38, KR), e('🦁', 184, 124, 78), yaz('"You are a lion!"', 130, 206, 24, MV), yaz('(brave)', 130, 228, 16, K1)),
+  irony: p(3, e('🚒', 76, 140, 60), e('🏢', 176, 126, 68), e('🔥', 176, 104, 44), yaz('FIRE STATION', 176, 172, 13, KR), yaz('the opposite happens!', 130, 218, 21, KR)),
+  satire: p(4, e('👑', 130, 66, 42), e('🤡', 130, 124, 76), ...N(3, i => e('😂', 64 + i * 66, 182, 30)), yaz('laughing at the powerful', 130, 226, 17, MV)),
+  bestseller: p(5, ...N(5, i => blk(66 + (i % 2) * 6, 160 - i * 20, 76, 18, [KR, MV, YS, '#ffcf2e', '#9a6af0'][i], 2)), yaz('No. 1', 192, 104, 28, KR), e('🏆', 192, 146, 46), yaz('everybody buys it', 130, 214, 23, K1)),
+  manuscript: p(1, ...N(3, i => sat(60 + i * 12, 64 + i * 8, 92, 112)), ...N(5, i => yol(MV, 3, [[96, 102 + i * 15], [108, 98 + i * 15], [122, 104 + i * 15], [136, 99 + i * 15], [158, 102 + i * 15]])), e('✍️', 200, 146, 48), yaz('before it is a book', 130, 222, 21, K1)),
+  rehearsal: p(2, blk(36, 168, 188, 16, '#8a5a34', 3), e('🕺', 84, 132, 52), e('💃', 138, 132, 52), e('🪑', 196, 144, 36), e('🪑', 220, 144, 36), yaz('no people yet', 206, 106, 13, KR), yaz('practice before the show', 130, 218, 18, MV)),
+  applause: p(3, e('👏', 74, 124, 62), e('👏', 142, 108, 46), e('👏', 196, 136, 56), yaz('Bravo!', 130, 72, 26, KR), yaz('clap, clap, clap', 130, 216, 24, MV)),
+  breakdown: p(4, e('🚗', 104, 142, 84), e('💨', 50, 104, 46), e('🧑‍🔧', 200, 142, 54), e('⚠️', 192, 84, 38), yaz('it has stopped working', 130, 218, 19, KR)),
+});
+void cember; void tik;
