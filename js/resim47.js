@@ -1,0 +1,47 @@
+// 47. bölümün kelime resimleri: havacılık, bilim ve teknoloji
+import { resimEkle } from './resim.js';
+import { p, e, yaz, blk, ok, elp, cember, K1, KR, YS, SR, MV, GR, AH, sat, srl, tik, kir, balon } from './rkit.js';
+
+const ucak = (x, y, s, c = '#e8ecf4') => g => { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = c; g.beginPath(); g.ellipse(0, 0, 84, 20, 0, 0, 7); g.fill(); g.fillStyle = '#4a90e8'; g.beginPath(); g.moveTo(-78, -6); g.lineTo(-92, -42); g.lineTo(-68, -42); g.lineTo(-48, -12); g.fill(); g.fillStyle = '#c8d0e0'; g.beginPath(); g.moveTo(14, 4); g.lineTo(-30, 48); g.lineTo(-8, 48); g.lineTo(42, 6); g.fill(); g.fillStyle = '#4a90e8'; for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-44 + i * 14, -5, 4, 0, 7); g.fill(); } g.beginPath(); g.ellipse(64, -6, 11, 6, .2, 0, 7); g.fill(); g.restore(); };
+resimEkle({
+  generator: p(1, blk(54, 96, 116, 84, '#ffb02e', 8), blk(66, 110, 44, 32, '#3a4458', 4), cember(142, 128, 18, '#3a4458', 7), e('⚡', 116, 72, 46), e('💡', 208, 110, 50), yaz('power!', 110, 210, 27, K1)),
+  circuit: p(2, g => { g.strokeStyle = MV; g.lineWidth = 8; g.strokeRect(56, 74, 148, 112); }, blk(108, 60, 44, 28, '#3a4458', 4), yaz('+  -', 130, 74, 22, '#ffffff'), e('💡', 130, 186, 56), cember(56, 130, 13, KR, 8), cember(204, 130, 13, YS, 8)),
+  satellite: p(3, e('🛰️', 142, 104, 108), e('🌍', 66, 192, 78), ok(118, 142, 92, 166, YS, 6)),
+  orbit: p(4, e('🌍', 128, 132, 76), g => { g.strokeStyle = SR; g.lineWidth = 6; g.setLineDash([12, 9]); g.beginPath(); g.ellipse(128, 132, 92, 46, -.3, 0, 7); g.stroke(); g.setLineDash([]); }, e('🛰️', 212, 98, 44), ok(196, 78, 170, 72, KR, 6)),
+  gravity: p(5, e('🍎', 92, 82, 56), ok(92, 118, 92, 178, KR, 11), blk(44, 190, 172, 16, YS, 4), e('🧑‍🚀', 182, 98, 62), ok(182, 142, 182, 156, MV, 6), yaz('Moon', 184, 176, 20, K1)),
+  radiation: p(1, e('☢️', 86, 124, 92), ...[0, 1, 2].map(i => g => { g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.arc(86, 124, 62 + i * 20, -.6, .6); g.stroke(); }), e('🧑‍🚀', 212, 134, 62)),
+  molecule: p(2, g => { g.strokeStyle = '#5a6478'; g.lineWidth = 12; g.beginPath(); g.moveTo(74, 154); g.lineTo(130, 110); g.lineTo(186, 154); g.stroke(); for (const [x, y, r, c, t] of [[130, 108, 36, KR, 'O'], [74, 156, 25, '#8ab8f0', 'H'], [186, 156, 25, '#8ab8f0', 'H']]) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, y + 2); } }, yaz('H₂O', 130, 214, 32, MV)),
+  cell: p(3, elp(130, 132, 84, 66, '#a8e0c8'), cember(130, 132, 70, '#4ab08a', 6), elp(120, 126, 28, 25, '#7a5ac8'), elp(112, 120, 9, 8, '#a890e8'), elp(170, 158, 15, 9, KR), elp(162, 102, 13, 8, SR), elp(88, 164, 12, 8, KR)),
+  gene: p(4, e('🧬', 88, 130, 108), cember(96, 118, 24, KR, 6), ok(124, 116, 160, 104, KR, 6), e('👁️', 194, 98, 54), yaz('blue eyes', 190, 156, 23, MV)),
+  evolution: p(5, e('🐟', 54, 146, 44), ok(80, 146, 90, 146, YS, 6), e('🦎', 114, 142, 48), ok(142, 142, 152, 142, YS, 6), e('🦕', 190, 126, 82), yaz('millions of years', 130, 210, 24, K1)),
+  aircraft: p(1, ucak(132, 116, 1.02), e('🚁', 70, 194, 54), e('🛩️', 188, 196, 54)),
+  cockpit: p(2, blk(40, 128, 180, 80, '#3a4458', 8), g => { g.fillStyle = '#8ad0f8'; g.beginPath(); g.moveTo(56, 122); g.lineTo(84, 60); g.lineTo(176, 60); g.lineTo(204, 122); g.fill(); g.strokeStyle = '#3a4458'; g.lineWidth = 7; g.stroke(); g.beginPath(); g.moveTo(130, 60); g.lineTo(130, 122); g.stroke(); for (let i = 0; i < 5; i++) { g.fillStyle = '#e8f0ff'; g.beginPath(); g.arc(62 + i * 34, 152, 12, 0, 7); g.fill(); g.fillStyle = [KR, YS, SR, MV, GR][i]; g.fillRect(54 + i * 34, 176, 16, 12); } }, e('🧑‍✈️', 130, 104, 50)),
+  runway: p(3, g => { g.fillStyle = '#5a6478'; g.beginPath(); g.moveTo(104, 74); g.lineTo(156, 74); g.lineTo(220, 216); g.lineTo(40, 216); g.fill(); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) g.fillRect(126 - i * 2, 88 + i * 33, 8 + i * 3, 18 + i * 3); }, e('🛬', 76, 70, 56)),
+  altitude: p(4, ucak(150, 82, .72), ok(64, 196, 64, 78, KR, 8), ok(64, 78, 64, 196, KR, 8), yaz('10,000 m', 150, 150, 30, KR), blk(40, 202, 180, 14, YS, 3)),
+  crew: p(5, e('🧑‍✈️', 62, 130, 64), e('👩‍✈️', 114, 124, 64), e('💁‍♀️', 164, 130, 64), e('💁‍♂️', 212, 134, 60), ucak(130, 204, .5)),
+  maintenance: p(1, ucak(128, 108, .9), e('👨‍🔧', 76, 184, 66), e('🔧', 164, 174, 58), e('🛢️', 212, 188, 42)),
+  navigation: p(2, e('🧭', 84, 118, 88), e('🗺️', 184, 160, 84), g => { g.strokeStyle = KR; g.lineWidth = 6; g.setLineDash([9, 7]); g.beginPath(); g.moveTo(154, 178); g.quadraticCurveTo(184, 130, 214, 152); g.stroke(); g.setLineDash([]); }),
+  turbulence: p(3, g => { g.save(); g.translate(132, 122); g.rotate(-.28); ucak(0, 0, .9)(g); g.restore(); }, ...[[60, 84], [70, 178], [196, 186]].map(([x, y]) => g => { g.strokeStyle = MV; g.lineWidth = 6; g.beginPath(); for (let i = 0; i < 5; i++) g.quadraticCurveTo(x - 20 + i * 12, y + (i % 2 ? 13 : -13), x - 14 + i * 12, y); g.stroke(); }), e('😱', 206, 84, 44)),
+  wing: p(4, ucak(126, 112, 1), cember(140, 142, 40, KR, 7), e('🪽', 196, 190, 60)),
+  fuselage: p(5, ucak(130, 112, 1), g => { g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.ellipse(130, 112, 94, 30, 0, 0, 7); g.stroke(); }, yaz('the body', 130, 200, 30, KR)),
+  'landing gear': p(1, ucak(130, 92, .95), ...[[92, 1], [150, 1], [196, .7]].map(([x]) => g => { g.strokeStyle = '#5a6478'; g.lineWidth = 7; g.beginPath(); g.moveTo(x, 110); g.lineTo(x, 148); g.stroke(); g.fillStyle = '#2a2a38'; g.beginPath(); g.arc(x - 9, 156, 12, 0, 7); g.arc(x + 9, 156, 12, 0, 7); g.fill(); }), ok(130, 210, 120, 178, KR, 7), blk(40, 214, 180, 8, '#5a6478', 2)),
+  accurate: p(2, e('🎯', 92, 130, 104), e('⌚', 194, 92, 54), yaz('12:00:00', 194, 142, 22, K1), tik(194, 180, 20)),
+  precise: p(3, e('📐', 84, 118, 84), yaz('17.42 cm', 176, 96, 29, K1), yaz('not 17!', 176, 138, 26, KR), e('🔬', 180, 188, 52)),
+  efficient: p(4, e('💡', 72, 98, 54), yaz('100 W', 72, 150, 24, KR), yaz('=', 130, 104, 40, K1), e('💡', 188, 98, 54), yaz('9 W', 188, 150, 28, YS), e('🍃', 130, 192, 44)),
+  automatic: p(5, blk(56, 62, 148, 142, '#c8e8f8', 4), blk(56, 70, 40, 134, '#8ab8d8', 2), blk(164, 70, 40, 134, '#8ab8d8', 2), e('🚶', 130, 148, 66), ok(112, 92, 98, 92, KR, 6), ok(148, 92, 162, 92, KR, 6)),
+  digital: p(1, blk(48, 82, 164, 76, '#1a2238', 10), yaz('07:45', 130, 122, 50, '#5aff8a'), yaz('0 1 1 0 1', 130, 192, 28, MV)),
+  virtual: p(2, e('🥽', 80, 130, 84), e('💭', 180, 112, 100), e('🦖', 180, 106, 46), yaz('not real', 176, 192, 27, KR)),
+  advanced: p(3, blk(48, 180, 46, 26, GR, 3), blk(98, 146, 46, 60, SR, 3), blk(148, 94, 46, 112, YS, 3), yaz('A1', 71, 168, 22, K1), yaz('B1', 121, 134, 22, K1), yaz('C1', 171, 82, 26, KR), e('🎓', 206, 62, 44)),
+  sophisticated: p(4, e('🎛️', 88, 120, 84), e('⚙️', 176, 88, 50), e('🤖', 196, 152, 58), e('📟', 142, 188, 44), e('🧠', 82, 196, 42)),
+  generate: p(5, ...[[72, 1], [134, .8]].map(([x]) => g => { g.strokeStyle = '#8a94a8'; g.lineWidth = 8; g.beginPath(); g.moveTo(x, 204); g.lineTo(x, 108); g.stroke(); g.fillStyle = '#ffffff'; g.strokeStyle = '#8a94a8'; g.lineWidth = 3; for (let i = 0; i < 3; i++) { g.save(); g.translate(x, 108); g.rotate(i * 2.094 + x); g.beginPath(); g.ellipse(0, -24, 7, 26, 0, 0, 7); g.fill(); g.stroke(); g.restore(); } }), ok(160, 138, 182, 138, YS, 8), e('⚡', 206, 136, 54)),
+  transmit: p(1, e('📡', 76, 142, 90), ...[0, 1, 2].map(i => g => { g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.arc(104, 112, 30 + i * 22, -1.1, .2); g.stroke(); }), e('📻', 206, 168, 56)),
+  detect: p(2, e('🚨', 74, 116, 70), e('💨', 184, 146, 66), e('🔥', 204, 184, 42), ok(152, 140, 110, 122, KR, 6), yaz('BEEP!', 92, 192, 32, KR)),
+  operate: p(3, e('🏗️', 168, 118, 98), e('👷', 70, 148, 72), e('🕹️', 112, 190, 50)),
+  adjust: p(4, e('🎚️', 76, 124, 84), g => { g.strokeStyle = MV; g.lineWidth = 9; g.beginPath(); g.arc(178, 138, 48, Math.PI, 0); g.stroke(); g.strokeStyle = KR; g.lineWidth = 7; g.beginPath(); g.moveTo(178, 138); g.lineTo(196, 100); g.stroke(); }, yaz('a bit more', 176, 186, 22, K1)),
+  convert: p(5, e('💵', 66, 118, 66), ok(104, 104, 152, 104, YS, 8), ok(152, 134, 104, 134, YS, 8), e('💶', 194, 118, 66), yaz('100 = 92', 130, 192, 30, K1)),
+  transform: p(1, e('🐛', 66, 142, 62), ok(104, 138, 138, 138, YS, 9), e('🦋', 190, 124, 92), e('✨', 142, 82, 36)),
+  upgrade: p(2, e('📞', 72, 146, 58), ok(106, 142, 138, 128, YS, 10), e('📱', 184, 118, 88), yaz('NEW', 184, 190, 30, KR), e('⬆️', 118, 82, 38)),
+  'global warming': p(3, e('🌍', 104, 142, 96), e('🌡️', 184, 124, 88), e('🔥', 64, 80, 44), e('🧊', 202, 198, 42), ok(216, 128, 216, 82, KR, 8)),
+  'climate change': p(4, e('🌍', 130, 124, 66), e('🏜️', 62, 76, 48), e('🌊', 200, 78, 48), e('🌪️', 62, 176, 48), e('🔥', 200, 176, 48), yaz('everywhere', 130, 222, 24, KR)),
+});
+void kir; void srl; void sat; void balon; void GR; void AH;
