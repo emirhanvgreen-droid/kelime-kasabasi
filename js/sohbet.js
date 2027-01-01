@@ -75,7 +75,7 @@ export class Sohbet {
   boyut() { if (!this.acik && !this.sc || !this.cam) return; const w = EK.w, h = EK.h, yt = w > h; this.cam.aspect = w / h; this.cam.fov = yt ? 30 : this.kl ? 54 : 40; this.cam.setViewOffset(w, h, yt ? w * .24 : 0, yt ? 0 : h * (this.kl ? .345 : .27), w, h); this.cam.updateProjectionMatrix(); const k = w + 'x' + h; if (k !== this.bgk) { this.bgk = k; this.bg?.dispose(); this.bg = manzara(this.tur, w, h); this.sc.background = this.bg; } }
   kare(dt) {
     const k = this.ki; if (!this.acik || !k) return; this.t += dt; this.gel = Math.min(1, (this.gel || 0) + dt * 2.4); const e = 1 - Math.pow(1 - this.gel, 3), h = this.ky, yt = EK.w > EK.h; k.talk = lerp(k.talk || 0, this.ses ? 1 : 0, 1 - Math.exp(-dt * 8)); if (k.talk < .01) k.talk = 0; k.pose = this.dusun ? 'think' : null; k.g.position.set(0, (e - 1) * h * .5, 0); k.g.rotation.y = Math.sin(this.t * .5) * .05; k.update(dt); this.buhar.forEach((m, i) => { m.position.y = .17 + (this.t * .05 + i * .1) % .12; m.material.opacity = .5 * (1 - (m.position.y - .17) / .12); });
-    const D = h * (yt ? 1.9 : 2.12); this.cam.position.set(Math.sin(this.t * .23) * .05 * h, h * .9 + Math.sin(this.t * .31) * .02, D); this.cam.lookAt(0, h * .77, 0); if ((this.md = (this.md || 0) - dt) < 0) { this.md = .4; muzikDuzey(this.dinle ? .08 : .4); } this.O.R.render(this.sc, this.cam);
+    const D = h * (yt ? 1.9 : 2.12); this.cam.position.set(Math.sin(this.t * .23) * .05 * h, h * .9 + Math.sin(this.t * .31) * .02, D); this.cam.lookAt(0, h * .77, 0); if ((this.md = (this.md || 0) - dt) < 0) { this.md = .4; muzikDuzey(this.dinle ? .12 : .5); } this.O.R.render(this.sc, this.cam);
   }
 
   // ---------------------------------------------------------------- sohbetin akışı
