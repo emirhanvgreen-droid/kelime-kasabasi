@@ -66,6 +66,7 @@
 - 62. bölüm: tavanda merdiveni, yedi kapısı ve mavi ağaçları olan ev, bakış eldiveni (uzağa bırakınca büyüten, yakına bırakınca küçülten), yürüyen küçük ev, kasabada dev olmak isteyen oyuncaklar
 - 63. bölüm: Uyuyan Robotlar Köyü. Kıvılcım eldiveni, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
 - 64. bölüm: Kayıp Şeyler Ülkesi. Rüzgar şemsiyesi, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
+- 65. bölüm: Masa Oyunu Krallığı. Sihirli tebeşir, 39 yeni kelime, 6 görev, 2 tekrar oyunu.
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
