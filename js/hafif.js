@@ -16,8 +16,12 @@ export class Hafif {
     for (const v of [true, false]) { this.isik(v); O.R.compile(O.sc, O.cam); O.R.render(O.sc, O.cam); } for (const [o, v, f] of E) { o.visible = v; o.frustumCulled = f; } O.R.setPixelRatio(bx);
   }
   isik(v) { if (this.iv === v) return; this.iv = v; const G = this.O.gece; for (const q of G.pl) q.l.visible = v; G.sp.visible = v; }
+  // uzaktaki kişiler (başka bölgelerdekiler de) çizilmez: katman değişir, görünürlüklerine dokunulmaz
+  kisiler() {
+    const O = this.O, c = O.cam.position; for (const g of O.sc.children) { let k = g.userData.kisi1; if (k === undefined) { k = null; if (g.isGroup || g.isObject3D && g.children.length) { const L = []; g.traverse(m => { if (m.isMesh) L.push(m); }); if (L.some(m => m.isSkinnedMesh)) k = { L, n: g.children.length, u: 0 }; } g.userData.kisi1 = k; } if (!k) continue; const u = Math.hypot(g.position.x - c.x, g.position.z - c.z, (g.position.y - c.y) * .7) > 125 ? 1 : 0; if (u === k.u) continue; k.u = u; k.L.length = 0; g.traverse(m => { if (m.isMesh) k.L.push(m); }); for (const m of k.L) m.layers.set(u ? 31 : 0); g.matrixWorldAutoUpdate = !u; }
+  }
   update(dt) {
-    const O = this.O; this.isik(O.sky.cur.night > .02); 
+    const O = this.O; this.isik(O.sky.cur.night > .02); const cx = O.cam.position.x, cz = O.cam.position.z; if ((this.kt = (this.kt || 0) - dt) < 0 || Math.hypot(cx - this.cx, cz - this.cz) > 12) { this.kt = .4; this.cx = cx; this.cz = cz; this.kisiler(); }
     if ((this.t -= dt) > 0) return; this.t = .3; const c = O.cam.position, k = O.p.y > 8 ? 1.3 : 1; for (const e of this.L) { const d = Math.hypot(e.x - c.x, e.z - c.z) - e.r; e.m.visible = d < e.u * k + (e.m.visible ? 6 : 0); }
   }
 }
