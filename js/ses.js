@@ -6,11 +6,14 @@ try { voice(); speechSynthesis.onvoiceschanged = voice; } catch (e) {}
 export const clean = s => s.replace(/\[\[(.*?)\]\]/g, '$1').replace(/_/g, ' ');
 // Konuşma: telefon bazen bir cümleyi başlatmadan yutar. Başlamadıysa yeniden denenir; hiç izin vermezse ilk dokunuşta söylenir
 const TEL = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+let knS = .65; export const konusSiddet = v => { knS = v || .65; };
 let sonSoz = '', sonT = 0, ut = null, utN = 0, utBek = null, acik = 0;
 function oku(t, o = {}, bit) {
   let Y; try { Y = speechSynthesis; } catch (e) { return bit?.(); } const n = ++utN; utBek = null; let bas = 0, dene = 0;
   const yeniden = () => { if (n !== utN || bas) return; if (++dene > 2) { utBek = { t, o, z: performance.now() }; return; } try { Y.cancel(); } catch (e) {} setTimeout(kos, 160); };
-  const kos = () => { if (n !== utN) return; try { const u = ut = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (vo && dene < 2) u.voice = vo; u.rate = o.rate || .86; u.pitch = o.pitch || 1; u.volume = 1; u.onstart = () => { bas = acik = 1; }; u.onend = () => { if (n === utN && bas) bit?.(); }; u.onerror = e => { if (n !== utN) return; if (bas) bit?.(); else if (e.error === 'not-allowed') utBek = { t, o, z: performance.now() }; }; if (Y.paused) Y.resume(); Y.speak(u); setTimeout(() => { if (n === utN && !bas && ut === u) yeniden(); }, 1500); } catch (e) { bit?.(); } };
+  // yalnız telefon gerçekten susuyorsa yeniden denenir; söylüyor görünüyorsa dokunulmaz, yoksa cümle iki kez duyulur
+  const bak = (u, k) => setTimeout(() => { if (n !== utN || bas || ut !== u) return; if (Y.speaking || Y.pending) return bak(u, 0); k < 4 ? bak(u, k + 1) : yeniden(); }, 300);
+  const kos = () => { if (n !== utN) return; try { const u = ut = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (vo && dene < 2) u.voice = vo; u.rate = o.rate || .86; u.pitch = o.pitch || 1; u.volume = knS; u.onstart = () => { bas = acik = 1; }; u.onend = () => { bas = 1; if (n === utN) bit?.(); }; u.onerror = e => { if (n !== utN) return; if (bas) bit?.(); else if (e.error === 'not-allowed') utBek = { t, o, z: performance.now() }; }; if (Y.paused) Y.resume(); Y.speak(u); bak(u, 0); } catch (e) { bit?.(); } };
   if (Y.speaking || Y.pending) { Y.cancel(); setTimeout(kos, TEL ? 130 : 40); } else kos();
 }
 // söylenemeyen cümle, ekrana dokununca söylenir
@@ -72,9 +75,9 @@ const liste = t => t === 'orman' ? [] : YERM[t] ? [YERM[t]] : mz.sec ? [mz.sec] 
 const gec = (sn, ms) => { clearTimeout(mz.ara); mzSus(sn); mz.ara = setTimeout(muzikBak, ms); };
 export function muzikTur(t) { if (mz.tur === t) return; const e = mz.tur, a = liste(e), b = liste(t); mz.tur = t; if (a.length === 1 && b.length === 1 && a[0] === b[0]) return; gec(1.6, 1500); }
 export function muzikSec(ad) { const y = ad && ad !== 'karisik' && SARKI.some(q => q[0] === ad) ? ad : null; if (y === mz.sec) return; mz.sec = y; if (mz.on && !YERM[mz.tur]) gec(.5, 450); }
-// konuşma sırasında müzik yalnızca biraz ve yavaşça kısılır; art arda gelen cümlelerde inip çıkmasın diye bir süre öyle kalır
-let kisT = 0, mzS = 1; export const muzikSiddet = v => { mzS = v || 1; };
-export function muzikDuzey(d) { mz.d = d; if (!AC) return; if (AC.state === 'interrupted' || AC.state === 'suspended' && !uyuR) AC.resume?.().catch?.(() => {}); if (!mz.g) return; const t = AC.currentTime; try { if (speechSynthesis.speaking) kisT = t + 3; } catch (e) {} const h = on ? .24 * mzS * d * (t < kisT ? .62 : 1) : 0; if (Math.abs(h - (mz.h ?? -1)) < .002) return; const e = mz.h; mz.h = h; mz.g.gain.cancelScheduledValues(t); mz.g.gain.setTargetAtTime(h, t, !e || !h ? .35 : h < e ? .45 : 1.3); }
+// konuşma sırasında müzik aynı düzeyde çalmayı sürdürür, kısılmaz
+let mzS = 1; export const muzikSiddet = v => { mzS = v || 1; };
+export function muzikDuzey(d) { mz.d = d; if (!AC) return; if (AC.state === 'interrupted' || AC.state === 'suspended' && !uyuR) AC.resume?.().catch?.(() => {}); if (!mz.g) return; const t = AC.currentTime; const h = on ? .26 * mzS * d : 0; if (Math.abs(h - (mz.h ?? -1)) < .002) return; const e = mz.h; mz.h = h; mz.g.gain.cancelScheduledValues(t); mz.g.gain.setTargetAtTime(h, t, !e || !h ? .35 : h < e ? .45 : 1.3); }
 async function muzikBak() {
   if (!mz.on || !AC || mz.src || mz.yuk) return; mz.yuk = true; const tur = mz.tur, L = liste(tur), ad = L[(sira[tur] || 0) % L.length]; if (!ad) { mz.yuk = false; return; } let a = null; try { const b = await fetch(`muzik/${ad}.mp3`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }); a = await AC.decodeAudioData(b); } catch (e) {} mz.yuk = false; if (!mz.on) return; { const L2 = liste(mz.tur); if (!L2.includes(ad)) return muzikBak(); } if (!a) { sira[tur] = (sira[tur] || 0) + 1; mz.ara = setTimeout(muzikBak, 20000); return; }
   const s = AC.createBufferSource(), g = AC.createGain(); g.gain.value = 0; s.buffer = a; s.connect(g).connect(AC.destination); s.onended = () => { mz.src = mz.g = null; sira[tur] = (sira[tur] || 0) + 1; mz.ara = setTimeout(muzikBak, YERM[mz.tur] ? 900 : mz.sec ? 2500 : 6000); }; s.start(); mz.src = s; mz.g = g; mz.ad = ad; mz.h = undefined; muzikDuzey(mz.d);

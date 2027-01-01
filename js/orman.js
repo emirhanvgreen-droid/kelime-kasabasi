@@ -86,7 +86,7 @@ export class Gizem {
   }
   sayi() { return Object.keys(this.O.K.defter).length; }
   gir(v) {
-    const O = this.O; this.ic = v; O.sky.zorla(v ? 'shadow' : null);  U.yak.value = v ? 5.6 : .01; if (!O.gorevde) { if (v) this.yazi(); else O.akis(); } if (v) { if (!O.K.ormanda) { O.K.ormanda = 1; O.kaydet(); A.ucan('Shadow Forest', '', 'Gölge Ormanı'); O.gece.ac(true); setTimeout(() => { A.ipucu('Feneri aç, parlayan kayıp sayfaları bul.'); setTimeout(() => A.ipucu(''), 7000); }, 1600); } else { A.ucan('Shadow Forest', '', `Kayıp sayfa ${this.sayi()} / ${DEFTER.length}`); O.gece.ac(true); } } else S.orman(0);
+    const O = this.O; this.ic = v; O.sky.zorla(v ? 'shadow' : null);  U.yak.value = v ? 5.6 : .01; if (!O.gorevde) { if (v) this.yazi(); else O.akis(); } if (v) { if (!O.K.ormanda) { O.K.ormanda = 1; O.kaydet(); A.ucan('Shadow Forest', '', 'Gölge Ormanı'); O.gece.ac(true); if (!O.gorevde) setTimeout(() => { A.ipucu('Feneri aç, parlayan kayıp sayfaları bul.'); setTimeout(() => A.ipucu(''), 7000); }, 1600); } else { A.ucan('Shadow Forest', '', `Kayıp sayfa ${this.sayi()} / ${DEFTER.length}`); O.gece.ac(true); } } else S.orman(0);
   }
   yazi() { const O = this.O, n = this.sayi(); O.hedefKoy(null); if (O.bolum > 1 && O.siradaki()?.yer === 'kapi2' || O.siradaki()?.yer?.[0] === 'm' && O.bolum > 1) return O.akis(); if (O.K.leo) A.hedef(O.K.gorev.tasyuz ? 'Mağaranın kapısı açık.' : 'Leo ile dost oldun. İkinci kapı 2. bölümde açılıyor.'); else if (n >= DEFTER.length) { A.hedef('<b>Taş kapıya</b> git'); O.hedefKoy(KAPI.x + 2, KAPI.z); } else A.hedef(`Kayıp sayfa <b>${n} / ${DEFTER.length}</b>`); }
   isikta(x, z) { return this.O.W.orLamba.some(l => Math.hypot(l.x - x, l.z - z) < 6.5); }
