@@ -16,7 +16,7 @@ export default {
   } },
   nerede: { hangar47y: 'gök üssünün uçuş güvertesinde', guc47y: 'makine dairesinin önünde', lab47y: 'Doktor Wren\'in laboratuvarının önünde', firtina47y: 'fırtına kapısında', sinyal47y: 'radyo kulesinin dibinde', yorunge47y: 'uzay roketinin önünde' },
   ik: { kn47: '<path d="M12 7v10"/><path d="M12 9C8 5 4 6 2 10c3-1 5 0 7 3M12 9c4-4 8-3 10 1-3-1-5 0-7 3"/><path d="M9 20l3-3 3 3"/>', pk47: '<rect x="6" y="12" width="12" height="8" rx="1"/><path d="M12 12v8M4 8c2-5 14-5 16 0M6 9l3 3M18 9l-3 3"/>' },
-  sarki: [['bulut', 'Bulutların Üstü', 'Geniş, sakin ve umutlu']], sarkiYer: { gok47g: 'bulut' },
+  sarki: [['gokustu', 'Bulutların Üstü', 'Geniş, sakin ve umutlu']], sarkiYer: { gok47g: 'gokustu' },
   sand: [[1186, 27016], [1216, 26986]],
   rozet: [['yorunge47', 'Otuz yıllık cevap', '47. bölümü tamamla, Pip\'i bul', K => K.gorev.yorunge47], ['kanat47', 'Kartal', 'Süzülerek 12 kayıp hava balonunu yakala', K => Object.keys(K.kanat47 || {}).length >= 12]],
   toyun: [['halka47', 'kn47', 'Halkadan süzül', 'Doğru resimli halkadan geç', 'hangar47'], ['paket47', 'pk47', 'Paketi bırak', 'Uçarken doğru resmin üstüne paket bırak', 'firtina47']],

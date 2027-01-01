@@ -19,7 +19,7 @@ export default {
   } },
   nerede: { vadi48y: 'iki dağın arasındaki vadide', lav48y: 'duman fabrikasının önünde', buz48y: 'buz köyünün girişinde', meclis48y: 'meclisin önünde', sokak48y: 'Sesler Sokağı\'nda', orman48y: 'Minik\'in ormanında' },
   ik: { yu48: '<path d="M3 20h18"/><path d="M8 20v-7h8v7"/><path d="M12 10V3M8.5 6L12 2.6 15.5 6"/>', al48: '<path d="M3 11h5v8h8v-8h5"/><path d="M12 3v9M8.5 9l3.5 3.5L15.5 9"/>' },
-  sarki: [['vadi', 'İki Dağ', 'Davullu, geniş ve sıcak bir yolculuk']], sarkiYer: { ates48g: 'vadi' },
+  sarki: [['ikidag', 'İki Dağ', 'Davullu, geniş ve sıcak bir yolculuk']], sarkiYer: { ates48g: 'ikidag' },
   sand: [[1186, 27616], [1216, 27586]],
   rozet: [['orman48', 'Taş masa', '48. bölümü tamamla, iki halkı barıştır', K => K.gorev.orman48], ['yer48', 'Yerin efendisi', 'Yeri kaldırıp 12 yavru kuşu yuvasına ulaştır', K => Object.keys(K.yer48 || {}).length >= 12]],
   toyun: [['sutun48', 'yu48', 'Yeri kaldır', 'Doğru resmin altındaki yeri kaldır', 'vadi48'], ['lavkac48', 'al48', 'Lavdan kaç', 'Lav gelmeden doğru resme ulaş', 'lav48']],
