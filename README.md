@@ -49,6 +49,7 @@
 - 45. bölüm: Karınca İmparatorluğu, tünel kazma (küp küp toprak, köstebek yolu), 6 görev, 2 tekrar oyunu, iş dünyası kelimeleri; uzaktaki kişiler çizilmez, telefon yükü çok azaldı
 - 46. bölüm: Şeker Fabrikası, sakız sapanı (gerilip uçma, duvara yapışma, sakız atma), 6 görev, 2 tekrar oyunu, şirket ve teknoloji kelimeleri
 - 47. bölüm: Gök Üssü, kanat elbisesi (süzül, dal, rüzgar sütunuyla yüksel), 6 görev, 2 tekrar oyunu, havacılık ve bilim kelimeleri
+- 48. bölüm: yanardağ ile buzul arasındaki vadi, yeri kaldırıp indiren eldiven, mamut arabası
 
 Telefonda aç, Paylaş menüsünden "Ana Ekrana Ekle" de. Bir kez açıldıktan sonra internetsiz çalışır.
 
