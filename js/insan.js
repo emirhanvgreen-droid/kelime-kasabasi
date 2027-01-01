@@ -61,6 +61,8 @@ const WEAR = {
   kasket: (b, c) => { b.sph(0, .055, -.005, .128, .105, .135, c || '#d9483b', 14, 9); b.add(G.cyl(14), 0, .07, .125, .09, .016, .1, c || '#d9483b', 0, .1); },
 };
 Object.assign(WEAR, birles('wear'));
+// yüzü kapatmasın diye biraz yukarı takılan yuvarlak başlıklar
+const YUK = { hucre43s: .11, baret45s: .1, pilot47s: .15, mamut48s: .14, baret52: .17, can53: .17, yosun54: .13, dagci54: .17, caydan55: .1, kulak58: .14, pilot59: .17, perv59: .14 };
 const wm = new T.MeshLambertMaterial({ vertexColors: true }), wearC = new Map();
 export class Kisi {
   // look: {m: model, c: renkler, skin, hair, w: [aksesuar], s: boy, head: kafa oranı}
@@ -72,7 +74,7 @@ export class Kisi {
     this.mix.update(Math.random() * 2);
     if (look.head && look.head !== 1 && this.b.Head) this.headS = look.head; if (look.w) for (const w of look.w) this.wear(w, look.hair);
   }
-  wear(k, col) { const bone = this.b.Head, key = k + (col || ''); let g = wearC.get(key); if (!g) { const b = new Batch(); WEAR[k](b, col || '#5a3a24'); g = b.geo(); if (/(2[5-9]|3\d)$/.test(k)) { g.scale(.61, .61, .61); g.translate(0, k.startsWith('gozluk') ? .012 : .048, 0); } wearC.set(key, g); } const m = new T.Mesh(g, wm); m.castShadow = true; const bd = BASE[this.look.m].userData.bind.Head, p = new T.Vector3().setFromMatrixPosition(bd); _m.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y + .1, p.z + .012)); m.matrixAutoUpdate = false; m.matrix.copy(_m); m.userData.w = k; bone.add(m); (this.worn ||= {})[k] = m; return m; }
+  wear(k, col) { const bone = this.b.Head, key = k + (col || ''); let g = wearC.get(key); if (!g) { const b = new Batch(); WEAR[k](b, col || '#5a3a24'); g = b.geo(); if (/(2[5-9]|3\d)$|[4-6]\ds?$/.test(k)) { g.scale(.61, .61, .61); g.translate(0, k.startsWith('gozluk') ? .012 : YUK[k] || .048, 0); } wearC.set(key, g); } const m = new T.Mesh(g, wm); m.castShadow = true; const bd = BASE[this.look.m].userData.bind.Head, p = new T.Vector3().setFromMatrixPosition(bd); _m.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y + .1, p.z + .012)); m.matrixAutoUpdate = false; m.matrix.copy(_m); m.userData.w = k; bone.add(m); (this.worn ||= {})[k] = m; return m; }
   // göğüs kemiğine takılır, gövdeyle birlikte eğilir; verilen konumlar göğsün ortasına göredir
   sirt(g) { const bd = BASE[this.look.m].userData.bind.Chest, p = new T.Vector3().setFromMatrixPosition(bd); g.matrixAutoUpdate = false; g.matrix.copy(bd).invert().multiply(new T.Matrix4().makeTranslation(p.x, p.y, p.z)); this.b.Chest.add(g); }
   // bir kemiğe, duruş konumuna göre çizilmiş parçayı takar (kol, bacak)

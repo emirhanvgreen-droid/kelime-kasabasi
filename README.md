@@ -105,3 +105,4 @@ Hazır parçaların listesi: LICENSES.md
 - Günlük tekrar ve eski kelimeler: her yeni bölümde önceki bölümlerden kelimeler sırayla geri gelir
 - İz feneri: dünyaya dağılmış 12 ışıktan anıyı bulur
 - Mıknatıslı eldiven: çatı kenarlarındaki 12 kayıp eşyayı çekip alır
+- Sohbet: 67 bölümün kişileriyle sesli İngilizce konuşma (337 soru, 1051 cevap yolu), karışık sohbet, kendi eklediğin cümlelerle tekrar konuşma

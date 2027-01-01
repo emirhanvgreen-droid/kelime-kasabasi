@@ -5,6 +5,8 @@ function voice() { try { const L = speechSynthesis.getVoices().filter(v => /^en/
 try { voice(); speechSynthesis.onvoiceschanged = voice; } catch (e) {}
 export const clean = s => s.replace(/\[\[(.*?)\]\]/g, '$1').replace(/_/g, ' ');
 let sonSoz = '', sonT = 0; export function say(t, o = {}) { if (!on || !t) return; { const z = performance.now(), k = clean(t).trim(); if (k === sonSoz && z - sonT < 700) return; sonSoz = k; sonT = z; } try { const u = new SpeechSynthesisUtterance(clean(t)); u.lang = 'en-GB'; if (vo) u.voice = vo; u.rate = o.rate || .86; u.pitch = o.pitch || 1; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+// cümleyi söyler, bitince haber verir (ses kapalıysa okuma süresi kadar bekler)
+export const soyle = (t, o = {}) => new Promise(ok => { t = clean(t).trim(); let b = 0; const bit = () => { if (!b) { b = 1; clearTimeout(z); ok(); } }, z = setTimeout(bit, 1500 + t.length * (on ? 105 : 45) / Math.max(.5, (o.rate || .86))); if (!on) return; sonSoz = t; sonT = performance.now(); try { const u = new SpeechSynthesisUtterance(t); u.lang = 'en-GB'; if (vo) u.voice = vo; u.rate = o.rate || .86; u.pitch = o.pitch || 1; u.onend = u.onerror = bit; speechSynthesis.cancel(); speechSynthesis.speak(u); son0 = u; } catch (e) { bit(); } }); let son0 = null;
 export const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
 export function wake() { try { AC ||= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); muzikBak(); } catch (e) {} }
 // bozuk ya da eksik sayı gelirse ses yine çalar, oyun durmaz
